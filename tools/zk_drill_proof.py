@@ -158,7 +158,12 @@ def generate_proof_packet(
         "packet_bytes": len(packet),
         "payload_bytes": len(payload),
         "payload_sha256": hashlib.sha256(payload).hexdigest(),
+        "transport_sha256": hashlib.sha256(payload).hexdigest(),
         "firmware_sha256": firmware_hash.hex(),
+        "verifying_key_sha256": hashlib.sha256(
+            (REPO / "keys" / "verifying_key.bin").read_bytes()
+        ).hexdigest(),
+        "zk_proof_sha256": hashlib.sha256(packet).hexdigest(),
         "gateway_address": gateway_address,
         "deposit_value": deposit_value,
         "proof": {name: value.hex() for name, value in bundle.items()},
@@ -185,8 +190,9 @@ def verify_proof_packet(
     prover-declared firmware_sha256 from the public proof JSON, not the hash
     of the verifier's own binary — each node builds a different binary.
     The payload hash is still always recomputed from payload_file.
-    The prover's PUBLIC verifying_key.bin must be present at keys/; VKs are
-    node-specific and never interchangeable.
+    The issue's verifying_key.bin must be present at keys/. VKs are per-issue
+    unique and never interchangeable across issues; the declaration carries the
+    issue VK's SHA-256 and a different or substituted VK is rejected.
     """
     try:
         fields = unpack_proof_packet(Path(packet_file).read_bytes())
