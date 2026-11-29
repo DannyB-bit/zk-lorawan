@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import struct
 from collections.abc import Mapping
@@ -83,12 +84,16 @@ def _read_identity(private_key_file: str | Path) -> bytes:
     return key
 
 
-def _run(command: list[str]) -> subprocess.CompletedProcess[str]:
+def _run(command: list[str], *, key_dir: str | Path | None = None) -> subprocess.CompletedProcess[str]:
     """Run without echoing command arguments, which include generation witnesses."""
+    environment = os.environ.copy()
+    if key_dir is not None:
+        environment["ZK_LORAWAN_KEY_DIR"] = str(Path(key_dir).resolve())
     try:
         return subprocess.run(
             command,
             cwd=REPO,
+            env=environment,
             stdin=subprocess.DEVNULL,
             capture_output=True,
             text=True,
@@ -120,6 +125,7 @@ def generate_proof_packet(
     prover_binary: str | Path = DEFAULT_PROVER_BINARY,
     gateway_address: str = GATEWAY_PUBLIC_KEY,
     deposit_value: int = DEFAULT_DEPOSIT,
+    key_dir: str | Path = REPO / "keys",
 ) -> dict[str, Any]:
     """Generate a real proof bound to the exact compressed transport bytes."""
     if isinstance(issue_number, bool) or not isinstance(issue_number, int) or not 0 <= issue_number < 2**64:
@@ -144,7 +150,7 @@ def generate_proof_packet(
         str(deposit_value),
         str(Path(payload_file).resolve()),
     ]
-    result = _run(command)
+    result = _run(command, key_dir=key_dir)
     if result.returncode != 0:
         raise RuntimeError("Groth16 proof generation failed")
     bundle = _bundle_from_stdout(result.stdout)
@@ -154,14 +160,20 @@ def generate_proof_packet(
     packet_path.parent.mkdir(parents=True, exist_ok=True)
     packet_path.write_bytes(packet)
     public_output: dict[str, Any] = {
+        "issue_id": f"FRONTIER-GH-{issue_number:04d}",
         "issue_number": issue_number,
         "packet_bytes": len(packet),
         "payload_bytes": len(payload),
         "payload_sha256": hashlib.sha256(payload).hexdigest(),
         "transport_sha256": hashlib.sha256(payload).hexdigest(),
         "firmware_sha256": firmware_hash.hex(),
+        "key_experiment": "frontier-1000-per-issue-groth16-v1",
+        "key_publication": "public" if issue_number % 2 == 0 else "withheld",
+        "proving_key_sha256": hashlib.sha256(
+            (Path(key_dir) / "proving_key.bin").read_bytes()
+        ).hexdigest(),
         "verifying_key_sha256": hashlib.sha256(
-            (REPO / "keys" / "verifying_key.bin").read_bytes()
+            (Path(key_dir) / "verifying_key.bin").read_bytes()
         ).hexdigest(),
         "zk_proof_sha256": hashlib.sha256(packet).hexdigest(),
         "gateway_address": gateway_address,
@@ -183,6 +195,7 @@ def verify_proof_packet(
     gateway_address: str = GATEWAY_PUBLIC_KEY,
     deposit_value: int = DEFAULT_DEPOSIT,
     firmware_sha256: str | None = None,
+    key_dir: str | Path = REPO / "keys",
 ) -> bool:
     """Return true only for a canonical packet cryptographically bound to payload_file.
 
@@ -190,9 +203,8 @@ def verify_proof_packet(
     prover-declared firmware_sha256 from the public proof JSON, not the hash
     of the verifier's own binary — each node builds a different binary.
     The payload hash is still always recomputed from payload_file.
-    The issue's verifying_key.bin must be present at keys/. VKs are per-issue
-    unique and never interchangeable across issues; the declaration carries the
-    issue VK's SHA-256 and a different or substituted VK is rejected.
+    Both nodes must pin the same issue-specific verifying key in key_dir. The
+    declaration carries its SHA-256; a different issue or substituted VK rejects.
     """
     try:
         fields = unpack_proof_packet(Path(packet_file).read_bytes())
@@ -203,7 +215,7 @@ def verify_proof_packet(
         command.extend([gateway_address, str(deposit_value), firmware_hash])
         command.extend(fields[name].hex() for name, _ in FIELD_SIZES[7:])
         command.append(str(Path(payload_file).resolve()))
-        result = _run(command)
+        result = _run(command, key_dir=key_dir)
     except (OSError, RuntimeError, ValueError):
         return False
     return result.returncode == 0 and result.stdout.strip() == "VALID"

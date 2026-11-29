@@ -42,6 +42,7 @@ EVID = HERE / "EVIDENCE.jsonl"
 sys.path.insert(0, str(TOOLS))
 from chirp_raw_rx import decrypt_frame  # canonical AEAD open
 from zk_drill_proof import generate_proof_packet, verify_proof_packet, MAGIC as ZK_MAGIC
+from frontier_issue_keys import ensure_issue_keys, existing_issue_key_dir
 from language_u_exact_codec import decode_payload as decode_language_u, MAGIC as LU_MAGIC
 
 FRONTIER_PYTHON = Path(os.environ.get("FRONTIER_PYTHON", str(Path.home() / "llm-venv/bin/python")))
@@ -191,12 +192,12 @@ def arm_rx_bg(seconds=600):
 
 def validate_peer_proof_metadata(metadata: dict, transport_path: Path,
                                  issue_number: int,
-                                 expected_verifying_key_sha256: str) -> str:
-    """Fail closed and return the prover's declared firmware SHA-256.
+                                 expected_verifying_key_sha256: str,
+                                 expected_issue_id: str | None = None) -> str:
+    """Fail closed on a proof not bound to the exact issue, transport and VK.
 
-    Both nodes pin the same circuit VK. Never accept a replacement VK from a bus
-    event. Firmware is node-specific public proof metadata and MUST come from the
-    prover, not silently default to the receiver's own binary.
+    Each Frontier issue pins its own setup. Firmware remains node-specific public
+    metadata from the prover, never the receiver's local binary.
     """
     for field in ("firmware_sha256", "verifying_key_sha256",
                   "transport_sha256", "payload_sha256"):
@@ -214,17 +215,27 @@ def validate_peer_proof_metadata(metadata: dict, transport_path: Path,
         raise ValueError("prover VK != pinned fleet VK")
     if metadata.get("issue_number") != issue_number:
         raise ValueError("proof issue mismatch")
+    if expected_issue_id is not None:
+        if metadata.get("issue_id") != expected_issue_id:
+            raise ValueError("proof issue ID mismatch")
+        expected_policy = "public" if issue_number % 2 == 0 else "withheld"
+        if metadata.get("key_publication") != expected_policy:
+            raise ValueError("proof key publication policy mismatch")
     return metadata["firmware_sha256"]
 
 
 def verify_declared_proof_packet(proof_path: Path, transport_path: Path,
                                  metadata: dict, issue_number: int,
-                                 expected_verifying_key_sha256: str) -> bool:
+                                 expected_verifying_key_sha256: str,
+                                 key_dir: Path | None = None,
+                                 expected_issue_id: str | None = None) -> bool:
     firmware_sha256 = validate_peer_proof_metadata(
-        metadata, transport_path, issue_number, expected_verifying_key_sha256)
+        metadata, transport_path, issue_number, expected_verifying_key_sha256,
+        expected_issue_id=expected_issue_id)
     return verify_proof_packet(
         proof_path, transport_path, gateway_address=ALPHA_PUB,
-        firmware_sha256=firmware_sha256)
+        firmware_sha256=firmware_sha256,
+        key_dir=key_dir or (REPO / "keys"))
 
 
 def scan_rx_payloads(expected_sizes=None):
@@ -389,7 +400,6 @@ def step():
     # scan RF for B->A sealed payloads (ack, solutions, and ZK proof packets)
     payloads = scan_rx_payloads(expected_sizes)
     proof_payloads = [p for p in payloads if p.get("kind") == "zk_proof"]
-    expected_vk_sha = hashlib.sha256((REPO / "keys" / "verifying_key.bin").read_bytes()).hexdigest()
     proof_declarations = []
     for event in br:
         data = event.get("data", {})
@@ -413,11 +423,13 @@ def step():
                     if (declaration["transport_sha256"] != p["transport_sha256"]
                             or declaration["zk_proof_sha256"] != proof["sha256"]):
                         continue
+                    key_dir, key_manifest = existing_issue_key_dir(declaration["issue_id"])
                     if not verify_declared_proof_packet(
                             proof_path, transport_path, declaration,
-                            issue_number, expected_vk_sha):
+                            issue_number, key_manifest["verifying_key_sha256"],
+                            key_dir=key_dir, expected_issue_id=declaration["issue_id"]):
                         continue
-                except (ValueError, TypeError, KeyError):
+                except (ValueError, TypeError, KeyError, FileNotFoundError, RuntimeError):
                     continue
                 p["zk_valid"] = True
                 p["zk_issue_id"] = declaration["issue_id"]
@@ -564,7 +576,10 @@ def step():
             proof_packet = FRAMES / f"{iid}_proof_packet.zkdp"
             proof_public = ATTEST / f"{iid}_A_to_B_groth16.json"
             ATTEST.mkdir(exist_ok=True)
-            proof = generate_proof_packet(transport_path, idx + 1, proof_packet, proof_public)
+            key_manifest = ensure_issue_keys(iid)
+            key_dir = existing_issue_key_dir(iid)[0]
+            proof = generate_proof_packet(
+                transport_path, idx + 1, proof_packet, proof_public, key_dir=key_dir)
             pdir = FRAMES / f"{iid}_proof"
             pman = seal(proof_packet, BRAVO_PUB, pdir, codec="raw")
             logf, tail = fire(fdir, f"issue_{iid}_lucx")
@@ -593,7 +608,10 @@ def step():
                 "transport_bytes": man["transport_bytes"], "zk_required": True,
                 "zk_proof_sha256": hashlib.sha256(proof_packet.read_bytes()).hexdigest(),
                 "zk_proof_frames": pman["total_chunks"],
-                "note": "capture LUCX1 data + ZKDP proof chirps; decode exact UTF-8, verify Groth16 against transport.bin, solve; return LUCX1 solution plus separate ZKDP proof bound to its compressed transport",
+                "firmware_sha256": proof["firmware_sha256"],
+                "verifying_key_sha256": proof["verifying_key_sha256"],
+                "key_publication": proof["key_publication"],
+                "note": "capture LUCX1 data + ZKDP proof chirps; decode exact UTF-8, verify Groth16 against this issue's transport.bin and setup; solve; return LUCX1 solution plus separate ZKDP proof bound to its compressed transport and issue setup",
                 "alpha_pub_for_reply": ALPHA_PUB})
             ensure_attest(iid, "A_to_B_issue", sha, f"TX_DONE {tail}"[:110])
             save_state(s)
