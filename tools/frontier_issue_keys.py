@@ -54,6 +54,21 @@ def _write_json_private(path: Path, value: dict[str, Any]) -> None:
     os.replace(temporary, path)
 
 
+def _read_setup_directory(directory: Path, issue_id: str) -> dict[str, Any]:
+    files = [directory / name for name in ("proving_key.bin", "verifying_key.bin", "setup_manifest.json")]
+    if not all(path.is_file() for path in files):
+        raise RuntimeError(f"incomplete setup for {issue_id}: {directory}")
+    manifest = json.loads(files[2].read_text())
+    if manifest.get("issue_id") != issue_id:
+        raise RuntimeError("setup issue ID mismatch")
+    if manifest.get("publication") != publication_policy(issue_id):
+        raise RuntimeError("setup publication policy mismatch")
+    for name, field in (("proving_key.bin", "proving_key_sha256"), ("verifying_key.bin", "verifying_key_sha256")):
+        if _sha256(directory / name) != manifest.get(field):
+            raise RuntimeError(f"{name} hash mismatch")
+    return manifest
+
+
 def ensure_issue_keys(
     issue_id: str,
     private_root: str | Path = DEFAULT_PRIVATE_ROOT,
@@ -71,6 +86,22 @@ def ensure_issue_keys(
     key_paths = [private_dir / name for name in KEY_NAMES]
     if any(path.exists() for path in key_paths) and not all(path.is_file() for path in key_paths):
         raise RuntimeError(f"incomplete setup for {issue_id}; refusing to mix key generations")
+
+    if public_dir.exists():
+        if publication == "withheld":
+            raise RuntimeError("withheld issue unexpectedly has public key directory")
+        public_manifest = _read_setup_directory(public_dir, issue_id)
+        if any(path.exists() for path in key_paths):
+            private_manifest = _read_setup_directory(private_dir, issue_id)
+            for field in ("proving_key_sha256", "verifying_key_sha256"):
+                if private_manifest[field] != public_manifest[field]:
+                    raise RuntimeError("private and published issue setups differ")
+        else:
+            # Public even setups are recoverable; never replace an issued key.
+            for name in KEY_NAMES:
+                shutil.copy2(public_dir / name, private_dir / name)
+                os.chmod(private_dir / name, 0o600)
+            _write_json_private(private_dir / "setup_manifest.json", public_manifest)
 
     if not all(path.is_file() for path in key_paths):
         environment = os.environ.copy()

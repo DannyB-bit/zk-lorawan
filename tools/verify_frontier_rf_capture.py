@@ -24,7 +24,8 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def parse_capture(log_path: Path, secret_hex: str) -> tuple[list[dict], list[dict]]:
+def parse_capture(log_path: Path, secret_hex: str,
+                  declared_frame_sets: list[list[str]] | None = None) -> tuple[list[dict], list[dict]]:
     text = log_path.read_text(errors="replace")
     frames: dict[str, dict] = {}
     for block in re.split(r"----- LoRa packet -----", text)[1:]:
@@ -63,14 +64,41 @@ def parse_capture(log_path: Path, secret_hex: str) -> tuple[list[dict], list[dic
             "rssi_dbm": float(rssi.group(1)) if rssi else None,
             "spreading_factor": int(datr.group(1)) if datr else None,
         }
-    groups: dict[int, dict[int, dict]] = {}
-    for frame in frames.values():
-        group = groups.setdefault(frame["total"], {})
-        if frame["index"] in group:
-            raise RuntimeError("conflicting duplicate chunk index")
-        group[frame["index"]] = frame
+    if declared_frame_sets is not None:
+        groups = {}
+        previously_declared = set()
+        for group_id, declared in enumerate(declared_frame_sets):
+            if len(declared) != len(set(declared)):
+                raise RuntimeError("duplicate frame in declared message")
+            if previously_declared.intersection(declared):
+                raise RuntimeError("one frame declared in multiple messages")
+            previously_declared.update(declared)
+            chunks = {}
+            for digest in declared:
+                frame = frames.get(digest)
+                if frame is None:
+                    continue
+                if frame["index"] in chunks:
+                    raise RuntimeError("conflicting declared chunk index")
+                chunks[frame["index"]] = frame
+            if chunks:
+                totals = {frame["total"] for frame in chunks.values()}
+                if len(totals) != 1:
+                    raise RuntimeError("declared message mixes chunk counts")
+                total = totals.pop()
+                if len(declared) != total:
+                    raise RuntimeError("declared message frame count mismatch")
+                groups[group_id] = (total, chunks)
+    else:
+        legacy_groups: dict[int, dict[int, dict]] = {}
+        for frame in frames.values():
+            group = legacy_groups.setdefault(frame["total"], {})
+            if frame["index"] in group:
+                raise RuntimeError("ambiguous undeclared streams with equal chunk counts")
+            group[frame["index"]] = frame
+        groups = {total: (total, chunks) for total, chunks in legacy_groups.items()}
     complete = []
-    for total, chunks in sorted(groups.items()):
+    for group_id, (total, chunks) in sorted(groups.items()):
         if len(chunks) != total or set(chunks) != set(range(total)):
             continue
         ordered = [chunks[index] for index in range(total)]
@@ -106,7 +134,12 @@ def main() -> int:
     if declaration.get("verifying_key_sha256") != args.expected_vk_sha256:
         raise RuntimeError("verifying key mismatch")
 
-    unique_frames, groups = parse_capture(args.rx_log, args.secret_key_file.read_text().strip())
+    unique_frames, groups = parse_capture(
+        args.rx_log, args.secret_key_file.read_text().strip(),
+        declared_frame_sets=[
+            verdict.get("solution_frame_sha256", []),
+            verdict.get("proof_frame_sha256", []),
+        ])
     by_magic: dict[bytes, dict] = {}
     for group in groups:
         if group["payload"].startswith(b"LUCX1"):
