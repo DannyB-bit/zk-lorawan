@@ -1,0 +1,27 @@
+{
+  "issue_id": "FRONTIER-GH-0060",
+  "issue_number": 60,
+  "packet_bytes": 326,
+  "payload_bytes": 1240,
+  "payload_sha256": "98d2f2b80a1c22b207b8ba093ac3a82c42c2acfd89df88d74abc51ccbb36d412",
+  "transport_sha256": "98d2f2b80a1c22b207b8ba093ac3a82c42c2acfd89df88d74abc51ccbb36d412",
+  "firmware_sha256": "85f6968410c8011b3ada78fc70db29024712114d5f6f00d4a7cbc950b4d43a67",
+  "key_experiment": "frontier-1000-per-issue-groth16-v1",
+  "key_publication": "public",
+  "proving_key_sha256": "86fbea0df5cd899489ce881e4178cb8691ef706a82f196c484f01ef1764899e9",
+  "verifying_key_sha256": "c2da66be84a681415175d7d7d1bc80aaf01a39cf2f2a6a4c0e263cb65679b87e",
+  "zk_proof_sha256": "5eb9845b804e69b5abf9ad4b0ce05adeb03e5f44e2ed2cbcf127a5621a19ae43",
+  "gateway_address": "c51a77e603e376223a3796a7817ead68333754cd677a6a06a5fb54be75bfb118",
+  "deposit_value": 100000,
+  "proof": {
+    "proof_a_compressed": "dc4a0dfb73235156194f2d66af9e0463f03be8a26374e5f8c0807b9e865c609b",
+    "proof_b_compressed": "48e7ba25d3ad98b70184ba01ae82025ae420efd8f8dfd7f70c2667e10a3b201574880e4d2566a09ddbb5505285286eb23515452686230624b7cba26cdacb6a03",
+    "proof_c_compressed": "9260af1bd1694a6a5bcdef3d2a5b4a246595083252c0919b476a23647212330f",
+    "identity_hash": "46c4b7344769a2819e734b3a4bfecd4dfe3ca5b480748a35af94fc26abb59701",
+    "nullifier_hash": "5ac6058bc2740edd86aa31369dd1a18448e32344a945e14b62ffeff5f2aeb42c",
+    "attestation_hash": "2b13bd6d3d4d0c62bb1ec4adda6240117cd45c6b14caeeef37f81886f7e9a601",
+    "ciphertext_hash": "223dedef3c77e8ec8168144e57304c8347a2e1787024d1f927bb402dfa26502b",
+    "payload_sha256": "98d2f2b80a1c22b207b8ba093ac3a82c42c2acfd89df88d74abc51ccbb36d412",
+    "payload_commitment": "76af7f2828333794eb7db024b9cf7d511a56e5244aec814f836e335c73e67305"
+  }
+}

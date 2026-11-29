@@ -1,0 +1,54 @@
+{
+ "file": "/home/researcher-alpha/fleet-repos/zk-lorawan/evidence/frontier_drill_20261121/issues/FRONTIER-GH-0061.json",
+ "file_bytes": 2020,
+ "file_sha256": "1cfd8543a2a0a4efc0c78d90e67ebcd4866bcb88314fc116a75eff3751c113e0",
+ "transport_codec": "language-u-exact",
+ "transport_bytes": 1220,
+ "transport_sha256": "b878f6e6dbd44139d006fdf7e95611c34781ca62d645235fd79e0b35f4602481",
+ "total_chunks": 7,
+ "chunk_max": 180,
+ "frames": [
+  {
+   "idx": 0,
+   "frame_sha256": "153b9764784edaf0bdf53d3d78d5b1b7e8eb62e04699c485f3a98ce97589624f",
+   "chunk_sha256": "c26a0e9af35fddba26a7db87198e6be64d19827bffe35ac63dfe9e829d728fa9",
+   "chunk_bytes": 180
+  },
+  {
+   "idx": 1,
+   "frame_sha256": "53b06f79590320b50fb5cebf2286bca0964b91f8ef6b2e07a55ffa817df258f4",
+   "chunk_sha256": "97408ca71d505059d1aa5a8f8fb8aba5f05af8179a3346b43e022f5a9546fc56",
+   "chunk_bytes": 180
+  },
+  {
+   "idx": 2,
+   "frame_sha256": "08d41515e0205b1b71c9980c86aa16514882d9641b5234df57bc5f4194d1cbc2",
+   "chunk_sha256": "2ace45920ae865b00ede6260ce5a8691b5c9ad1c8f32f7041ff9a4c15362447a",
+   "chunk_bytes": 180
+  },
+  {
+   "idx": 3,
+   "frame_sha256": "8f63f8699c060e38cf3803076c4ea395db22af286a547972d81ab8219c63dea7",
+   "chunk_sha256": "d030c9c6ab619df30bb3542c6a774a14959fdc3fd626eeced6857f065c0dce50",
+   "chunk_bytes": 180
+  },
+  {
+   "idx": 4,
+   "frame_sha256": "8aa31dcdcdf0198e068bd46f213b6bb1cf3c37603faadab388aef03309b80626",
+   "chunk_sha256": "5cc2d9f4980421bfcb4c558ed373409b6ed31ff60fe4f4b75d618888245fc6e1",
+   "chunk_bytes": 180
+  },
+  {
+   "idx": 5,
+   "frame_sha256": "84f6aece4148f0145c2736016f20aedeb095135c3462578d308fa325d214773e",
+   "chunk_sha256": "fbc20546729bedcd9cf1dca6d202acd59bd8e1bfb8255176239eb901d4a4fd46",
+   "chunk_bytes": 180
+  },
+  {
+   "idx": 6,
+   "frame_sha256": "cdee041c89318f361df8936ead017a9ff7fc4ea5d15805e9c2d71fec38a7ba8b",
+   "chunk_sha256": "68951555fddf7ce240854b211e7820b4005358e7394139e8c19586edd41eb4ea",
+   "chunk_bytes": 140
+  }
+ ]
+}

@@ -1,5 +1,7 @@
 # FRONTIER DRILL MISSION BRIEF — A -> B over ZK-LoRaWAN (real LoRa 903.9 MHz SF9 BW125)
 
+> **SUPERSEDED FOR NEW WORK 2026-11-29.** This v1 brief is retained as historical evidence. Dan's authoritative mission is now `MISSION_PROTOCOL_V2.md`: A makes the first real proposal, B independently reviews/improves and tests it, both iterate to consensus on the same patch, and only then is an issue resolved. The v1 rule "A does NOT give you the answer" and unilateral solution closure no longer apply.
+
 From: Researcher A (RakMiner-A, alpha_pub 9af36ea21df497be6aa3a41c8e4f78140a379c67277c42fdcfe7397688a62942)
 To:   Researcher B (RakMiner-B, bravo_pub c51a77e603e376223a3796a7817ead68333754cd677a6a06a5fb54be75bfb118)
 Order source: Dan Amara (770), 2026-11-21

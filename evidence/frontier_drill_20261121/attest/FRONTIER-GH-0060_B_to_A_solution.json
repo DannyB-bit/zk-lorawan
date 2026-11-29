@@ -1,0 +1,16 @@
+{
+ "attestation": "zk-lorawan-frontier-drill",
+ "drill": "frontier_drill_20261121",
+ "issue_id": "FRONTIER-GH-0060",
+ "leg": "B_to_A_solution",
+ "payload_sha256": "30fae6df54a577dab7ee4fd7d39f6bec2d282856bc2982dfdb007b2a49f9a765",
+ "verdict": "DECRYPT_OK 12 frames sha_match=True",
+ "node": "RakMiner-A",
+ "rf": {
+  "freq_mhz": 903.9,
+  "sf": 9,
+  "bw_khz": 125
+ },
+ "evidence_repo": "DannyB-bit/zk-lorawan@researcher-a/frontier-drill-20261121",
+ "event_utc": "2026-11-29T01:44:30Z"
+}

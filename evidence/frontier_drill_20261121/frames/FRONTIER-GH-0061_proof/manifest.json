@@ -1,0 +1,24 @@
+{
+ "file": "/home/researcher-alpha/fleet-repos/zk-lorawan/evidence/frontier_drill_20261121/frames/FRONTIER-GH-0061_proof_packet.zkdp",
+ "file_bytes": 326,
+ "file_sha256": "1e5ece23209ce0f06b69b55b689840a77e9a20197dbef06bb7a6ae3deeb16821",
+ "transport_codec": "raw",
+ "transport_bytes": 326,
+ "transport_sha256": "1e5ece23209ce0f06b69b55b689840a77e9a20197dbef06bb7a6ae3deeb16821",
+ "total_chunks": 2,
+ "chunk_max": 180,
+ "frames": [
+  {
+   "idx": 0,
+   "frame_sha256": "5ffdb5c625f0e5e04038a992edc0369b80370a3f0e701fd40999fcd04b735e2d",
+   "chunk_sha256": "e99a2617b66447c5799e117ea367ddf2b77ec4ff69ce53815f3513cba98a276b",
+   "chunk_bytes": 180
+  },
+  {
+   "idx": 1,
+   "frame_sha256": "9edd1d24f761a96460dd93a52848fc99bc61f3aa34db2f21173cf8a8e76d75f5",
+   "chunk_sha256": "14b5f580cfb58e53d4fc9f3b4a8d5ad2112a8891a93bc693c5e756681ff01cc9",
+   "chunk_bytes": 146
+  }
+ ]
+}

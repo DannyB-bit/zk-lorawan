@@ -21,7 +21,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 TOOLS = REPO / "tools"
-BENCH = Path("/home/researcher-alpha/fleet-repos/frontier-1000-complex-github-issues-benchmark/frontier_1000_complex_github_issues_exam.json")
+BENCH_DIR = HERE / "benchmark_issues"  # one small JSON per issue; no monolithic hot-loop read
 LOGS = HERE / "logs"
 FRAMES = HERE / "frames"
 ISSUES = HERE / "issues"
@@ -31,9 +31,21 @@ for d in (LOGS, FRAMES, ISSUES, SOLS):
 
 BRAVO_PUB = "c51a77e603e376223a3796a7817ead68333754cd677a6a06a5fb54be75bfb118"
 ALPHA_PUB = "9af36ea21df497be6aa3a41c8e4f78140a379c67277c42fdcfe7397688a62942"
-ALPHA_SK = Path("/home/researcher-alpha/.config/solana/chirp245_alpha_sk.key").read_text().strip()
+ALPHA_SK_PATH = Path(os.environ.get(
+    "FRONTIER_ALPHA_SK",
+    str(Path.home() / ".config" / "solana" / "chirp245_alpha_sk.key")))
 BUS = os.environ.get("FRONTIER_BUS", "http://127.0.0.1:8643")  # PII policy: no LAN IPs in public repo (Dan 2026-11-25)
-TOKEN = os.environ["FLEET_FAST_TOKEN"]
+TOKEN = os.environ.get("FLEET_FAST_TOKEN")
+
+
+def alpha_secret() -> str:
+    return ALPHA_SK_PATH.read_text().strip()
+
+
+def bus_token() -> str:
+    if not TOKEN:
+        raise RuntimeError("FLEET_FAST_TOKEN is required for bus I/O")
+    return TOKEN
 TARGET = 1000         # Dan's order 2026-11-24: the FULL 1000-problem benchmark (was 100)
 DRILL = "frontier_drill_20261121"
 STATE = HERE / "state.json"
@@ -42,6 +54,7 @@ EVID = HERE / "EVIDENCE.jsonl"
 sys.path.insert(0, str(TOOLS))
 from chirp_raw_rx import decrypt_frame  # canonical AEAD open
 from zk_drill_proof import generate_proof_packet, verify_proof_packet, MAGIC as ZK_MAGIC
+from frontier_issue_keys import ensure_issue_keys, existing_issue_key_dir
 from language_u_exact_codec import decode_payload as decode_language_u, MAGIC as LU_MAGIC
 
 FRONTIER_PYTHON = Path(os.environ.get("FRONTIER_PYTHON", str(Path.home() / "llm-venv/bin/python")))
@@ -124,17 +137,24 @@ def load_state():
 
 
 def save_state(s):
-    STATE.write_text(json.dumps(s, indent=1))
+    # Atomic mission cursor: a timeout or power loss may leave a temporary file,
+    # never a truncated state.json. fsync before replacement for crash safety.
+    tmp = STATE.with_suffix(".json.tmp")
+    with tmp.open("w", encoding="utf-8") as handle:
+        json.dump(s, handle, indent=1)
+        handle.flush()
+        os.fsync(handle.fileno())
+    os.replace(tmp, STATE)
 
 
 def bus_get(since):
-    url = f"{BUS}/events?since={since}&token={TOKEN}"
+    url = f"{BUS}/events?since={since}&token={bus_token()}"
     with urllib.request.urlopen(url, timeout=10) as r:
         return json.load(r).get("events", [])
 
 
 def bus_post(etype, data):
-    body = json.dumps({"token": TOKEN, "type": etype, "data": data}).encode()
+    body = json.dumps({"token": bus_token(), "type": etype, "data": data}).encode()
     req = urllib.request.Request(BUS + "/events", data=body,
                                  headers={"Content-Type": "application/json"}, method="POST")
     with urllib.request.urlopen(req, timeout=10) as r:
@@ -182,9 +202,62 @@ def arm_rx_bg(seconds=600):
     return logf.name
 
 
-def scan_rx_payloads():
-    """Scan all frontier RX logs -> unique 245B frames -> decrypt with alpha_sk ->
-    reassemble RAW (0x02) files. Returns list of {sha256, bytes, source_log}."""
+def validate_peer_proof_metadata(metadata: dict, transport_path: Path,
+                                 issue_number: int,
+                                 expected_verifying_key_sha256: str,
+                                 expected_issue_id: str | None = None) -> str:
+    """Fail closed on a proof not bound to the exact issue, transport and VK.
+
+    Each Frontier issue pins its own setup. Firmware remains node-specific public
+    metadata from the prover, never the receiver's local binary.
+    """
+    for field in ("firmware_sha256", "verifying_key_sha256",
+                  "transport_sha256", "payload_sha256"):
+        value = metadata.get(field)
+        if not isinstance(value, str) or len(value) != 64:
+            raise ValueError(f"missing/invalid {field}")
+        if any(c not in "0123456789abcdef" for c in value):
+            raise ValueError(f"non-canonical {field}")
+    transport_sha256 = hashlib.sha256(transport_path.read_bytes()).hexdigest()
+    if metadata["transport_sha256"] != transport_sha256:
+        raise ValueError("proof transport_sha256 != recovered transport")
+    if metadata["payload_sha256"] != transport_sha256:
+        raise ValueError("proof payload_sha256 != recovered transport")
+    if metadata["verifying_key_sha256"] != expected_verifying_key_sha256:
+        raise ValueError("prover VK != pinned fleet VK")
+    if metadata.get("issue_number") != issue_number:
+        raise ValueError("proof issue mismatch")
+    if expected_issue_id is not None:
+        if metadata.get("issue_id") != expected_issue_id:
+            raise ValueError("proof issue ID mismatch")
+        expected_policy = "public" if issue_number % 2 == 0 else "withheld"
+        if metadata.get("key_publication") != expected_policy:
+            raise ValueError("proof key publication policy mismatch")
+    return metadata["firmware_sha256"]
+
+
+def verify_declared_proof_packet(proof_path: Path, transport_path: Path,
+                                 metadata: dict, issue_number: int,
+                                 expected_verifying_key_sha256: str,
+                                 key_dir: Path | None = None,
+                                 expected_issue_id: str | None = None) -> bool:
+    firmware_sha256 = validate_peer_proof_metadata(
+        metadata, transport_path, issue_number, expected_verifying_key_sha256,
+        expected_issue_id=expected_issue_id)
+    return verify_proof_packet(
+        proof_path, transport_path, gateway_address=ALPHA_PUB,
+        firmware_sha256=firmware_sha256,
+        key_dir=key_dir or (REPO / "keys"))
+
+
+def scan_rx_payloads(expected_sizes=None):
+    """Scan RF logs and reassemble exact declared transports.
+
+    expected_sizes maps chunk count to declared byte lengths. Zero-valued payload
+    bytes are never stripped when a declaration exists; legacy candidates remain
+    available only for pre-declaration evidence.
+    """
+    expected_sizes = expected_sizes or {}
     out = []
     seen = set()
     for lf in sorted(LOGS.glob("rx_*.log")):
@@ -205,19 +278,26 @@ def scan_rx_payloads():
                 continue
             seen.add(sha)
             try:
-                pt = decrypt_frame(payload, ALPHA_SK)
+                pt = decrypt_frame(payload, alpha_secret())
             except Exception:
                 continue  # not sealed to alpha (e.g. our own A->B frames echoed) — skip
             if pt[0] != 0x02:
                 continue
             out.append({"frame_sha": sha, "total": pt[1], "idx": pt[2],
-                        "chunk": pt[3:].rstrip(b"\x00"), "log": lf.name})
+                        "chunk": pt[3:], "stripped_chunk": pt[3:].rstrip(b"\x00"),
+                        "log": lf.name})
     # Reassemble per (total, rx_log) burst first, then per-total global fallback.
     # Two different solutions can share a chunk count; global-only grouping would
     # mix their frames and corrupt the payload. Return ALL complete candidates
     # (deduped by sha) so the solver can select by bravo's verdict sha.
-    def reassemble(chunks):
-        transport = b"".join(chunks[i]["chunk"] for i in range(len(chunks)))
+    def reassemble(chunks, expected_size=None):
+        if expected_size is None:
+            transport = b"".join(chunks[i]["stripped_chunk"] for i in range(len(chunks)))
+        else:
+            padded = b"".join(chunks[i]["chunk"] for i in range(len(chunks)))
+            if not 0 <= len(padded) - expected_size < 180 or any(padded[expected_size:]):
+                return None
+            transport = padded[:expected_size]
         transport_sha = hashlib.sha256(transport).hexdigest()
         if transport.startswith(LU_MAGIC):
             try:
@@ -247,25 +327,104 @@ def scan_rx_payloads():
     for (total, _log), chunks in groups.items():
         if len(chunks) != total:
             continue
-        r = reassemble(chunks)
-        if r["sha256"] not in seen_sha:
-            seen_sha.add(r["sha256"])
-            results.append(r)
+        for expected_size in [None] + list(expected_sizes.get(total, [])):
+            r = reassemble(chunks, expected_size)
+            if r is not None and r["sha256"] not in seen_sha:
+                seen_sha.add(r["sha256"])
+                results.append(r)
     return results
 
 
+# Successful native checks are reusable only for the exact cryptographic binding.
+# The cache is process-local, bounded, and never populated by a failed check.
+_VALID_DECLARED_PROOFS = {}
+_VALID_DECLARED_PROOF_LIMIT = 4096
+
+
+def bind_declared_proofs(root: Path, payloads, proof_payloads, proof_declarations):
+    """Bind recovered data to declarations without an E-by-P-by-D search.
+
+    Declarations and proofs are indexed by their declared hashes. At most one
+    native verification is performed per distinct issue/transport/proof/VK/
+    firmware tuple; duplicate captures and later polling cycles reuse only a
+    previously successful result. Each payload retains all valid issue bindings.
+    """
+    proofs_by_sha = {
+        proof.get("sha256"): proof for proof in proof_payloads
+        if isinstance(proof.get("sha256"), str)
+    }
+    declarations_by_transport = {}
+    for declaration in proof_declarations:
+        transport_sha = declaration.get("transport_sha256")
+        proof_sha = declaration.get("zk_proof_sha256")
+        issue_id = declaration.get("issue_id")
+        if all(isinstance(value, str) for value in
+               (transport_sha, proof_sha, issue_id)):
+            declarations_by_transport.setdefault(transport_sha, []).append(declaration)
+
+    for payload in payloads:
+        payload["zk_bindings"] = {}
+        if payload.get("kind") != "data":
+            continue
+        transport_sha = payload.get("transport_sha256")
+        declarations = declarations_by_transport.get(transport_sha, [])
+        if not declarations:
+            continue
+        transport_path = VERIFY / (transport_sha + ".lucx")
+        transport_path.write_bytes(payload["transport_bytes"])
+        for declaration in declarations:
+            issue_id = declaration["issue_id"]
+            proof = proofs_by_sha.get(declaration["zk_proof_sha256"])
+            if proof is None:
+                continue
+            proof_sha = proof["sha256"]
+            cache_key = (
+                issue_id, transport_sha, proof_sha,
+                declaration.get("verifying_key_sha256"),
+                declaration.get("firmware_sha256"),
+            )
+            binding = _VALID_DECLARED_PROOFS.get(cache_key)
+            if binding is None:
+                try:
+                    issue_number = int(issue_id.rsplit("-", 1)[1])
+                    proof_path = VERIFY / (proof_sha + ".zkdp")
+                    proof_path.write_bytes(proof["bytes"])
+                    key_dir, key_manifest = existing_issue_key_dir(issue_id)
+                    if not verify_declared_proof_packet(
+                            proof_path, transport_path, declaration,
+                            issue_number, key_manifest["verifying_key_sha256"],
+                            key_dir=key_dir, expected_issue_id=issue_id):
+                        continue
+                except (ValueError, TypeError, KeyError, FileNotFoundError,
+                        RuntimeError):
+                    continue
+                binding = {
+                    "zk_proof_sha256": proof_sha,
+                    "zk_proof_frames": len(proof["frames"]),
+                    "zk_prover_firmware_sha256": declaration["firmware_sha256"],
+                }
+                if len(_VALID_DECLARED_PROOFS) >= _VALID_DECLARED_PROOF_LIMIT:
+                    _VALID_DECLARED_PROOFS.pop(next(iter(_VALID_DECLARED_PROOFS)))
+                _VALID_DECLARED_PROOFS[cache_key] = binding
+            payload["zk_bindings"][issue_id] = dict(binding)
+        payload["zk_valid"] = bool(payload["zk_bindings"])
+
+
 def git_commit(msg):
-    # refresh the measured calibration dossier so every commit carries fresh metrics
+    # Commit evidence to the current researcher branch only. Never rebase a live
+    # drill onto another branch or push directly to master (fleet PR law).
     subprocess.run([sys.executable, str(HERE / "frontier_metrics.py")], capture_output=True)
     subprocess.run(["git", "-C", str(REPO), "add", "-A", "evidence/frontier_drill_20261121"],
                    capture_output=True)
     r = subprocess.run(["git", "-C", str(REPO), "commit", "-m", msg, "--allow-empty"],
                        capture_output=True, text=True)
-    # self-heal against concurrent fleet commits to master (B/docs/CI), then push
-    subprocess.run(["git", "-C", str(REPO), "pull", "--rebase", "origin", "master"],
-                   capture_output=True, text=True)
+    branch = subprocess.run(["git", "-C", str(REPO), "rev-parse", "--abbrev-ref", "HEAD"],
+                            capture_output=True, text=True, check=True).stdout.strip()
+    if branch in {"HEAD", "master", "main"}:
+        log(f"git push refused on protected/detached branch: {branch}")
+        return False
     p = subprocess.run(["git", "-C", str(REPO), "push", "origin",
-                        "master"], capture_output=True, text=True)
+                        f"HEAD:{branch}"], capture_output=True, text=True)
     log(f"git commit: {r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr.strip()[:120]} | push rc={p.returncode}")
     return r.returncode == 0
 
@@ -277,7 +436,13 @@ def bravo_events(events):
 
 def step():
     s = load_state()
-    bench = json.loads(BENCH.read_text())
+    # Dan's 2026-11-29 protocol v2 requires A-first engineering, independent B
+    # review, real tests on both nodes, and mutual patch consensus. The v1 loop
+    # below transported an issue-only payload and accepted one B response, so it
+    # must remain fail-closed until the v2 state machine is implemented.
+    if s.get("protocol_version") == 2:
+        log(f"PROTOCOL_V2_HOLD current={s.get('current_issue')} consensus={len(s.get('consensus_solved', []))}/{s.get('target', TARGET)} legacy={len(s.get('legacy_transport_solved', s.get('solved', [])))}")
+        return
     # Fetch new events since cursor, plus a lookback window for context (b_alive, rx_window)
     since = max(0, s["bus_seq_last"] - 100)
     events = bus_get(since)
@@ -309,24 +474,29 @@ def step():
         if e.get("data", {}).get("node") == "bravo" or e.get("type", "") != "heartbeat_alpha":
             log(f"bus bravo event seq={e['seq']} type={e['type']} data={str(e.get('data', {}))[:160]}")
 
-    # scan RF for B->A sealed payloads (ack, solutions, and ZK proof packets)
-    payloads = scan_rx_payloads()
-    proof_payloads = [p for p in payloads if p.get("kind") == "zk_proof"]
-    for p in payloads:
-        if p.get("kind") != "data":
+    # Declared lengths distinguish real trailing zero bytes from chunk padding.
+    expected_sizes = {}
+    for event in br:
+        data = event.get("data", {})
+        if event.get("type") != "frontier_solution_verdict":
             continue
-        transport_path = VERIFY / (p["transport_sha256"] + ".lucx")
-        transport_path.write_bytes(p["transport_bytes"])
-        for proof in proof_payloads:
-            proof_path = VERIFY / (proof["sha256"] + ".zkdp")
-            proof_path.write_bytes(proof["bytes"])
-            if verify_proof_packet(proof_path, transport_path, gateway_address=ALPHA_PUB):
-                p["zk_valid"] = True
-                p["zk_proof_sha256"] = proof["sha256"]
-                p["zk_proof_frames"] = len(proof["frames"])
-                break
-        if not p.get("zk_valid"):
-            p["zk_valid"] = False
+        for count_key, size_key in [("solution_chirps", "transport_bytes"),
+                                    ("proof_chirps", "zkdp_bytes")]:
+            if isinstance(data.get(count_key), int) and isinstance(data.get(size_key), int):
+                expected_sizes.setdefault(data[count_key], set()).add(data[size_key])
+    # scan RF for B->A sealed payloads (ack, solutions, and ZK proof packets)
+    payloads = scan_rx_payloads(expected_sizes)
+    proof_payloads = [p for p in payloads if p.get("kind") == "zk_proof"]
+    proof_declarations = []
+    for event in br:
+        data = event.get("data", {})
+        proof_sha = data.get("zk_proof_sha256") or data.get("proof_sha256")
+        if (data.get("issue_id") and data.get("transport_sha256") and proof_sha
+                and data.get("firmware_sha256") and data.get("verifying_key_sha256")):
+            declaration = dict(data)
+            declaration["zk_proof_sha256"] = proof_sha
+            proof_declarations.append(declaration)
+    bind_declared_proofs(REPO, payloads, proof_payloads, proof_declarations)
     verdict_shas = {e["data"].get("issue_id"): e["data"].get("payload_sha256")
                     for e in br if e["type"] == "frontier_solution_verdict"}
     # STRICT manifest binding (2026-11-25, after the 0036 mixed-capture incident):
@@ -352,11 +522,15 @@ def step():
                 if not cap_shas or not cap_shas.issubset(declared) or p["sha256"] != verdict_shas.get(iid):
                     log(f"REJECT mixed/unbound capture for {iid}: {len(cap_shas)} frames, subset_of_manifest={cap_shas.issubset(declared)}, sha_match={p['sha256'] == verdict_shas.get(iid)}")
                     continue
-            if not p.get("zk_valid"):
-                log(f"REJECT {iid}: ZK_PROOF_REQUIRED_OR_INVALID")
+            binding = p.get("zk_bindings", {}).get(iid)
+            if binding is None:
+                # already-solved issues are grandfathered; re-rejecting them every
+                # tick is log spam (they are re-scanned from old RX logs each step)
+                if iid not in s["solved"]:
+                    log(f"REJECT {iid}: ZK_PROOF_REQUIRED_OR_INVALID")
                 continue
             entry = {"sha256": p["sha256"], "payload": j, "frames": p.get("frames", []),
-                     "zk_valid": True, "zk_proof_sha256": p["zk_proof_sha256"],
+                     "zk_valid": True, "zk_proof_sha256": binding["zk_proof_sha256"],
                      "transport_sha256": p["transport_sha256"]}
             if iid not in solutions or p["sha256"] == verdict_shas.get(iid):
                 # first candidate wins unless a later one matches bravo's verdict sha
@@ -418,7 +592,7 @@ def step():
             save_state(s)
             return
         idx = len(s["solved"])
-        issue = bench[idx]
+        issue = json.loads((BENCH_DIR / f"{idx:04d}.json").read_text())
         iid = issue["issue_id"]
         if iid in s.get("held", []):
             log(f"{iid} is HELD by operator - not firing; waiting")
@@ -436,15 +610,33 @@ def step():
         src = ISSUES / f"{iid}.json"
         src.write_text(json.dumps(payload, indent=1))
         sha = hashlib.sha256(src.read_bytes()).hexdigest()
+        # Bravo's explicit, issue-bound receiver declaration is authoritative for
+        # the A_to_B leg. Alpha's own RX window only covers the return solution.
+        b_window_open = next((e["data"] for e in reversed(br)
+                              if e.get("type") == "frontier_issue_window_open"
+                              and e.get("data", {}).get("issue_id") == iid
+                              and e.get("data", {}).get("from") == "bravo"
+                              and e.get("data", {}).get("leg") == "A_to_B"), None)
+        if b_window_open:
+            try:
+                close_ts = datetime.datetime.fromisoformat(
+                    b_window_open["closes_at_utc"].replace("Z", "+00:00")).timestamp()
+                if time.time() >= close_ts:
+                    b_window_open = None
+            except (KeyError, ValueError):
+                b_window_open = None
         # fire only when B has declared an open RX window (LoRa is not store-and-forward)
-        if window_open:
+        if window_open or b_window_open:
             fdir = FRAMES / iid
             man = seal(src, BRAVO_PUB, fdir, codec="language-u-exact")
             transport_path = fdir / "transport.bin"
             proof_packet = FRAMES / f"{iid}_proof_packet.zkdp"
             proof_public = ATTEST / f"{iid}_A_to_B_groth16.json"
             ATTEST.mkdir(exist_ok=True)
-            proof = generate_proof_packet(transport_path, idx + 1, proof_packet, proof_public)
+            key_manifest = ensure_issue_keys(iid)
+            key_dir = existing_issue_key_dir(iid)[0]
+            proof = generate_proof_packet(
+                transport_path, idx + 1, proof_packet, proof_public, key_dir=key_dir)
             pdir = FRAMES / f"{iid}_proof"
             pman = seal(proof_packet, BRAVO_PUB, pdir, codec="raw")
             logf, tail = fire(fdir, f"issue_{iid}_lucx")
@@ -473,12 +665,24 @@ def step():
                 "transport_bytes": man["transport_bytes"], "zk_required": True,
                 "zk_proof_sha256": hashlib.sha256(proof_packet.read_bytes()).hexdigest(),
                 "zk_proof_frames": pman["total_chunks"],
-                "note": "capture LUCX1 data + ZKDP proof chirps; decode exact UTF-8, verify Groth16 against transport.bin, solve; return LUCX1 solution plus separate ZKDP proof bound to its compressed transport",
+                "firmware_sha256": proof["firmware_sha256"],
+                "verifying_key_sha256": proof["verifying_key_sha256"],
+                "key_publication": proof["key_publication"],
+                "note": "capture LUCX1 data + ZKDP proof chirps; decode exact UTF-8, verify Groth16 against this issue's transport.bin and setup; solve; return LUCX1 solution plus separate ZKDP proof bound to its compressed transport and issue setup",
                 "alpha_pub_for_reply": ALPHA_PUB})
             ensure_attest(iid, "A_to_B_issue", sha, f"TX_DONE {tail}"[:110])
             save_state(s)
             git_commit(f"evidence(frontier-drill): issue {iid} (round {idx+1}) sealed+fired to B over real LoRa ({man['total_chunks']} chirps, sha {sha[:16]}...)")
         else:
+            # Pre-notice must precede the wait: Bravo's receiver automation keys
+            # off this event. The explicit note prevents it being mistaken for a
+            # claim that RF transmission has already occurred.
+            bus_post("frontier_issue_window", {
+                "to": "bravo", "from": "alpha", "drill": DRILL,
+                "issue_id": iid, "round": idx + 1, "payload_sha256": sha,
+                "freq_mhz": 903.9, "sf": 9, "bw_khz": 125,
+                "phase": "pre_fire_notice", "fired": False,
+                "note": "A holds fire until the coordinated RX window; B: arm receiver and acknowledge"})
             bus_post("frontier_issue_window_request", {
                 "drill": DRILL, "issue_id": iid, "round": idx + 1,
                 "note": "B: open RX window on 903.9 SF9 BW125 so A can fire the sealed issue"})

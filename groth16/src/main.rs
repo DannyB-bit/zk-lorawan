@@ -10,6 +10,7 @@ use ark_ff::PrimeField;
 use ark_groth16::{PreparedVerifyingKey, Proof, ProvingKey, VerifyingKey};
 use ark_serialize::{CanonicalDeserialize, CanonicalSerialize};
 use sha2::Digest;
+use std::path::PathBuf;
 
 use rand::SeedableRng;
 
@@ -20,11 +21,6 @@ pub const PROTOCOL_FEE_LAMPORTS: u64 = 50_000;
 pub const GATEWAY_REWARD_LAMPORTS: u64 = 100_000;
 pub const TOTAL_FEE_LAMPORTS: u64 = PROTOCOL_FEE_LAMPORTS + GATEWAY_REWARD_LAMPORTS;
 pub const MIMC_ROUNDS: usize = 220;
-
-/// Path for persisted proving/verifying keys (generated once, reused thereafter)
-const KEYS_DIR: &str = "keys";
-const PK_FILE: &str = "keys/proving_key.bin";
-const VK_FILE: &str = "keys/verifying_key.bin";
 
 // ============================================================================
 // ZK-LoRaWAN Proof Bundle (serialized for LoRa transmission)
@@ -53,31 +49,50 @@ pub struct ZKLoRaWANProver {
     pub constants: Vec<Fr>,
 }
 
+/// Select an isolated setup directory without changing the circuit or packet format.
+/// Default preserves the legacy shared setup; Frontier-1000 supplies one directory
+/// per issue through ZK_LORAWAN_KEY_DIR.
+fn key_dir() -> PathBuf {
+    std::env::var_os("ZK_LORAWAN_KEY_DIR")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("keys"))
+}
+
 impl ZKLoRaWANProver {
     /// Initialize the prover. Generates keys deterministically on first run
     /// so that fresh checkouts always match the deployed verifier's VK.
     pub fn new() -> Self {
         let constants = circuit::generate_mimc_constants(MIMC_ROUNDS);
+        let key_dir = key_dir();
+        let pk_path = key_dir.join("proving_key.bin");
+        let vk_path = key_dir.join("verifying_key.bin");
         let use_reproducible =
             std::env::var("ZK_LORAWAN_REPRODUCIBLE_SETUP").unwrap_or_default() == "1";
 
-        // If not forcing reproducible setup, try to load existing keys from disk first
-        if !use_reproducible {
-            if let (Ok(pk_data), Ok(vk_data)) = (std::fs::read(PK_FILE), std::fs::read(VK_FILE)) {
-                if let (Ok(pk), Ok(vk)) = (
-                    ProvingKey::<Bn254>::deserialize_compressed(&pk_data[..]),
-                    VerifyingKey::<Bn254>::deserialize_compressed(&vk_data[..]),
-                ) {
-                    let prepared_vk = ark_groth16::prepare_verifying_key(&vk);
-                    return ZKLoRaWANProver {
-                        proving_key: pk,
-                        verifying_key: vk,
-                        prepared_vk,
-                        constants,
-                    };
-                }
-                eprintln!("Warning: Key files exist but are corrupt; regenerating");
-            }
+        // Existing setups are immutable. Never turn corruption into a new
+        // generation: that would invalidate issued proofs and pinned VK hashes.
+        if !use_reproducible
+            && (pk_path.exists()
+                || vk_path.exists()
+                || key_dir.join("setup_manifest.json").exists())
+        {
+            assert!(
+                pk_path.is_file() && vk_path.is_file(),
+                "Incomplete Groth16 setup; refusing to regenerate"
+            );
+            let pk_data = std::fs::read(&pk_path).expect("Failed to read existing proving key");
+            let vk_data = std::fs::read(&vk_path).expect("Failed to read existing verifying key");
+            let pk = ProvingKey::<Bn254>::deserialize_compressed(&pk_data[..])
+                .expect("Invalid existing proving key; refusing to regenerate");
+            let vk = VerifyingKey::<Bn254>::deserialize_compressed(&vk_data[..])
+                .expect("Invalid existing verifying key; refusing to regenerate");
+            let prepared_vk = ark_groth16::prepare_verifying_key(&vk);
+            return ZKLoRaWANProver {
+                proving_key: pk,
+                verifying_key: vk,
+                prepared_vk,
+                constants,
+            };
         }
 
         // Determine RNG source based on environment variable for developer vs production safety
@@ -96,17 +111,21 @@ impl ZKLoRaWANProver {
 
         // Only persist to disk if NOT in reproducible mode (so we don't overwrite production/OsRng keys on disk)
         if !use_reproducible {
-            std::fs::create_dir_all(KEYS_DIR).ok();
+            std::fs::create_dir_all(&key_dir).expect("Failed to create key directory");
             let mut pk_buf = Vec::new();
             pk.serialize_compressed(&mut pk_buf)
                 .expect("Failed to serialize proving key");
-            std::fs::write(PK_FILE, &pk_buf).expect("Failed to write proving key");
+            std::fs::write(&pk_path, &pk_buf).expect("Failed to write proving key");
 
             let mut vk_buf = Vec::new();
             vk.serialize_compressed(&mut vk_buf)
                 .expect("Failed to serialize verifying key");
-            std::fs::write(VK_FILE, &vk_buf).expect("Failed to write verifying key");
-            eprintln!("Keys saved to {PK_FILE} and {VK_FILE}");
+            std::fs::write(&vk_path, &vk_buf).expect("Failed to write verifying key");
+            eprintln!(
+                "Keys saved to {} and {}",
+                pk_path.display(),
+                vk_path.display()
+            );
         }
 
         let prepared_vk = ark_groth16::prepare_verifying_key(&vk);
@@ -457,6 +476,20 @@ fn to_solana_g2(p: &ark_bn254::G2Affine) -> [u8; 128] {
 // ============================================================================
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if args.len() > 1 && args[1] == "setup" {
+        if args.len() != 2 {
+            eprintln!("Usage: ZK_LORAWAN_KEY_DIR=<directory> zk_lorawan_prove setup");
+            std::process::exit(2);
+        }
+        let prover = ZKLoRaWANProver::new();
+        let mut vk_bytes = Vec::new();
+        prover
+            .verifying_key
+            .serialize_compressed(&mut vk_bytes)
+            .unwrap();
+        println!("verifying_key_sha256={:x}", sha2::Sha256::digest(&vk_bytes));
+        std::process::exit(0);
+    }
     if args.len() > 1 && args[1] == "print-proof" {
         let prover = ZKLoRaWANProver::new();
         let decryption_key = b"zk-lorawan-decryption-key-secret";

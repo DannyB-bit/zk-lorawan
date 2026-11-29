@@ -16,4 +16,6 @@ target/
 .DS_Store
 Thumbs.db
 keys/
+# Frontier-1000: odd-numbered per-issue Groth16 keys are device-only.
+/evidence/frontier_drill_20261121/issue_keys/FRONTIER-GH-*[13579]/
 .anchor/
