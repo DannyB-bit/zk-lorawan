@@ -38,6 +38,23 @@ def test_even_public_odd_withheld_policy() -> None:
         keys.parse_issue_id("FRONTIER-GH-0000")
 
 
+def test_loop_import_is_portable_without_alpha_secret_or_bus_token(tmp_path: Path) -> None:
+    import os
+    import subprocess
+    env = os.environ.copy()
+    env.pop("FLEET_FAST_TOKEN", None)
+    env["HOME"] = str(tmp_path)
+    code = (
+        "import importlib.util,pathlib;"
+        f"p=pathlib.Path({str(REPO / 'evidence/frontier_drill_20261121/frontier_loop.py')!r});"
+        "s=importlib.util.spec_from_file_location('portable_loop',p);"
+        "m=importlib.util.module_from_spec(s);s.loader.exec_module(m);print('IMPORT_OK')"
+    )
+    result = subprocess.run(["python3", "-c", code], env=env, capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    assert "IMPORT_OK" in result.stdout
+
+
 def test_real_issue_key_round_trip_and_shared_key_rejection(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
