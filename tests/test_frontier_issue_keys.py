@@ -38,7 +38,10 @@ def test_even_public_odd_withheld_policy() -> None:
         keys.parse_issue_id("FRONTIER-GH-0000")
 
 
-def test_real_issue_key_round_trip_and_shared_key_rejection(tmp_path: Path) -> None:
+def test_real_issue_key_round_trip_and_shared_key_rejection(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("ZK_LORAWAN_REPRODUCIBLE_SETUP", "1")
     private_root = tmp_path / "private"
     public_root = tmp_path / "public"
     issue_id = "FRONTIER-GH-0060"
@@ -87,6 +90,10 @@ def test_real_issue_key_round_trip_and_shared_key_rejection(tmp_path: Path) -> N
             generated, payload, 60, manifest["verifying_key_sha256"],
             expected_issue_id="FRONTIER-GH-0061",
         )
+    withheld = keys.ensure_issue_keys("FRONTIER-GH-0061", private_root, public_root)
+    assert withheld["verifying_key_sha256"] != manifest["verifying_key_sha256"]
+    assert withheld["proving_key_sha256"] != manifest["proving_key_sha256"]
+    assert not (public_root / "FRONTIER-GH-0061").exists()
 
 
 def test_odd_setup_never_creates_public_key_files(tmp_path: Path) -> None:

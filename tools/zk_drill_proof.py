@@ -88,6 +88,9 @@ def _run(command: list[str], *, key_dir: str | Path | None = None) -> subprocess
     """Run without echoing command arguments, which include generation witnesses."""
     environment = os.environ.copy()
     if key_dir is not None:
+        # An explicit issue setup must be loaded from disk, never replaced in
+        # memory by the legacy deterministic CI fixture setup.
+        environment.pop("ZK_LORAWAN_REPRODUCIBLE_SETUP", None)
         environment["ZK_LORAWAN_KEY_DIR"] = str(Path(key_dir).resolve())
     try:
         return subprocess.run(
