@@ -1,0 +1,97 @@
+{
+ "issue_id": "FRONTIER-GH-0060",
+ "payload_sha256": "30fae6df54a577dab7ee4fd7d39f6bec2d282856bc2982dfdb007b2a49f9a765",
+ "leg": "B_to_A_solution",
+ "verdict": "DECRYPT_OK_GROTH16_VALID",
+ "transport_codec": "language-u-exact",
+ "transport_sha256": "3c67f2d1b7e05423a2858126dbe9cfcb70868575bd5714ec15e8de504eab1d3d",
+ "groth16_valid": true,
+ "zk_proof_sha256": "fcab0e8f0dd54807bbd8fe3a0c53dfe10cc75bda848fd654a9ee07e6951ceabf",
+ "frames": [
+  {
+   "frame_sha256": "5b4697d0cfae634a7c99ce47a3e4592fb50b199be48181d280f8c9ae34bdaa50",
+   "idx": 0,
+   "total": 12,
+   "rx_log": "rx_013240.log",
+   "verdict": "DECRYPT_OK"
+  },
+  {
+   "frame_sha256": "d9320d78912d2a45bc7bb9a26b7b777d7358adac679d2013a5936c32c4d6914c",
+   "idx": 1,
+   "total": 12,
+   "rx_log": "rx_013240.log",
+   "verdict": "DECRYPT_OK"
+  },
+  {
+   "frame_sha256": "00da978caab6be445095f29b5dbb093241466a0022657ba8609fed3715a9a8ea",
+   "idx": 2,
+   "total": 12,
+   "rx_log": "rx_013240.log",
+   "verdict": "DECRYPT_OK"
+  },
+  {
+   "frame_sha256": "e2119739e06da1eade904f079ca9e5ab6c51311cfd67587eaa1151aba9032e28",
+   "idx": 3,
+   "total": 12,
+   "rx_log": "rx_013240.log",
+   "verdict": "DECRYPT_OK"
+  },
+  {
+   "frame_sha256": "3f04bf320691c3f9736b76f1cf0f533393100ff389292070058f6d7fe3ca7489",
+   "idx": 4,
+   "total": 12,
+   "rx_log": "rx_013240.log",
+   "verdict": "DECRYPT_OK"
+  },
+  {
+   "frame_sha256": "9076aa2801b7ad5ddd6ac370bd1933eb135d036a9ab3049db79f8be36ce329bf",
+   "idx": 5,
+   "total": 12,
+   "rx_log": "rx_013240.log",
+   "verdict": "DECRYPT_OK"
+  },
+  {
+   "frame_sha256": "af2dea563585e9121c7f1252dc9a780d1036e2864f8d9481d36aa7404f3c3aa6",
+   "idx": 6,
+   "total": 12,
+   "rx_log": "rx_013240.log",
+   "verdict": "DECRYPT_OK"
+  },
+  {
+   "frame_sha256": "719820addc31c90a81c4755a5fb3dc182f70be22658e91a47a56409586df4854",
+   "idx": 7,
+   "total": 12,
+   "rx_log": "rx_013240.log",
+   "verdict": "DECRYPT_OK"
+  },
+  {
+   "frame_sha256": "d77d0db01885c03662aebb6f6b8dfb864ae0cb6b62d58c90d69dd6ecb2e55466",
+   "idx": 8,
+   "total": 12,
+   "rx_log": "rx_013240.log",
+   "verdict": "DECRYPT_OK"
+  },
+  {
+   "frame_sha256": "8f08c12c1f00511f74ad7ab1f7a8da2ebf44f2270e5cc82445d614f2ce2a483a",
+   "idx": 9,
+   "total": 12,
+   "rx_log": "rx_013240.log",
+   "verdict": "DECRYPT_OK"
+  },
+  {
+   "frame_sha256": "7b444e161387f9682a3830425f70a0a0188b9e03cb01e17354f262f3bfd56438",
+   "idx": 10,
+   "total": 12,
+   "rx_log": "rx_013240.log",
+   "verdict": "DECRYPT_OK"
+  },
+  {
+   "frame_sha256": "d4b589c4949329bd46f608678159d565bb540e5333fffdd33a0c4f7809effb03",
+   "idx": 11,
+   "total": 12,
+   "rx_log": "rx_013240.log",
+   "verdict": "DECRYPT_OK"
+  }
+ ],
+ "utc": "2026-11-29T01:44:30Z"
+}

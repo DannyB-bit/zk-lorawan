@@ -7017,3 +7017,645 @@ json.decoder.JSONDecodeError: Unterminated string starting at: line 474 column 4
 2026-11-28T13:08:02Z bus bravo event seq=7931 type=frontier_issue_window data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'round': 60, 'payload_sha256': '40c0e5c157d2e2f04e666d5e3ee
 2026-11-28T13:08:02Z bus bravo event seq=7932 type=frontier_issue_window_request data={'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'round': 60, 'note': 'B: open RX window on 903.9 SF9 BW125 so A can fire the sealed issue'}
 2026-11-28T13:08:30Z phase=send_issue solved=59/1000 current=None b_alive=True rx_running=True
+2026-11-28T13:12:02Z bus bravo event seq=7935 type=frontier_issue_window data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'round': 60, 'payload_sha256': '40c0e5c157d2e2f04e666d5e3ee
+2026-11-28T13:12:02Z bus bravo event seq=7936 type=frontier_issue_window_request data={'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'round': 60, 'note': 'B: open RX window on 903.9 SF9 BW125 so A can fire the sealed issue'}
+2026-11-28T13:12:30Z phase=send_issue solved=59/1000 current=None b_alive=True rx_running=False
+2026-11-28T13:14:57Z git commit:  create mode 100644 evidence/frontier_drill_20261121/logs/tx_issue_FRONTIER-GH-0060_groth16_131428.log | push rc=0
+2026-11-28T13:16:02Z bus bravo event seq=7938 type=frontier_issue_window data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'round': 60, 'payload_sha256': '40c0e5c157d2e2f04e666d5e3ee
+2026-11-28T13:16:02Z bus bravo event seq=7939 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T13:16:02Z bus bravo event seq=7940 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T13:16:31Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T13:20:02Z bus bravo event seq=7941 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T13:20:02Z bus bravo event seq=7942 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T13:20:30Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T13:24:02Z bus bravo event seq=7945 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T13:24:02Z bus bravo event seq=7946 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T13:24:30Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T13:28:02Z bus bravo event seq=7949 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T13:28:02Z bus bravo event seq=7950 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T13:28:29Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T13:32:01Z bus bravo event seq=7951 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T13:32:01Z bus bravo event seq=7952 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T13:32:29Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T13:36:03Z bus bravo event seq=7955 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T13:36:03Z bus bravo event seq=7956 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T13:36:30Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T13:40:01Z bus bravo event seq=7959 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T13:40:01Z bus bravo event seq=7960 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T13:40:29Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T13:44:02Z bus bravo event seq=7961 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T13:44:02Z bus bravo event seq=7962 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T13:44:30Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T13:48:03Z bus bravo event seq=7965 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T13:48:03Z bus bravo event seq=7966 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T13:48:30Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=False
+2026-11-28T13:48:30Z RX armed bg 1800s -> rx_134830.log
+2026-11-28T13:52:02Z bus bravo event seq=7969 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T13:52:02Z bus bravo event seq=7970 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T13:52:30Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T13:56:02Z bus bravo event seq=7971 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T13:56:02Z bus bravo event seq=7972 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T13:56:30Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T14:00:03Z bus bravo event seq=7975 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T14:00:03Z bus bravo event seq=7976 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T14:00:30Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T14:04:02Z bus bravo event seq=7979 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T14:04:02Z bus bravo event seq=7980 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T14:04:30Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T14:08:02Z bus bravo event seq=7981 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T14:08:02Z bus bravo event seq=7982 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T14:08:30Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T14:12:03Z bus bravo event seq=7985 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T14:12:03Z bus bravo event seq=7986 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T14:12:30Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T14:16:01Z bus bravo event seq=7989 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T14:16:01Z bus bravo event seq=7990 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T14:16:29Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T14:20:02Z bus bravo event seq=7991 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T14:20:02Z bus bravo event seq=7992 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T14:20:30Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=False
+2026-11-28T14:20:30Z RX armed bg 1800s -> rx_142030.log
+2026-11-28T14:24:02Z bus bravo event seq=7995 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T14:24:02Z bus bravo event seq=7996 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T14:24:29Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T14:28:02Z bus bravo event seq=7999 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T14:28:02Z bus bravo event seq=8000 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T14:28:30Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T14:32:02Z bus bravo event seq=8001 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T14:32:02Z bus bravo event seq=8002 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T14:32:29Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T14:36:02Z bus bravo event seq=8005 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T14:36:02Z bus bravo event seq=8006 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T14:36:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T14:40:02Z bus bravo event seq=8009 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T14:40:02Z bus bravo event seq=8010 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T14:40:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T14:44:01Z bus bravo event seq=8011 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T14:44:01Z bus bravo event seq=8012 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T14:44:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T14:48:01Z bus bravo event seq=8015 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T14:48:01Z bus bravo event seq=8016 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T14:48:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T14:52:02Z bus bravo event seq=8019 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T14:52:02Z bus bravo event seq=8020 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T14:52:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T14:56:02Z bus bravo event seq=8021 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T14:56:02Z bus bravo event seq=8022 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T14:56:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T15:00:01Z bus bravo event seq=8025 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T15:00:01Z bus bravo event seq=8026 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T15:00:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T15:04:02Z bus bravo event seq=8029 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T15:04:02Z bus bravo event seq=8030 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T15:04:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T15:08:02Z bus bravo event seq=8031 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T15:08:02Z bus bravo event seq=8032 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T15:08:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T15:12:02Z bus bravo event seq=8035 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T15:12:02Z bus bravo event seq=8036 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T15:12:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T15:16:01Z bus bravo event seq=8039 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T15:16:01Z bus bravo event seq=8040 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T15:16:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T15:20:02Z bus bravo event seq=8041 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T15:20:02Z bus bravo event seq=8042 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T15:20:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T15:24:01Z bus bravo event seq=8045 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T15:24:01Z bus bravo event seq=8046 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T15:24:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=False
+2026-11-28T15:24:05Z RX armed bg 1800s -> rx_152405.log
+2026-11-28T15:28:01Z bus bravo event seq=8049 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T15:28:01Z bus bravo event seq=8050 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T15:28:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T15:32:03Z bus bravo event seq=8051 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T15:32:03Z bus bravo event seq=8052 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T15:32:06Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T15:36:02Z bus bravo event seq=8055 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T15:36:02Z bus bravo event seq=8056 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T15:36:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T15:40:02Z bus bravo event seq=8059 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T15:40:02Z bus bravo event seq=8060 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T15:40:06Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T15:44:01Z bus bravo event seq=8061 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T15:44:01Z bus bravo event seq=8062 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T15:44:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T15:48:03Z bus bravo event seq=8065 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T15:48:03Z bus bravo event seq=8066 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T15:48:06Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T15:52:02Z bus bravo event seq=8069 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T15:52:02Z bus bravo event seq=8070 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T15:52:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/urllib/request.py", line 1319, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1367, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1413, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1362, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1122, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/usr/lib/python3.13/http/client.py", line 1066, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 1032, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 864, in create_connection
+    raise exceptions[0]
+  File "/usr/lib/python3.13/socket.py", line 849, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/researcher-alpha/fleet-repos/zk-lorawan/evidence/frontier_drill_20261121/frontier_loop.py", line 704, in <module>
+    step()
+    ~~~~^^
+  File "/home/researcher-alpha/fleet-repos/zk-lorawan/evidence/frontier_drill_20261121/frontier_loop.py", line 343, in step
+    events = bus_get(since)
+  File "/home/researcher-alpha/fleet-repos/zk-lorawan/evidence/frontier_drill_20261121/frontier_loop.py", line 139, in bus_get
+    with urllib.request.urlopen(url, timeout=10) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 489, in open
+    response = self._open(req, data)
+  File "/usr/lib/python3.13/urllib/request.py", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/usr/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.13/urllib/request.py", line 1348, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 1322, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error timed out>
+2026-11-28T16:00:02Z bus bravo event seq=8071 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T16:00:02Z bus bravo event seq=8072 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T16:00:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=False
+2026-11-28T16:00:05Z RX armed bg 1800s -> rx_160005.log
+2026-11-28T16:04:02Z bus bravo event seq=8075 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T16:04:02Z bus bravo event seq=8076 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T16:04:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T16:08:02Z bus bravo event seq=8077 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T16:08:02Z bus bravo event seq=8078 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T16:08:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T16:12:01Z bus bravo event seq=8081 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T16:12:01Z bus bravo event seq=8082 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T16:12:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T16:16:02Z bus bravo event seq=8085 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T16:16:02Z bus bravo event seq=8086 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T16:16:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T16:20:01Z bus bravo event seq=8087 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T16:20:01Z bus bravo event seq=8088 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T16:20:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T16:24:01Z bus bravo event seq=8091 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T16:24:01Z bus bravo event seq=8092 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T16:24:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T16:28:02Z bus bravo event seq=8095 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T16:28:02Z bus bravo event seq=8096 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T16:28:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T16:32:02Z bus bravo event seq=8097 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T16:32:02Z bus bravo event seq=8098 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T16:32:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=False
+2026-11-28T16:32:05Z RX armed bg 1800s -> rx_163205.log
+2026-11-28T16:36:02Z bus bravo event seq=8101 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T16:36:02Z bus bravo event seq=8102 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T16:36:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T16:40:02Z bus bravo event seq=8105 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T16:40:02Z bus bravo event seq=8106 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T16:40:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T16:44:02Z bus bravo event seq=8107 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T16:44:02Z bus bravo event seq=8108 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T16:44:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T16:48:02Z bus bravo event seq=8111 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T16:48:02Z bus bravo event seq=8112 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T16:48:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T16:52:02Z bus bravo event seq=8115 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T16:52:02Z bus bravo event seq=8116 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T16:52:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T16:56:02Z bus bravo event seq=8117 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T16:56:02Z bus bravo event seq=8118 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T16:56:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T17:00:02Z bus bravo event seq=8121 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T17:00:02Z bus bravo event seq=8122 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T17:00:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T17:04:02Z bus bravo event seq=8125 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T17:04:02Z bus bravo event seq=8126 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T17:04:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T17:08:01Z bus bravo event seq=8127 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T17:08:01Z bus bravo event seq=8128 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T17:08:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T17:12:02Z bus bravo event seq=8131 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T17:12:02Z bus bravo event seq=8132 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T17:12:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T17:16:02Z bus bravo event seq=8135 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T17:16:02Z bus bravo event seq=8136 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T17:16:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T17:20:02Z bus bravo event seq=8137 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T17:20:02Z bus bravo event seq=8138 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T17:20:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T17:24:01Z bus bravo event seq=8141 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T17:24:01Z bus bravo event seq=8142 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T17:24:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T17:28:02Z bus bravo event seq=8145 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T17:28:02Z bus bravo event seq=8146 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T17:28:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T17:32:02Z bus bravo event seq=8147 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T17:32:02Z bus bravo event seq=8148 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T17:32:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T17:36:02Z bus bravo event seq=8151 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T17:36:02Z bus bravo event seq=8152 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T17:36:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=False
+2026-11-28T17:36:05Z RX armed bg 1800s -> rx_173605.log
+2026-11-28T17:40:01Z bus bravo event seq=8155 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T17:40:01Z bus bravo event seq=8156 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T17:40:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T17:44:02Z bus bravo event seq=8157 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T17:44:02Z bus bravo event seq=8158 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T17:44:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T17:48:02Z bus bravo event seq=8161 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T17:48:02Z bus bravo event seq=8162 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T17:48:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T17:52:03Z bus bravo event seq=8165 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T17:52:03Z bus bravo event seq=8166 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T17:52:06Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T17:56:01Z bus bravo event seq=8167 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T17:56:01Z bus bravo event seq=8168 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T17:56:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T18:00:01Z bus bravo event seq=8171 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T18:00:01Z bus bravo event seq=8172 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T18:00:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T18:04:01Z bus bravo event seq=8175 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T18:04:01Z bus bravo event seq=8176 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T18:04:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T18:08:01Z bus bravo event seq=8177 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T18:08:01Z bus bravo event seq=8178 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T18:08:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=False
+2026-11-28T18:08:04Z RX armed bg 1800s -> rx_180804.log
+2026-11-28T18:12:02Z bus bravo event seq=8181 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T18:12:02Z bus bravo event seq=8182 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T18:12:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T18:16:01Z bus bravo event seq=8185 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T18:16:01Z bus bravo event seq=8186 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T18:16:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T18:20:02Z bus bravo event seq=8187 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T18:20:02Z bus bravo event seq=8188 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T18:20:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T18:24:02Z bus bravo event seq=8191 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T18:24:02Z bus bravo event seq=8192 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T18:24:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T18:28:01Z bus bravo event seq=8195 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T18:28:01Z bus bravo event seq=8196 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T18:28:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T18:32:02Z bus bravo event seq=8197 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T18:32:02Z bus bravo event seq=8198 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T18:32:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T18:36:02Z bus bravo event seq=8201 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T18:36:02Z bus bravo event seq=8202 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T18:36:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T18:40:01Z bus bravo event seq=8205 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T18:40:01Z bus bravo event seq=8206 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T18:40:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T18:44:01Z bus bravo event seq=8207 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T18:44:01Z bus bravo event seq=8208 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T18:44:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T18:48:02Z bus bravo event seq=8211 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T18:48:02Z bus bravo event seq=8212 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T18:48:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T18:52:02Z bus bravo event seq=8215 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T18:52:02Z bus bravo event seq=8216 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T18:52:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T18:56:02Z bus bravo event seq=8217 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T18:56:02Z bus bravo event seq=8218 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T18:56:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T19:00:02Z bus bravo event seq=8221 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T19:00:02Z bus bravo event seq=8222 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T19:00:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T19:04:02Z bus bravo event seq=8225 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T19:04:02Z bus bravo event seq=8226 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T19:04:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T19:08:01Z bus bravo event seq=8227 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T19:08:01Z bus bravo event seq=8228 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T19:08:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T19:12:02Z bus bravo event seq=8231 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T19:12:02Z bus bravo event seq=8232 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T19:12:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=False
+2026-11-28T19:12:05Z RX armed bg 1800s -> rx_191205.log
+2026-11-28T19:16:02Z bus bravo event seq=8235 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T19:16:02Z bus bravo event seq=8236 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T19:16:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T19:20:02Z bus bravo event seq=8237 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T19:20:02Z bus bravo event seq=8238 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T19:20:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T19:24:02Z bus bravo event seq=8241 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T19:24:02Z bus bravo event seq=8242 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T19:24:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T19:28:02Z bus bravo event seq=8245 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T19:28:02Z bus bravo event seq=8246 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T19:28:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T19:32:01Z bus bravo event seq=8247 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T19:32:01Z bus bravo event seq=8248 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T19:32:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T19:36:02Z bus bravo event seq=8251 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T19:36:02Z bus bravo event seq=8252 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T19:36:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T19:40:02Z bus bravo event seq=8255 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T19:40:02Z bus bravo event seq=8256 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T19:40:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T19:44:02Z bus bravo event seq=8257 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T19:44:02Z bus bravo event seq=8258 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T19:44:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=False
+2026-11-28T19:44:05Z RX armed bg 1800s -> rx_194405.log
+2026-11-28T19:48:02Z bus bravo event seq=8261 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T19:48:02Z bus bravo event seq=8262 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T19:48:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T19:52:01Z bus bravo event seq=8265 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T19:52:01Z bus bravo event seq=8266 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T19:52:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T19:56:02Z bus bravo event seq=8267 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T19:56:02Z bus bravo event seq=8268 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T19:56:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T20:00:02Z bus bravo event seq=8271 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T20:00:02Z bus bravo event seq=8272 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T20:00:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T20:04:01Z bus bravo event seq=8275 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T20:04:01Z bus bravo event seq=8276 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T20:04:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T20:08:01Z bus bravo event seq=8277 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T20:08:01Z bus bravo event seq=8278 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T20:08:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T20:12:02Z bus bravo event seq=8281 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T20:12:02Z bus bravo event seq=8282 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T20:12:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T20:16:02Z bus bravo event seq=8285 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T20:16:02Z bus bravo event seq=8286 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T20:16:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T20:20:01Z bus bravo event seq=8287 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T20:20:01Z bus bravo event seq=8288 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T20:20:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T20:24:02Z bus bravo event seq=8291 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T20:24:02Z bus bravo event seq=8292 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T20:24:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T20:28:02Z bus bravo event seq=8295 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T20:28:02Z bus bravo event seq=8296 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T20:28:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T20:32:01Z bus bravo event seq=8297 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T20:32:01Z bus bravo event seq=8298 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T20:32:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T20:36:02Z bus bravo event seq=8301 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T20:36:02Z bus bravo event seq=8302 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T20:36:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T20:40:01Z bus bravo event seq=8305 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T20:40:01Z bus bravo event seq=8306 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T20:40:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T20:44:01Z bus bravo event seq=8307 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T20:44:01Z bus bravo event seq=8308 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T20:44:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T20:48:01Z bus bravo event seq=8311 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T20:48:01Z bus bravo event seq=8312 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T20:48:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=False
+2026-11-28T20:48:04Z RX armed bg 1800s -> rx_204804.log
+2026-11-28T20:52:02Z bus bravo event seq=8315 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T20:52:02Z bus bravo event seq=8316 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T20:52:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T20:56:02Z bus bravo event seq=8317 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T20:56:02Z bus bravo event seq=8318 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T20:56:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T21:00:01Z bus bravo event seq=8321 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T21:00:01Z bus bravo event seq=8322 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T21:00:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T21:04:02Z bus bravo event seq=8325 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T21:04:02Z bus bravo event seq=8326 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T21:04:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T21:08:02Z bus bravo event seq=8327 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T21:08:02Z bus bravo event seq=8328 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T21:08:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T21:12:02Z bus bravo event seq=8331 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T21:12:02Z bus bravo event seq=8332 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T21:12:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T21:16:03Z bus bravo event seq=8335 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T21:16:03Z bus bravo event seq=8336 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T21:16:07Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T21:20:01Z bus bravo event seq=8337 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T21:20:01Z bus bravo event seq=8338 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T21:20:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=False
+2026-11-28T21:20:04Z RX armed bg 1800s -> rx_212004.log
+2026-11-28T21:24:02Z bus bravo event seq=8341 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T21:24:02Z bus bravo event seq=8342 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T21:24:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T21:28:02Z bus bravo event seq=8345 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T21:28:02Z bus bravo event seq=8346 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T21:28:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T21:32:02Z bus bravo event seq=8347 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T21:32:02Z bus bravo event seq=8348 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T21:32:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T21:36:02Z bus bravo event seq=8351 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T21:36:02Z bus bravo event seq=8352 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T21:36:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T21:40:02Z bus bravo event seq=8355 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T21:40:02Z bus bravo event seq=8356 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T21:40:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T21:44:01Z bus bravo event seq=8357 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T21:44:01Z bus bravo event seq=8358 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T21:44:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T21:48:01Z bus bravo event seq=8361 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T21:48:01Z bus bravo event seq=8362 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T21:48:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T21:52:02Z bus bravo event seq=8365 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T21:52:02Z bus bravo event seq=8366 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T21:52:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T21:56:02Z bus bravo event seq=8367 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T21:56:02Z bus bravo event seq=8368 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T21:56:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T22:00:01Z bus bravo event seq=8371 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T22:00:01Z bus bravo event seq=8372 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T22:00:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T22:04:01Z bus bravo event seq=8375 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T22:04:01Z bus bravo event seq=8376 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T22:04:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T22:08:01Z bus bravo event seq=8377 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T22:08:01Z bus bravo event seq=8378 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T22:08:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T22:12:02Z bus bravo event seq=8381 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T22:12:02Z bus bravo event seq=8382 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T22:12:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T22:16:01Z bus bravo event seq=8385 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T22:16:01Z bus bravo event seq=8386 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T22:16:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T22:20:01Z bus bravo event seq=8387 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T22:20:01Z bus bravo event seq=8388 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T22:20:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T22:24:02Z bus bravo event seq=8391 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T22:24:02Z bus bravo event seq=8392 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T22:24:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=False
+2026-11-28T22:24:05Z RX armed bg 1800s -> rx_222405.log
+2026-11-28T22:28:02Z bus bravo event seq=8395 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T22:28:02Z bus bravo event seq=8396 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T22:28:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T22:32:02Z bus bravo event seq=8397 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T22:32:02Z bus bravo event seq=8398 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T22:32:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T22:36:01Z bus bravo event seq=8401 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T22:36:01Z bus bravo event seq=8402 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T22:36:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T22:40:02Z bus bravo event seq=8405 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T22:40:02Z bus bravo event seq=8406 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T22:40:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T22:44:02Z bus bravo event seq=8407 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T22:44:02Z bus bravo event seq=8408 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T22:44:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T22:48:01Z bus bravo event seq=8411 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T22:48:01Z bus bravo event seq=8412 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T22:48:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T22:52:01Z bus bravo event seq=8415 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T22:52:01Z bus bravo event seq=8416 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T22:52:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T22:56:02Z bus bravo event seq=8417 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T22:56:02Z bus bravo event seq=8418 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T22:56:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=False
+2026-11-28T22:56:05Z RX armed bg 1800s -> rx_225605.log
+2026-11-28T23:00:02Z bus bravo event seq=8421 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T23:00:02Z bus bravo event seq=8422 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T23:00:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T23:04:01Z bus bravo event seq=8425 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T23:04:01Z bus bravo event seq=8426 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T23:04:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T23:08:02Z bus bravo event seq=8427 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T23:08:02Z bus bravo event seq=8428 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T23:08:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T23:12:02Z bus bravo event seq=8431 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T23:12:02Z bus bravo event seq=8432 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T23:12:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T23:16:02Z bus bravo event seq=8435 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T23:16:02Z bus bravo event seq=8436 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T23:16:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T23:20:01Z bus bravo event seq=8437 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T23:20:01Z bus bravo event seq=8438 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T23:20:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T23:24:02Z bus bravo event seq=8441 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T23:24:02Z bus bravo event seq=8442 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T23:24:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T23:28:02Z bus bravo event seq=8445 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T23:28:02Z bus bravo event seq=8446 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T23:28:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T23:32:02Z bus bravo event seq=8447 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T23:32:02Z bus bravo event seq=8448 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T23:32:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T23:36:01Z bus bravo event seq=8451 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T23:36:01Z bus bravo event seq=8452 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T23:36:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T23:40:01Z bus bravo event seq=8455 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T23:40:01Z bus bravo event seq=8456 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T23:40:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T23:44:02Z bus bravo event seq=8457 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T23:44:02Z bus bravo event seq=8458 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T23:44:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T23:48:01Z bus bravo event seq=8461 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T23:48:01Z bus bravo event seq=8462 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T23:48:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T23:52:01Z bus bravo event seq=8465 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T23:52:01Z bus bravo event seq=8466 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T23:52:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-28T23:56:02Z bus bravo event seq=8467 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-28T23:56:02Z bus bravo event seq=8468 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-28T23:56:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T00:00:01Z bus bravo event seq=8471 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T00:00:01Z bus bravo event seq=8472 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T00:00:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=False
+2026-11-29T00:00:05Z RX armed bg 1800s -> rx_000005.log
+2026-11-29T00:04:02Z bus bravo event seq=8475 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T00:04:02Z bus bravo event seq=8476 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T00:04:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T00:08:04Z bus bravo event seq=8477 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T00:08:04Z bus bravo event seq=8478 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T00:08:07Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T00:12:01Z bus bravo event seq=8481 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T00:12:01Z bus bravo event seq=8482 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T00:12:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T00:16:02Z bus bravo event seq=8485 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T00:16:02Z bus bravo event seq=8486 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T00:16:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T00:20:02Z bus bravo event seq=8487 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T00:20:02Z bus bravo event seq=8488 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T00:20:06Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T00:24:01Z bus bravo event seq=8491 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T00:24:01Z bus bravo event seq=8492 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T00:24:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T00:28:01Z bus bravo event seq=8495 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T00:28:01Z bus bravo event seq=8496 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T00:28:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T00:32:02Z bus bravo event seq=8497 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T00:32:02Z bus bravo event seq=8498 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T00:32:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=False
+2026-11-29T00:32:05Z RX armed bg 1800s -> rx_003205.log
+2026-11-29T00:36:02Z bus bravo event seq=8501 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T00:36:02Z bus bravo event seq=8502 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T00:36:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T00:40:01Z bus bravo event seq=8505 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T00:40:01Z bus bravo event seq=8506 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T00:40:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T00:44:01Z bus bravo event seq=8507 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T00:44:01Z bus bravo event seq=8508 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T00:44:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T00:48:02Z bus bravo event seq=8511 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T00:48:02Z bus bravo event seq=8512 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T00:48:06Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T00:52:02Z bus bravo event seq=8515 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T00:52:02Z bus bravo event seq=8516 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T00:52:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T00:56:02Z bus bravo event seq=8517 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T00:56:02Z bus bravo event seq=8518 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T00:56:02Z bus bravo event seq=8519 type=frontier_issue_verdict data={'to': 'alpha', 'from': 'bravo', 'issue_id': 'FRONTIER-GH-0060', 'drill': 'frontier_drill_20261121', 'ok': True, 'phase': 'decoded_and_alpha_proof_verified', 'c
+2026-11-29T00:56:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T01:00:02Z bus bravo event seq=8522 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T01:00:02Z bus bravo event seq=8523 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T01:00:02Z bus bravo event seq=8524 type=frontier_issue_verdict data={'to': 'alpha', 'from': 'bravo', 'issue_id': 'FRONTIER-GH-0060', 'drill': 'frontier_drill_20261121', 'ok': False, 'supersedes_b_seq': 8519, 'phase': 'alpha_proo
+2026-11-29T01:00:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T01:04:01Z bus bravo event seq=8527 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T01:04:01Z bus bravo event seq=8528 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T01:04:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T01:08:02Z bus bravo event seq=8529 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T01:08:02Z bus bravo event seq=8530 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T01:08:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T01:12:02Z bus bravo event seq=8533 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T01:12:02Z bus bravo event seq=8534 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T01:12:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T01:16:01Z bus bravo event seq=8537 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T01:16:01Z bus bravo event seq=8538 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T01:16:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T01:20:02Z bus bravo event seq=8539 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T01:20:02Z bus bravo event seq=8540 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T01:20:02Z bus bravo event seq=8541 type=frontier_issue_verdict data={'to': 'alpha', 'from': 'bravo', 'issue_id': 'FRONTIER-GH-0060', 'drill': 'frontier_drill_20261121', 'ok': True, 'supersedes_b_seq': 8524, 'phase': 'decoded_and
+2026-11-29T01:20:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T01:24:02Z bus bravo event seq=8544 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T01:24:02Z bus bravo event seq=8545 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T01:24:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T01:28:02Z bus bravo event seq=8548 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T01:28:02Z bus bravo event seq=8549 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T01:28:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T01:32:01Z bus bravo event seq=8550 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T01:32:01Z bus bravo event seq=8551 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T01:32:04Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T01:36:01Z bus bravo event seq=8554 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T01:36:01Z bus bravo event seq=8555 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T01:36:01Z bus bravo event seq=8556 type=frontier_solution_proof_declare data={'to': 'alpha', 'from': 'bravo', 'issue_id': 'FRONTIER-GH-0060', 'issue_number': 60, 'drill': 'frontier_drill_20261121', 'transport_sha256': '3c67f2d1b7e05423a2
+2026-11-29T01:36:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True
+2026-11-29T01:40:01Z bus bravo event seq=8559 type=rx_window_open data={'to': 'bravo', 'from': 'alpha', 'drill': 'frontier_drill_20261121', 'issue_id': 'FRONTIER-GH-0060', 'leg': 'B_to_A_solution', 'freq_mhz': 903.9, 'sf': 9, 'bw_k
+2026-11-29T01:40:01Z bus bravo event seq=8560 type=frontier_drill_nudge data={'drill': 'frontier_drill_20261121', 'phase': 'await_solution', 'issue_id': 'FRONTIER-GH-0060', 'note': 'B: return resolved payload sealed to alpha_pub 9af36ea2
+2026-11-29T01:40:05Z phase=await_solution solved=59/1000 current=FRONTIER-GH-0060 b_alive=True rx_running=True

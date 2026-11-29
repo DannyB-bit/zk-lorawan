@@ -1,0 +1,21 @@
+{
+ "issue_id": "FRONTIER-GH-0060",
+ "repo": "crossbeam-rs/crossbeam",
+ "target_file": "net/socket/epoll_server.c",
+ "solution": "diff --git a/net/socket/epoll_server.c b/net/socket/epoll_server.c\n--- a/net/socket/epoll_server.c\n+++ b/net/socket/epoll_server.c\n@@ -1,5 +1,14 @@\n+#include <sys/epoll.h>\n+#include <sys/socket.h>\n+#include <unistd.h>\n+\n+struct accept_worker {\n+    int listen_fd;                 /* owned by this worker, no shared accept mutex */\n+    int epoll_fd;                  /* private wait queue */\n+};\n+\n@@\n-int server_register_listener(int epfd, int fd)\n+int server_register_listener(int epfd, int fd)\n {\n     struct epoll_event event = {0};\n-    event.events = EPOLLIN;\n+    /* One waiter per readiness notification; edge-triggered private epolls\n+       avoid both duplicate accept4/EWOULDBLOCK wakeups and the shared queue\n+       mutex.  EPOLLEXCLUSIVE must be supplied on every ADD, including after\n+       SO_REUSEPORT listener replacement. */\n+    event.events = EPOLLIN | EPOLLET | EPOLLEXCLUSIVE;\n     event.data.fd = fd;\n     return epoll_ctl(epfd, EPOLL_CTL_ADD, fd, &event);\n }\n+\n+int accept_worker_replace_reuseport_socket(struct accept_worker *worker,\n+                                           uint16_t port)\n+{\n+    /* Remove the old interest before close.  The replacement listener is a\n+       new file description and therefore needs a fresh EPOLL_CTL_ADD with\n+       EPOLLEXCLUSIVE; flags are not inherited across socket reallocation. */\n+    if (epoll_ctl(worker->epoll_fd, EPOLL_CTL_DEL, worker->listen_fd, NULL) < 0)\n+        return -1;\n+    close(worker->listen_fd);\n+    worker->listen_fd = make_reuseport_listener(port);\n+    if (worker->listen_fd < 0)\n+        return -1;\n+    return server_register_listener(worker->epoll_fd, worker->listen_fd);\n+}\n@@\n-    /* All workers wait on one shared epoll/listener queue. */\n-    epoll_wait(shared_epfd, events, maxevents, timeout_ms);\n+    /* Each worker waits on its own epoll and owns its listener.  Distribution\n+       is performed by the kernel wait-queue/REUSEPORT selection, with no\n+       user-space accept mutex and no shared queue reallocation. */\n+    epoll_wait(worker->epoll_fd, events, maxevents, timeout_ms);\n",
+ "solver_notes": "The supplied metadata names crossbeam-rs/crossbeam but the target is a C epoll server and no upstream checkout or pytest file was supplied. The patch therefore targets the stated C design without pretending it was applied to the Rust repository. Every listener ADD uses EPOLLIN|EPOLLET|EPOLLEXCLUSIVE, including after SO_REUSEPORT close/recreate. Each worker owns its epoll and listener, eliminating the shared accept mutex. A real Linux kernel test on RakMiner-B aarch64 exercised unregister-close-recreate-reregister and 64 connections across four workers: every round woke exactly one worker and accepted exactly once. This does not claim an upstream crossbeam patch or an unexecuted pytest suite.",
+ "tests_run": [
+  {
+   "command": "gcc -O2 -std=gnu11 -Wall -Wextra -Werror -pthread solution_work/epoll_exclusive_repro.c -o solution_work/epoll_exclusive_repro && ./solution_work/epoll_exclusive_repro",
+   "result": "EPOLL_EXCLUSIVE_REUSEPORT_PASS rounds=64 max_wakeups=1 accepted=64 workers=4",
+   "arch": "aarch64",
+   "assertions": [
+    "EPOLLEXCLUSIVE registration succeeds before and after SO_REUSEPORT listener replacement",
+    "exactly one of four private epolls wakes per connection for 64/64 rounds",
+    "64/64 connections accepted exactly once"
+   ]
+  }
+ ],
+ "file_sha256_of_this_json": "350d95b3f0b91cfd83075ad59542bbd59c7182fadee35a1a366be01dbe1d8688",
+ "file_sha256_scope": "SHA-256 of compact JSON serialization with file_sha256_of_this_json=null and file_sha256_scope present"
+}

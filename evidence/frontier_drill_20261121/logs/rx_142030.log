@@ -1,0 +1,39 @@
+RX_ARM 2026-11-28T14:20:30Z timeout_s=1800
+===== sx1302 HAL RX test =====
+INFO: rxpkt buffer size is set to 255
+INFO: Select channel mode 0
+RESET_SEQUENCE_OK
+Opening SPI communication interface
+Note: chip version is 0x10 (v1.0)
+INFO: Configuring SX1250_0 in single input mode
+INFO: Configuring SX1250_1 in single input mode
+INFO: using legacy timestamp
+ARB: dual demodulation disabled for all SF
+WARNING: no temperature sensor found on port 0x39
+WARNING: no temperature sensor found on port 0x3B
+WARNING: no temperature sensor found on port 0x38
+WARNING: no temperature telemetry ... 25C
+Waiting for packets...
+ERROR: invalid I2C file descriptor
+WARNING: no temperature telemetry ... 25C
+
+----- LoRa packet -----
+  count_us: 1774730004
+  size:     62
+  chan:     6
+  status:   0x10
+  datr:     9
+  codr:     1
+  rf_chain  0
+  freq_hz   904500000
+  snr_avg:  5.2
+  rssi_chan:91.0
+  rssi_sig :90.0
+  crc:      0x57C1
+40 DD 08 00 48 00 64 B5 C0 78 81 C8 D1 0D 7F 3C 80 58 EF E1 61 3F 28 80 A2 9C FB CB AD 2A 95 E2 14 57 C3 82 52 48 70 AD BB AF BA E8 5F 05 2B 26 DF 72 CF CB E4 39 45 71 49 81 CD 98 4C 36 
+Received 1 packets (total:1)
+
+Nb valid packets received: 1 CRC OK (1)
+Closing SPI communication interface
+=========== Test End ===========
+RX_EXIT=124 2026-11-28T14:50:30Z
