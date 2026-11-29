@@ -96,6 +96,20 @@ def test_real_issue_key_round_trip_and_shared_key_rejection(
     assert not (public_root / "FRONTIER-GH-0061").exists()
 
 
+def test_even_public_setup_is_recovered_not_regenerated(tmp_path: Path) -> None:
+    private_root = tmp_path / "private"
+    public_root = tmp_path / "public"
+    first = keys.ensure_issue_keys("FRONTIER-GH-0060", private_root, public_root)
+    public_vk = (public_root / "FRONTIER-GH-0060" / "verifying_key.bin").read_bytes()
+    import shutil
+    shutil.rmtree(private_root / "FRONTIER-GH-0060")
+    recovered = keys.ensure_issue_keys("FRONTIER-GH-0060", private_root, public_root)
+    assert recovered["verifying_key_sha256"] == first["verifying_key_sha256"]
+    assert recovered["proving_key_sha256"] == first["proving_key_sha256"]
+    assert (private_root / "FRONTIER-GH-0060" / "verifying_key.bin").read_bytes() == public_vk
+    assert stat.S_IMODE((private_root / "FRONTIER-GH-0060").stat().st_mode) == 0o700
+
+
 def test_odd_setup_never_creates_public_key_files(tmp_path: Path) -> None:
     private_root = tmp_path / "private"
     public_root = tmp_path / "public"
