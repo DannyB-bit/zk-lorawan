@@ -22,7 +22,6 @@ pub const GATEWAY_REWARD_LAMPORTS: u64 = 100_000;
 pub const TOTAL_FEE_LAMPORTS: u64 = PROTOCOL_FEE_LAMPORTS + GATEWAY_REWARD_LAMPORTS;
 pub const MIMC_ROUNDS: usize = 220;
 
-
 // ============================================================================
 // ZK-LoRaWAN Proof Bundle (serialized for LoRa transmission)
 // ============================================================================
@@ -72,7 +71,11 @@ impl ZKLoRaWANProver {
 
         // Existing setups are immutable. Never turn corruption into a new
         // generation: that would invalidate issued proofs and pinned VK hashes.
-        if !use_reproducible && (pk_path.exists() || vk_path.exists()) {
+        if !use_reproducible
+            && (pk_path.exists()
+                || vk_path.exists()
+                || key_dir.join("setup_manifest.json").exists())
+        {
             assert!(
                 pk_path.is_file() && vk_path.is_file(),
                 "Incomplete Groth16 setup; refusing to regenerate"
@@ -118,7 +121,11 @@ impl ZKLoRaWANProver {
             vk.serialize_compressed(&mut vk_buf)
                 .expect("Failed to serialize verifying key");
             std::fs::write(&vk_path, &vk_buf).expect("Failed to write verifying key");
-            eprintln!("Keys saved to {} and {}", pk_path.display(), vk_path.display());
+            eprintln!(
+                "Keys saved to {} and {}",
+                pk_path.display(),
+                vk_path.display()
+            );
         }
 
         let prepared_vk = ark_groth16::prepare_verifying_key(&vk);
@@ -476,7 +483,10 @@ fn main() {
         }
         let prover = ZKLoRaWANProver::new();
         let mut vk_bytes = Vec::new();
-        prover.verifying_key.serialize_compressed(&mut vk_bytes).unwrap();
+        prover
+            .verifying_key
+            .serialize_compressed(&mut vk_bytes)
+            .unwrap();
         println!("verifying_key_sha256={:x}", sha2::Sha256::digest(&vk_bytes));
         std::process::exit(0);
     }

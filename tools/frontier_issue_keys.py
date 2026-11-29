@@ -84,9 +84,12 @@ def ensure_issue_keys(
     private_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
     os.chmod(private_dir, 0o700)
     key_paths = [private_dir / name for name in KEY_NAMES]
-    if any(path.exists() for path in key_paths) and not all(path.is_file() for path in key_paths):
+    private_manifest_path = private_dir / "setup_manifest.json"
+    private_complete = all(path.is_file() for path in key_paths)
+    private_evidence = any(path.exists() for path in [*key_paths, private_manifest_path])
+    if private_evidence and not private_complete and not public_dir.exists():
         raise RuntimeError(f"incomplete setup for {issue_id}; refusing to mix key generations")
-    if all(path.is_file() for path in key_paths):
+    if private_complete:
         # Private-only odd setups need the same immutable hash validation as
         # published setups. Never bless corruption by replacing the manifest.
         _read_setup_directory(private_dir, issue_id)
@@ -95,17 +98,25 @@ def ensure_issue_keys(
         if publication == "withheld":
             raise RuntimeError("withheld issue unexpectedly has public key directory")
         public_manifest = _read_setup_directory(public_dir, issue_id)
-        if any(path.exists() for path in key_paths):
+        if private_complete:
             private_manifest = _read_setup_directory(private_dir, issue_id)
             for field in ("proving_key_sha256", "verifying_key_sha256"):
                 if private_manifest[field] != public_manifest[field]:
                     raise RuntimeError("private and published issue setups differ")
         else:
+            # A surviving manifest must describe the same published generation.
+            if private_manifest_path.exists():
+                saved = json.loads(private_manifest_path.read_text(encoding="utf-8"))
+                if saved.get("issue_id") != issue_id or any(
+                    saved.get(field) != public_manifest[field]
+                    for field in ("proving_key_sha256", "verifying_key_sha256")
+                ):
+                    raise RuntimeError("incomplete private setup does not match published generation")
             # Public even setups are recoverable; never replace an issued key.
             for name in KEY_NAMES:
                 shutil.copy2(public_dir / name, private_dir / name)
                 os.chmod(private_dir / name, 0o600)
-            _write_json_private(private_dir / "setup_manifest.json", public_manifest)
+            _write_json_private(private_manifest_path, public_manifest)
 
     if not all(path.is_file() for path in key_paths):
         environment = os.environ.copy()

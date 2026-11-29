@@ -126,6 +126,31 @@ def test_even_public_setup_is_recovered_not_regenerated(tmp_path: Path) -> None:
     assert recovered["proving_key_sha256"] == first["proving_key_sha256"]
     assert (private_root / "FRONTIER-GH-0060" / "verifying_key.bin").read_bytes() == public_vk
     assert stat.S_IMODE((private_root / "FRONTIER-GH-0060").stat().st_mode) == 0o700
+    for name in ["proving_key.bin", "verifying_key.bin"]:
+        (private_root / "FRONTIER-GH-0060" / name).unlink()
+    recovered = keys.ensure_issue_keys("FRONTIER-GH-0060", private_root, public_root)
+    assert recovered["verifying_key_sha256"] == first["verifying_key_sha256"]
+
+
+def test_manifest_only_private_setup_fails_closed(tmp_path: Path) -> None:
+    private_root = tmp_path / "private"
+    public_root = tmp_path / "public"
+    keys.ensure_issue_keys("FRONTIER-GH-0061", private_root, public_root)
+    private = private_root / "FRONTIER-GH-0061"
+    for name in ["proving_key.bin", "verifying_key.bin"]:
+        (private / name).unlink()
+    manifest_before = (private / "setup_manifest.json").read_bytes()
+    with pytest.raises(RuntimeError, match="incomplete setup"):
+        keys.ensure_issue_keys("FRONTIER-GH-0061", private_root, public_root)
+    result = subprocess.run(
+        [str(keys.DEFAULT_PROVER), "setup"], cwd=REPO,
+        env={**__import__("os").environ, "ZK_LORAWAN_KEY_DIR": str(private), "ZK_LORAWAN_REPRODUCIBLE_SETUP": "0"},
+        capture_output=True, timeout=30,
+    )
+    assert result.returncode != 0
+    assert (private / "setup_manifest.json").read_bytes() == manifest_before
+    assert not (private / "proving_key.bin").exists()
+    assert not (private / "verifying_key.bin").exists()
 
 
 def test_corrupt_private_setup_fails_closed_without_regeneration(tmp_path: Path) -> None:
