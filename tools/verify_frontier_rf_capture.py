@@ -89,7 +89,10 @@ def main() -> int:
     parser.add_argument("--secret-key-file", type=Path, required=True)
     parser.add_argument("--expected-issue", required=True)
     parser.add_argument("--expected-vk-sha256", required=True)
+    parser.add_argument("--key-dir", type=Path, default=Path(__file__).resolve().parents[1] / "keys")
     args = parser.parse_args()
+    if sha256((args.key_dir / "verifying_key.bin").read_bytes()) != args.expected_vk_sha256:
+        raise RuntimeError("key directory does not contain the declared verifying key")
 
     proof_event = json.loads(args.proof_declaration.read_text())
     verdict_event = json.loads(args.solution_verdict.read_text())
@@ -163,6 +166,7 @@ def main() -> int:
         gateway_address=declaration["gateway_address"],
         deposit_value=int(declaration.get("deposit_value", 100000)),
         firmware_sha256=declaration["firmware_sha256"],
+        key_dir=args.key_dir,
     )
     tampered_transport = bytearray(transport)
     tampered_transport[len(tampered_transport) // 2] ^= 1
@@ -173,6 +177,7 @@ def main() -> int:
         gateway_address=declaration["gateway_address"],
         deposit_value=int(declaration.get("deposit_value", 100000)),
         firmware_sha256=declaration["firmware_sha256"],
+        key_dir=args.key_dir,
     )
     tampered_proof = bytearray(proof_packet)
     tampered_proof[10] ^= 1
@@ -183,6 +188,7 @@ def main() -> int:
         gateway_address=declaration["gateway_address"],
         deposit_value=int(declaration.get("deposit_value", 100000)),
         firmware_sha256=declaration["firmware_sha256"],
+        key_dir=args.key_dir,
     )
     if not valid or payload_tamper_valid or proof_tamper_valid:
         raise RuntimeError(f"proof verdicts invalid: valid={valid} payload_tamper={payload_tamper_valid} proof_tamper={proof_tamper_valid}")

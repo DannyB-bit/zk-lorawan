@@ -1,0 +1,100 @@
+"""Issue-specific Groth16 setup policy and real cross-key rejection tests."""
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+import json
+import stat
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[1]
+
+
+def load_module(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+    return module
+
+
+keys = load_module("frontier_issue_keys", REPO / "tools" / "frontier_issue_keys.py")
+proof = load_module("zk_drill_proof", REPO / "tools" / "zk_drill_proof.py")
+frontier_loop = load_module(
+    "frontier_loop_for_issue_keys",
+    REPO / "evidence" / "frontier_drill_20261121" / "frontier_loop.py",
+)
+
+
+def test_even_public_odd_withheld_policy() -> None:
+    assert keys.parse_issue_id("FRONTIER-GH-0060") == 60
+    assert keys.publication_policy("FRONTIER-GH-0060") == "public"
+    assert keys.publication_policy("FRONTIER-GH-0061") == "withheld"
+    with pytest.raises(ValueError):
+        keys.parse_issue_id("60")
+    with pytest.raises(ValueError):
+        keys.parse_issue_id("FRONTIER-GH-0000")
+
+
+def test_real_issue_key_round_trip_and_shared_key_rejection(tmp_path: Path) -> None:
+    private_root = tmp_path / "private"
+    public_root = tmp_path / "public"
+    issue_id = "FRONTIER-GH-0060"
+    manifest = keys.ensure_issue_keys(issue_id, private_root, public_root)
+    key_dir = private_root / issue_id
+    public_dir = public_root / issue_id
+
+    assert manifest["issue_id"] == issue_id
+    assert manifest["publication"] == "public"
+    assert stat.S_IMODE(key_dir.stat().st_mode) == 0o700
+    for name in ("proving_key.bin", "verifying_key.bin"):
+        assert stat.S_IMODE((key_dir / name).stat().st_mode) == 0o600
+        assert (public_dir / name).read_bytes() == (key_dir / name).read_bytes()
+    assert manifest["verifying_key_sha256"] != hashlib.sha256(
+        (REPO / "keys" / "verifying_key.bin").read_bytes()
+    ).hexdigest()
+
+    identity = tmp_path / "identity.json"
+    identity.write_text(json.dumps(list(range(64))), encoding="utf-8")
+    payload = tmp_path / "transport.lucx"
+    payload.write_bytes(bytes(range(245)))
+    packet = tmp_path / "proof.zkdp"
+    metadata = tmp_path / "proof.json"
+    generated = proof.generate_proof_packet(
+        payload, 60, packet, metadata, private_key_file=identity, key_dir=key_dir,
+        gateway_address=frontier_loop.ALPHA_PUB,
+    )
+    assert generated["verifying_key_sha256"] == manifest["verifying_key_sha256"]
+    assert proof.verify_proof_packet(
+        packet, payload, key_dir=key_dir, gateway_address=frontier_loop.ALPHA_PUB
+    ) is True
+    assert proof.verify_proof_packet(
+        packet, payload, key_dir=REPO / "keys", gateway_address=frontier_loop.ALPHA_PUB
+    ) is False
+    firmware_sha = frontier_loop.validate_peer_proof_metadata(
+        generated, payload, 60, manifest["verifying_key_sha256"],
+        expected_issue_id=issue_id,
+    )
+    assert firmware_sha == generated["firmware_sha256"]
+    assert frontier_loop.verify_declared_proof_packet(
+        packet, payload, generated, 60, manifest["verifying_key_sha256"],
+        key_dir=key_dir, expected_issue_id=issue_id,
+    ) is True
+    with pytest.raises(ValueError):
+        frontier_loop.validate_peer_proof_metadata(
+            generated, payload, 60, manifest["verifying_key_sha256"],
+            expected_issue_id="FRONTIER-GH-0061",
+        )
+
+
+def test_odd_setup_never_creates_public_key_files(tmp_path: Path) -> None:
+    private_root = tmp_path / "private"
+    public_root = tmp_path / "public"
+    issue_id = "FRONTIER-GH-0061"
+    manifest = keys.ensure_issue_keys(issue_id, private_root, public_root)
+    assert manifest["publication"] == "withheld"
+    assert (private_root / issue_id / "proving_key.bin").is_file()
+    assert (private_root / issue_id / "verifying_key.bin").is_file()
+    assert not (public_root / issue_id).exists()
