@@ -70,23 +70,26 @@ impl ZKLoRaWANProver {
         let use_reproducible =
             std::env::var("ZK_LORAWAN_REPRODUCIBLE_SETUP").unwrap_or_default() == "1";
 
-        // If not forcing reproducible setup, try to load existing keys from disk first
-        if !use_reproducible {
-            if let (Ok(pk_data), Ok(vk_data)) = (std::fs::read(&pk_path), std::fs::read(&vk_path)) {
-                if let (Ok(pk), Ok(vk)) = (
-                    ProvingKey::<Bn254>::deserialize_compressed(&pk_data[..]),
-                    VerifyingKey::<Bn254>::deserialize_compressed(&vk_data[..]),
-                ) {
-                    let prepared_vk = ark_groth16::prepare_verifying_key(&vk);
-                    return ZKLoRaWANProver {
-                        proving_key: pk,
-                        verifying_key: vk,
-                        prepared_vk,
-                        constants,
-                    };
-                }
-                eprintln!("Warning: Key files exist but are corrupt; regenerating");
-            }
+        // Existing setups are immutable. Never turn corruption into a new
+        // generation: that would invalidate issued proofs and pinned VK hashes.
+        if !use_reproducible && (pk_path.exists() || vk_path.exists()) {
+            assert!(
+                pk_path.is_file() && vk_path.is_file(),
+                "Incomplete Groth16 setup; refusing to regenerate"
+            );
+            let pk_data = std::fs::read(&pk_path).expect("Failed to read existing proving key");
+            let vk_data = std::fs::read(&vk_path).expect("Failed to read existing verifying key");
+            let pk = ProvingKey::<Bn254>::deserialize_compressed(&pk_data[..])
+                .expect("Invalid existing proving key; refusing to regenerate");
+            let vk = VerifyingKey::<Bn254>::deserialize_compressed(&vk_data[..])
+                .expect("Invalid existing verifying key; refusing to regenerate");
+            let prepared_vk = ark_groth16::prepare_verifying_key(&vk);
+            return ZKLoRaWANProver {
+                proving_key: pk,
+                verifying_key: vk,
+                prepared_vk,
+                constants,
+            };
         }
 
         // Determine RNG source based on environment variable for developer vs production safety
