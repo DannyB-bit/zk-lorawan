@@ -86,6 +86,10 @@ def ensure_issue_keys(
     key_paths = [private_dir / name for name in KEY_NAMES]
     if any(path.exists() for path in key_paths) and not all(path.is_file() for path in key_paths):
         raise RuntimeError(f"incomplete setup for {issue_id}; refusing to mix key generations")
+    if all(path.is_file() for path in key_paths):
+        # Private-only odd setups need the same immutable hash validation as
+        # published setups. Never bless corruption by replacing the manifest.
+        _read_setup_directory(private_dir, issue_id)
 
     if public_dir.exists():
         if publication == "withheld":

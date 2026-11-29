@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import json
 import stat
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -125,6 +126,29 @@ def test_even_public_setup_is_recovered_not_regenerated(tmp_path: Path) -> None:
     assert recovered["proving_key_sha256"] == first["proving_key_sha256"]
     assert (private_root / "FRONTIER-GH-0060" / "verifying_key.bin").read_bytes() == public_vk
     assert stat.S_IMODE((private_root / "FRONTIER-GH-0060").stat().st_mode) == 0o700
+
+
+def test_corrupt_private_setup_fails_closed_without_regeneration(tmp_path: Path) -> None:
+    private_root = tmp_path / "private"
+    public_root = tmp_path / "public"
+    keys.ensure_issue_keys("FRONTIER-GH-0061", private_root, public_root)
+    private = private_root / "FRONTIER-GH-0061"
+    manifest_before = (private / "setup_manifest.json").read_bytes()
+    proving_before = (private / "proving_key.bin").read_bytes()
+    verifying = private / "verifying_key.bin"
+    corrupted = verifying.read_bytes()[:8]
+    verifying.write_bytes(corrupted)
+    with pytest.raises(RuntimeError, match="hash mismatch"):
+        keys.ensure_issue_keys("FRONTIER-GH-0061", private_root, public_root)
+    assert (private / "setup_manifest.json").read_bytes() == manifest_before
+    result = subprocess.run(
+        [str(keys.DEFAULT_PROVER), "setup"], cwd=REPO,
+        env={**__import__("os").environ, "ZK_LORAWAN_KEY_DIR": str(private), "ZK_LORAWAN_REPRODUCIBLE_SETUP": "0"},
+        capture_output=True, timeout=30,
+    )
+    assert result.returncode != 0
+    assert verifying.read_bytes() == bytes(corrupted)
+    assert (private / "proving_key.bin").read_bytes() == proving_before
 
 
 def test_odd_setup_never_creates_public_key_files(tmp_path: Path) -> None:
