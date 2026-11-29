@@ -1,0 +1,23 @@
+{
+  "issue_number": 61,
+  "packet_bytes": 326,
+  "payload_bytes": 1220,
+  "payload_sha256": "b878f6e6dbd44139d006fdf7e95611c34781ca62d645235fd79e0b35f4602481",
+  "transport_sha256": "b878f6e6dbd44139d006fdf7e95611c34781ca62d645235fd79e0b35f4602481",
+  "firmware_sha256": "2f8dc2a68d8eba47e1b43d3d94b91ea818f9b2b236fda43e9c73ad5b7073adad",
+  "verifying_key_sha256": "78352ffa2d0bfe921a49d3016de378263fd1621e65da361dc270b80fab7e88c0",
+  "zk_proof_sha256": "1e5ece23209ce0f06b69b55b689840a77e9a20197dbef06bb7a6ae3deeb16821",
+  "gateway_address": "c51a77e603e376223a3796a7817ead68333754cd677a6a06a5fb54be75bfb118",
+  "deposit_value": 100000,
+  "proof": {
+    "proof_a_compressed": "6c58c8a425c17416c321e314e0df2c338db3705e0c59e1718edb2cf5868e331b",
+    "proof_b_compressed": "cbe36e96d2daa1ee669d644ba5319f20ef0a58cc744cf1016e5475732059231ea5e1d037f3cc4149cff1af17b12f37249055616630c25a0a5a4e1c6fa67212aa",
+    "proof_c_compressed": "c86b235dc5869bdd613bf70d0ab86e3d7e1357bacaeab965795d1da814869f1e",
+    "identity_hash": "46c4b7344769a2819e734b3a4bfecd4dfe3ca5b480748a35af94fc26abb59701",
+    "nullifier_hash": "5ac6058bc2740edd86aa31369dd1a18448e32344a945e14b62ffeff5f2aeb42c",
+    "attestation_hash": "b179242b8d0857968c87596f678f109937d1022fd2527703b88636435610b114",
+    "ciphertext_hash": "b28f04fa99f954a5652910d0edb4b6c57f0b68902efb374d7b238ef26863d41f",
+    "payload_sha256": "b678f606b4e97db1ad258a045986a9728dd0c75f69ba82ee835ea8720ec45b20",
+    "payload_commitment": "e459de1ccd29c12bb51e23312c0245ee6848a5e70ad9f02dc75ef29462fde32b"
+  }
+}
