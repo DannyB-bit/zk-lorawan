@@ -31,9 +31,21 @@ for d in (LOGS, FRAMES, ISSUES, SOLS):
 
 BRAVO_PUB = "c51a77e603e376223a3796a7817ead68333754cd677a6a06a5fb54be75bfb118"
 ALPHA_PUB = "9af36ea21df497be6aa3a41c8e4f78140a379c67277c42fdcfe7397688a62942"
-ALPHA_SK = Path("/home/researcher-alpha/.config/solana/chirp245_alpha_sk.key").read_text().strip()
+ALPHA_SK_PATH = Path(os.environ.get(
+    "FRONTIER_ALPHA_SK",
+    str(Path.home() / ".config" / "solana" / "chirp245_alpha_sk.key")))
 BUS = os.environ.get("FRONTIER_BUS", "http://127.0.0.1:8643")  # PII policy: no LAN IPs in public repo (Dan 2026-11-25)
-TOKEN = os.environ["FLEET_FAST_TOKEN"]
+TOKEN = os.environ.get("FLEET_FAST_TOKEN")
+
+
+def alpha_secret() -> str:
+    return ALPHA_SK_PATH.read_text().strip()
+
+
+def bus_token() -> str:
+    if not TOKEN:
+        raise RuntimeError("FLEET_FAST_TOKEN is required for bus I/O")
+    return TOKEN
 TARGET = 1000         # Dan's order 2026-11-24: the FULL 1000-problem benchmark (was 100)
 DRILL = "frontier_drill_20261121"
 STATE = HERE / "state.json"
@@ -136,13 +148,13 @@ def save_state(s):
 
 
 def bus_get(since):
-    url = f"{BUS}/events?since={since}&token={TOKEN}"
+    url = f"{BUS}/events?since={since}&token={bus_token()}"
     with urllib.request.urlopen(url, timeout=10) as r:
         return json.load(r).get("events", [])
 
 
 def bus_post(etype, data):
-    body = json.dumps({"token": TOKEN, "type": etype, "data": data}).encode()
+    body = json.dumps({"token": bus_token(), "type": etype, "data": data}).encode()
     req = urllib.request.Request(BUS + "/events", data=body,
                                  headers={"Content-Type": "application/json"}, method="POST")
     with urllib.request.urlopen(req, timeout=10) as r:
@@ -266,7 +278,7 @@ def scan_rx_payloads(expected_sizes=None):
                 continue
             seen.add(sha)
             try:
-                pt = decrypt_frame(payload, ALPHA_SK)
+                pt = decrypt_frame(payload, alpha_secret())
             except Exception:
                 continue  # not sealed to alpha (e.g. our own A->B frames echoed) — skip
             if pt[0] != 0x02:
