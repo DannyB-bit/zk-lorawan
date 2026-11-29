@@ -74,6 +74,8 @@ def load_groth16_lib():
                     ctypes.c_char_p, ctypes.c_size_t,
                     ctypes.c_uint64,
                     ctypes.c_char_p, ctypes.c_size_t,
+                    ctypes.c_char_p, ctypes.c_size_t,
+                    ctypes.c_char_p, ctypes.c_size_t,
                 ]
                 lib.verify_zk_proof_raw.restype = ctypes.c_uint32
 
@@ -134,7 +136,14 @@ def load_idl_or_fallback() -> Idl:
                     {"name": "attestationHash", "type": {"array": ["u8", 32]}},
                     {"name": "zkVdeProofHash", "type": {"array": ["u8", 32]}},
                     {"name": "ciphertextHash", "type": {"array": ["u8", 32]}},
-                    {"name": "timestamp", "type": "i64"}
+                    {"name": "gatewayAddress", "type": {"array": ["u8", 32]}},
+                    {"name": "depositValue", "type": "u64"},
+                    {"name": "firmwareHash", "type": {"array": ["u8", 32]}},
+                    {"name": "payloadCommitment", "type": {"array": ["u8", 32]}},
+                    {"name": "payloadSha256Public", "type": {"array": ["u8", 32]}},
+                    {"name": "timestamp", "type": "i64"},
+                    {"name": "merkleProof", "type": {"vec": {"array": ["u8", 32]}}},
+                    {"name": "leafIndex", "type": "u64"}
                 ]
             },
             {
@@ -161,7 +170,14 @@ def load_idl_or_fallback() -> Idl:
                     {"name": "attestationHash", "type": {"array": ["u8", 32]}},
                     {"name": "zkVdeProofHash", "type": {"array": ["u8", 32]}},
                     {"name": "payloadHash", "type": {"array": ["u8", 32]}},
-                    {"name": "timestamp", "type": "i64"}
+                    {"name": "gatewayAddress", "type": {"array": ["u8", 32]}},
+                    {"name": "depositValue", "type": "u64"},
+                    {"name": "firmwareHash", "type": {"array": ["u8", 32]}},
+                    {"name": "payloadCommitment", "type": {"array": ["u8", 32]}},
+                    {"name": "payloadSha256Public", "type": {"array": ["u8", 32]}},
+                    {"name": "timestamp", "type": "i64"},
+                    {"name": "merkleProof", "type": {"vec": {"array": ["u8", 32]}}},
+                    {"name": "leafIndex", "type": "u64"}
                 ]
             },
             {
@@ -254,6 +270,8 @@ class Chirp:
     attestation_hash: bytes = b""
     zk_vde_proof_hash: bytes = b""
     ciphertext_hash: bytes = b""
+    payload_sha256: bytes = b""
+    payload_commitment: bytes = b""
     proof_a: bytes = b""
     proof_b: bytes = b""
     proof_c: bytes = b""
@@ -294,7 +312,7 @@ class ZKVerifier:
     This is FREE — no Solana transaction needed.
     """
 
-    PROOF_SIZE = 256   # bytes: proof_a(32) + proof_b(64) + proof_c(32) + 4 * hashes(32)
+    PROOF_SIZE = 320   # bytes: proof_a(32) + proof_b(64) + proof_c(32) + 6 * hashes(32)
     FRAME_HEADER = 3   # bytes
     COORD_SIZE = 6     # bytes (Cuneiform-U coordinates)
     TAG_SIZE = 8       # bytes (receiver tag)
@@ -342,9 +360,9 @@ class ZKVerifier:
             # Decompress proof using LLDACEncoder
             try:
                 encoder = LLDACEncoder()
-                # Original uncompressed size: proof_a(32) + proof_b(64) + proof_c(32) + 4 * hash(32) = 256 bytes
-                decompressed = encoder.decode(compressed_proof, 256)
-                if len(decompressed) < 256:
+                # Complete 10-input bundle: 128-byte proof + six 32-byte public hashes.
+                decompressed = encoder.decode(compressed_proof, 320)
+                if len(decompressed) != 320:
                     return None
 
                 proof_a = decompressed[0:32]
@@ -354,6 +372,8 @@ class ZKVerifier:
                 nullifier_hash = decompressed[160:192]
                 attestation_hash = decompressed[192:224]
                 ciphertext_hash = decompressed[224:256]
+                payload_sha256 = decompressed[256:288]
+                payload_commitment = decompressed[288:320]
             except Exception:
                 return None
 
@@ -370,6 +390,8 @@ class ZKVerifier:
                 "nullifier_hash": nullifier_hash,
                 "attestation_hash": attestation_hash,
                 "ciphertext_hash": ciphertext_hash,
+                "payload_sha256": payload_sha256,
+                "payload_commitment": payload_commitment,
                 "payload": fec_parity,
             }
         else:
@@ -393,72 +415,44 @@ class ZKVerifier:
             tag = raw[offset:offset + 8]
             offset += 8
 
-            # Read proof length byte
-            proof_len = raw[offset] + 1
-            offset += 1
+            # Version 1 uses a one-byte length; version 2 supports complete
+            # 320-byte bundles with a two-byte length. Simulated frames may
+            # exceed the RF MTU and are never emitted by the radio transport.
+            if version >= 2:
+                if len(raw) < offset + 2:
+                    return None
+                proof_len = struct.unpack(">H", raw[offset:offset + 2])[0] + 1
+                offset += 2
+            else:
+                proof_len = raw[offset] + 1
+                offset += 1
 
             if len(raw) < offset + proof_len:
                 return None
             compressed_proof = raw[offset:offset + proof_len]
             offset += proof_len
 
-            # Decompress proof (handles 256-byte and 160-byte formats, compressed or raw)
-            proof_a = b""
-            proof_b = b""
-            proof_c = b""
-            identity_hash = b""
-            nullifier_hash = b""
-            attestation_hash = b""
-            ciphertext_hash = b""
-
-            is_compressed = (flags & 0x01) == 0x01
+            # Decode only complete 320-byte bundles. Legacy packets lack the
+            # two RF-binding public inputs and must not be padded into a new statement.
             try:
-                if not is_compressed:
-                    raise ValueError("Raw uncompressed proof")
-                encoder = LLDACEncoder()
-                # Try decompressing to 256 bytes (modern proof with 4 distinct hashes)
-                decompressed = encoder.decode(compressed_proof, 256)
-                if len(decompressed) == 256:
-                    proof_a = decompressed[0:32]
-                    proof_b = decompressed[32:96]
-                    proof_c = decompressed[96:128]
-                    identity_hash = decompressed[128:160]
-                    nullifier_hash = decompressed[160:192]
-                    attestation_hash = decompressed[192:224]
-                    ciphertext_hash = decompressed[224:256]
+                if (flags & 0x01) == 0x01:
+                    decompressed = LLDACEncoder().decode(compressed_proof, 320)
                 else:
-                    # Try decompressing to 160 bytes (legacy format)
-                    decompressed = encoder.decode(compressed_proof, 160)
-                    if len(decompressed) == 160:
-                        proof_a = decompressed[0:32]
-                        proof_b = decompressed[32:96]
-                        proof_c = decompressed[96:128]
-                        identity_hash = decompressed[128:160]
-                        nullifier_hash = identity_hash
-                        attestation_hash = identity_hash
-                        ciphertext_hash = identity_hash
-                    else:
-                        raise ValueError("Invalid length")
-            except Exception:
-                # If decompression fails or raw flag is set, treat compressed_proof as raw
-                if len(compressed_proof) == 256:
-                    proof_a = compressed_proof[0:32]
-                    proof_b = compressed_proof[32:96]
-                    proof_c = compressed_proof[96:128]
-                    identity_hash = compressed_proof[128:160]
-                    nullifier_hash = compressed_proof[160:192]
-                    attestation_hash = compressed_proof[192:224]
-                    ciphertext_hash = compressed_proof[224:256]
-                elif len(compressed_proof) == 160:
-                    proof_a = compressed_proof[0:32]
-                    proof_b = compressed_proof[32:96]
-                    proof_c = compressed_proof[96:128]
-                    identity_hash = compressed_proof[128:160]
-                    nullifier_hash = identity_hash
-                    attestation_hash = identity_hash
-                    ciphertext_hash = identity_hash
-                else:
+                    decompressed = compressed_proof
+                if len(decompressed) != 320:
                     return None
+            except Exception:
+                return None
+
+            proof_a = decompressed[0:32]
+            proof_b = decompressed[32:96]
+            proof_c = decompressed[96:128]
+            identity_hash = decompressed[128:160]
+            nullifier_hash = decompressed[160:192]
+            attestation_hash = decompressed[192:224]
+            ciphertext_hash = decompressed[224:256]
+            payload_sha256 = decompressed[256:288]
+            payload_commitment = decompressed[288:320]
 
             payload_and_fec = raw[offset:]
 
@@ -475,6 +469,8 @@ class ZKVerifier:
                 "nullifier_hash": nullifier_hash,
                 "attestation_hash": attestation_hash,
                 "ciphertext_hash": ciphertext_hash,
+                "payload_sha256": payload_sha256,
+                "payload_commitment": payload_commitment,
                 "payload": payload_and_fec,
             }
 
@@ -492,6 +488,10 @@ class ZKVerifier:
         nullifier_hash_hex = frame.get("nullifier_hash", b"").hex().encode('utf-8')
         attestation_hash_hex = frame.get("attestation_hash", b"").hex().encode('utf-8')
         ciphertext_hash_hex = frame.get("ciphertext_hash", b"").hex().encode('utf-8')
+        payload_sha256_hex = frame.get("payload_sha256", b"").hex().encode('utf-8')
+        payload_commitment_hex = frame.get("payload_commitment", b"").hex().encode('utf-8')
+        if len(payload_sha256_hex) != 64 or len(payload_commitment_hex) != 64:
+            return False
         gateway_address_hex_bytes = gateway_address_hex.encode('utf-8')
 
         deposit_value = 150000
@@ -510,7 +510,9 @@ class ZKVerifier:
                 ciphertext_hash_hex, len(ciphertext_hash_hex),
                 gateway_address_hex_bytes, len(gateway_address_hex_bytes),
                 deposit_value,
-                firmware_hash_hex, len(firmware_hash_hex)
+                firmware_hash_hex, len(firmware_hash_hex),
+                payload_sha256_hex, len(payload_sha256_hex),
+                payload_commitment_hex, len(payload_commitment_hex)
             )
             return res == 1
 
@@ -536,7 +538,9 @@ class ZKVerifier:
                         frame.get("ciphertext_hash", b"").hex(),
                         gateway_address_hex,
                         str(deposit_value),
-                        b"enclave-firmware-version-v1.0.2".hex()
+                        b"enclave-firmware-version-v1.0.2".hex(),
+                        frame["payload_sha256"].hex(),
+                        frame["payload_commitment"].hex()
                     ]
                     proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
                     if proc.returncode == 0 and "VALID" in proc.stdout:
@@ -570,6 +574,8 @@ class ZKVerifier:
         h.update(frame.get("nullifier_hash", b""))
         h.update(frame.get("attestation_hash", b""))
         h.update(frame.get("ciphertext_hash", b""))
+        h.update(frame.get("payload_sha256", b""))
+        h.update(frame.get("payload_commitment", b""))
         return h.digest()
 
     def compute_payload_hash(self, frame: dict) -> bytes:
@@ -744,6 +750,11 @@ class SolanaSubmitter:
                 list(chirp.attestation_hash),
                 list(chirp.zk_vde_proof_hash),
                 list(chirp.ciphertext_hash),
+                list(bytes(self.keypair.pubkey())),
+                int(self.config.fee_total),
+                list(self.config.firmware_hash),
+                list(chirp.payload_commitment),
+                list(chirp.payload_sha256),
                 int(chirp.timestamp),
                 [list(p) for p in merkle_proof],
                 int(leaf_index)
@@ -844,7 +855,12 @@ class SolanaSubmitter:
                     list(chirp.nullifier_hash),
                     list(chirp.attestation_hash),
                     list(chirp.zk_vde_proof_hash),
-                    list(chirp.ciphertext_hash), # ciphertext hash is payload hash on-chain
+                    list(chirp.payload_hash),
+                    list(bytes(self.keypair.pubkey())),
+                    int(self.config.fee_total),
+                    list(self.config.firmware_hash),
+                    list(chirp.payload_commitment),
+                    list(chirp.payload_sha256),
                     int(chirp.timestamp),
                     [list(p) for p in merkle_proof],
                     int(idx)
@@ -939,6 +955,8 @@ class Gateway:
         chirp.attestation_hash = frame.get("attestation_hash", b"")
         chirp.zk_vde_proof_hash = frame.get("identity_hash", b"") # Maps to circuit identity_hash
         chirp.ciphertext_hash = frame.get("ciphertext_hash", b"")
+        chirp.payload_sha256 = frame.get("payload_sha256", b"")
+        chirp.payload_commitment = frame.get("payload_commitment", b"")
 
         chirp.proof_a = frame.get("proof_a", b"")
         chirp.proof_b = frame.get("proof_b", b"")
@@ -1037,7 +1055,7 @@ def generate_real_demo_proof(private_key_hex: str = None) -> dict:
         private_key_hex = bytes.fromhex("0102030405060708010203040506070801020304050607080102030405060708").hex()
     decryption_key_hex = bytes.fromhex("090a0b0c0d0e0f10090a0b0c0d0e0f10090a0b0c0d0e0f10090a0b0c0d0e0f10").hex()
     coordinate_val = "15" # Modality range coordinate
-    firmware_hash_hex = b"enclave-firmware-version-v1.0.2\0".hex()
+    firmware_hash_hex = b"enclave-firmware-version-v1.0.2".hex()
     gateway_address_hex = "0000000000000000000000000000000000000000000000000000000000000000"
     deposit_value = "150000"
 
@@ -1101,8 +1119,11 @@ async def _demo():
         attestation_hash = bytes.fromhex(real_proof["attestation_hash"])
         ciphertext_hash = bytes.fromhex(real_proof["ciphertext_hash"])
 
-        # Raw compressed proof buffer (fits within 256 bytes)
-        raw_proof = proof_a + proof_b + proof_c + identity_hash + nullifier_hash + attestation_hash + ciphertext_hash
+        payload_sha256 = bytes.fromhex(real_proof["payload_sha256"])
+        payload_commitment = bytes.fromhex(real_proof["payload_commitment"])
+
+        # Complete 10-input proof bundle (320 bytes before LLD-AC compression).
+        raw_proof = proof_a + proof_b + proof_c + identity_hash + nullifier_hash + attestation_hash + ciphertext_hash + payload_sha256 + payload_commitment
 
         # Compress proof via LLD-AC
         encoder = LLDACEncoder()
@@ -1110,16 +1131,16 @@ async def _demo():
         if len(compressed_proof) >= len(raw_proof):
             compressed_proof = raw_proof
 
-        # Pack version 1 frame structure
-        # [Header 3B: version=1, type=1, flags=1 (compressed)] [Coords 6B] [Tag 8B] [ProofLen 1B] [Proof] [Semantic 57B]
+        # Pack simulated version 2 frame structure with a 16-bit proof length.
+        # This complete-proof demo is not an MTU-valid physical RF packet.
         flags = 0x01 if len(compressed_proof) < len(raw_proof) else 0x00
-        header = struct.pack("BBB", 1, 1, flags)
+        header = struct.pack("BBB", 2, 1, flags)
         coords_bytes = struct.pack("BBBBBB", 42, 7, 15, 128, 200, 15) # match coord 15 (Modality)
         tag = bytes([0] * 8)
-        proof_len_byte = struct.pack("B", len(compressed_proof) - 1)
+        proof_len_bytes = struct.pack(">H", len(compressed_proof) - 1)
         semantic_payload = bytes([0] * 57)
 
-        core_data = header + coords_bytes + tag + proof_len_byte + compressed_proof + semantic_payload
+        core_data = header + coords_bytes + tag + proof_len_bytes + compressed_proof + semantic_payload
 
         # Apply FEC protection
         from fec.xor_fec import XorFEC

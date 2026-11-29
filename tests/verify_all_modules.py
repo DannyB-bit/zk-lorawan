@@ -43,6 +43,12 @@ MODULES = [
         "script": "semantic_codec/semantic_codec.py",
     },
     {
+        "name": "Gateway RF-Bound Proof Verification",
+        "component": "Gateway Software",
+        "script": "tests/test_gateway_rf_bindings.py",
+        "required_output": ["Ran 4 tests", "OK"],
+    },
+    {
         "name": "LoRa Gateway Engine",
         "component": "Gateway Software",
         "script": "gateway/gateway.py",
@@ -57,6 +63,7 @@ MODULES = [
         "name": "On-Chain Verifier Key Consistency",
         "component": "Groth16/Solana Bridge",
         "script": "tests/verify_onchain_vk.py",
+        "env": {"ZK_LORAWAN_REPRODUCIBLE_SETUP": "1"},
     },
 ]
 
@@ -84,6 +91,7 @@ def run_module_test(module: dict, base_dir: str) -> bool:
                 return False
 
         env = os.environ.copy()
+        env.update(module.get("env", {}))
         if module["script"] == "gateway/gateway.py":
             env["ZK_LORAWAN_TEST_CHIRPS"] = "3"
 

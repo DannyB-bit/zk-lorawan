@@ -24,10 +24,23 @@ def hex_array(block: str) -> str:
     return "".join(match.group(1).lower() for match in re.finditer(r"0x([0-9a-fA-F]{2})", block))
 
 
+def release_prover(root: str) -> str:
+    name = "zk_lorawan_prove.exe" if os.name == "nt" else "zk_lorawan_prove"
+    binary = os.path.join(root, "target", "release", name)
+    if not os.path.isfile(binary):
+        subprocess.run(
+            ["cargo", "build", "--release", "-p", "zk-lorawan-groth16"],
+            cwd=root,
+            check=True,
+            timeout=600,
+        )
+    return binary
+
+
 def expected_vk(root: str) -> dict[str, str]:
     env = os.environ.copy()
     result = subprocess.run(
-        ["cargo", "run", "--quiet", "-p", "zk-lorawan-groth16", "--", "print-vk"],
+        [release_prover(root), "print-vk"],
         cwd=root,
         capture_output=True,
         text=True,
@@ -57,13 +70,13 @@ def committed_vk(root: str) -> dict[str, str]:
             raise RuntimeError(f"Could not find {name} in on-chain program")
         actual[name] = hex_array(match.group(1))
 
-    match = re.search(r"let vk_ic: \[\[u8; 64\]; 9\] = \[(.*?)\];", source, re.S)
+    match = re.search(r"let vk_ic: \[\[u8; 64\]; 11\] = \[(.*?)\];", source, re.S)
     if not match:
         raise RuntimeError("Could not find vk_ic in on-chain program")
     joined_ic = hex_array(match.group(1))
-    if len(joined_ic) != 9 * 64 * 2:
-        raise RuntimeError(f"vk_ic has {len(joined_ic) // 2} bytes, expected 576")
-    for index in range(9):
+    if len(joined_ic) != 11 * 64 * 2:
+        raise RuntimeError(f"vk_ic has {len(joined_ic) // 2} bytes, expected 704")
+    for index in range(11):
         actual[f"vk_ic[{index}]"] = joined_ic[index * 128:(index + 1) * 128]
     return actual
 

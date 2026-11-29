@@ -827,6 +827,14 @@ fn main() {
             hex::encode(&bundle.ciphertext_hash)
         );
         println!(
+            "  \"payload_sha256\": \"{}\",",
+            hex::encode(&bundle.payload_sha256)
+        );
+        println!(
+            "  \"payload_commitment\": \"{}\",",
+            hex::encode(&bundle.payload_commitment)
+        );
+        println!(
             "  \"deposit_commitment\": \"{}\",",
             hex::encode(deposit_commitment_buf)
         );

@@ -6,6 +6,15 @@ import * as fs from "fs";
 import { keccak_256 } from "@noble/hashes/sha3";
 import { execSync } from "child_process";
 
+function rfBindingPublicInputs(proof: any) {
+  const payloadCommitment = Buffer.from(proof.payload_commitment, "hex");
+  const payloadSha256Public = Buffer.from(proof.payload_sha256, "hex");
+  if (payloadCommitment.length !== 32 || payloadSha256Public.length !== 32) {
+    throw new Error("Prover did not return both 32-byte RF-binding public inputs");
+  }
+  return [payloadCommitment, payloadSha256Public];
+}
+
 function getZeroHash(level: number): Buffer {
   let current = Buffer.alloc(32, 0);
   for (let i = 0; i < level; i++) {
@@ -256,6 +265,7 @@ describe("zk_lorawan", () => {
         Array.from(ciphertextHash),
         Array.from(depositCommitment),
         Array.from(firmwareHash),
+        ...rfBindingPublicInputs(singleChirpProof).map(p => Array.from(p)),
         timestamp,
         proof0.map(p => Array.from(p)),
         0
@@ -391,6 +401,7 @@ describe("zk_lorawan", () => {
         Array.from(chirp1Payload),
         Array.from(depositCommitment1),
         Array.from(firmwareHash1),
+        ...rfBindingPublicInputs(batchChirpProofs[0]).map(p => Array.from(p)),
         timestamp,
         proof1.map(p => Array.from(p)),
         1
@@ -415,6 +426,7 @@ describe("zk_lorawan", () => {
         Array.from(chirp2Payload),
         Array.from(depositCommitment2),
         Array.from(firmwareHash2),
+        ...rfBindingPublicInputs(batchChirpProofs[1]).map(p => Array.from(p)),
         timestamp,
         proof2.map(p => Array.from(p)),
         2
@@ -439,6 +451,7 @@ describe("zk_lorawan", () => {
         Array.from(chirp3Payload),
         Array.from(depositCommitment3),
         Array.from(firmwareHash3),
+        ...rfBindingPublicInputs(batchChirpProofs[2]).map(p => Array.from(p)),
         timestamp,
         proof3.map(p => Array.from(p)),
         3
@@ -568,6 +581,7 @@ describe("zk_lorawan", () => {
     const publicInputs: Buffer[] = [
       identityHash, nullifierHash, attestationHash, ciphertextHash,
       gwPart1, gwPart2, depositCommitment, firmwareHash,
+      ...rfBindingPublicInputs(chunkedProof),
     ];
 
     // === Step 1: Initialize ProofContext ===
@@ -614,10 +628,10 @@ describe("zk_lorawan", () => {
       .signers([gateway])
       .rpc();
 
-    // === Step 2b: Write Chunk 1 — proof_c (64) + public_inputs (256) = 320 bytes ===
+    // === Step 2b: Write Chunk 1 — proof_c (64) + public_inputs (320) = 384 bytes ===
     const chunk1Parts = [proofC, ...publicInputs];
     const chunk1 = Buffer.concat(chunk1Parts);
-    assert.equal(chunk1.length, 320);
+    assert.equal(chunk1.length, 384);
 
     await program.methods
       .writeProofChunk(nonce, 1, Buffer.from(chunk1))
@@ -876,6 +890,7 @@ describe("zk_lorawan", () => {
     const publicInputs = [
       identityHash, nullifierHash, attestationHash, ciphertextHash,
       gwPart1, gwPart2, depositCommitment, firmwareHash,
+      ...rfBindingPublicInputs(proofData),
     ];
 
     const realMerkleProof = buildOnChainMerkleProof(accumulatedLeaves, leafIndex);
@@ -970,6 +985,7 @@ describe("zk_lorawan", () => {
     const publicInputs = [
       identityHash, nullifierHash, attestationHash, ciphertextHash,
       gwPart1, gwPart2, depositCommitment, firmwareHash,
+      ...rfBindingPublicInputs(proofData),
     ];
 
     const realMerkleProof = buildOnChainMerkleProof(accumulatedLeaves, leafIndex);
@@ -1056,6 +1072,7 @@ describe("zk_lorawan", () => {
     const publicInputs = [
       identityHash, nullifierHash, attestationHash, ciphertextHash,
       gwPart1, gwPart2, depositCommitment, firmwareHash,
+      ...rfBindingPublicInputs(badFwProof),
     ];
 
     const realMerkleProof = buildOnChainMerkleProof(accumulatedLeaves, leafIndex);
@@ -1126,6 +1143,7 @@ describe("zk_lorawan", () => {
     const publicInputs = [
       identityHash, nullifierHash, attestationHash, ciphertextHash,
       gwPart1, gwPart2, depositCommitment, firmwareHash,
+      ...rfBindingPublicInputs(wrongGwProof),
     ];
 
     const realMerkleProof = buildOnChainMerkleProof(accumulatedLeaves, leafIndex);
@@ -1199,6 +1217,7 @@ describe("zk_lorawan", () => {
     const publicInputs = [
       identityHash, nullifierHash, attestationHash, ciphertextHash,
       gwPart1, gwPart2, depositCommitment, firmwareHash,
+      ...rfBindingPublicInputs(badMerkleProof),
     ];
 
     const realMerkleProof = buildOnChainMerkleProof(accumulatedLeaves, leafIndex);
@@ -1270,6 +1289,7 @@ describe("zk_lorawan", () => {
     const publicInputs = [
       identityHash, nullifierHash, attestationHash, ciphertextHash,
       gwPart1, gwPart2, depositCommitment, firmwareHash,
+      ...rfBindingPublicInputs(proofData),
     ];
 
     const realMerkleProof = buildOnChainMerkleProof(accumulatedLeaves, leafIndex);
