@@ -338,6 +338,13 @@ def bravo_events(events):
 
 def step():
     s = load_state()
+    # Dan's 2026-11-29 protocol v2 requires A-first engineering, independent B
+    # review, real tests on both nodes, and mutual patch consensus. The v1 loop
+    # below transported an issue-only payload and accepted one B response, so it
+    # must remain fail-closed until the v2 state machine is implemented.
+    if s.get("protocol_version") == 2:
+        log(f"PROTOCOL_V2_HOLD current={s.get('current_issue')} consensus={len(s.get('consensus_solved', []))}/{s.get('target', TARGET)} legacy={len(s.get('legacy_transport_solved', s.get('solved', [])))}")
+        return
     # Fetch new events since cursor, plus a lookback window for context (b_alive, rx_window)
     since = max(0, s["bus_seq_last"] - 100)
     events = bus_get(since)

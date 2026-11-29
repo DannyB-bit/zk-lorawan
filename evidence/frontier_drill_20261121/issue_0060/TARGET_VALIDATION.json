@@ -1,0 +1,39 @@
+{
+  "issue_id": "FRONTIER-GH-0060",
+  "evaluated_utc": "2026-11-29T06:17:24Z",
+  "verdict": "NOT_EVALUABLE_AS_UPSTREAM_GITHUB_FIX",
+  "benchmark": {
+    "repo": "crossbeam-rs/crossbeam",
+    "target_file": "net/socket/epoll_server.c",
+    "fail_to_pass": "tests/test_frontier-gh-0060.py::test_reproduce_frontier-gh-0060",
+    "pass_to_pass": "tests/test_baseline.py::test_no_regression_frontier-gh-0060"
+  },
+  "live_checks": [
+    {
+      "url": "https://raw.githubusercontent.com/crossbeam-rs/crossbeam/master/net/socket/epoll_server.c",
+      "http_status": 404,
+      "meaning": "Named target file is absent from the named upstream default branch."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/crossbeam-rs/crossbeam/master/Cargo.toml",
+      "http_status": 200,
+      "observed_prefix": "[package]\nname = \"crossbeam\"",
+      "meaning": "The named repository is reachable and identifies itself as the Rust Crossbeam package."
+    }
+  ],
+  "local_benchmark_fixture_search": {
+    "test_frontier-gh-0060.py_found": false,
+    "epoll_server.c_found_outside_generated_evidence": false
+  },
+  "legacy_bravo_evidence": {
+    "accepted": true,
+    "scope": "Separate Linux EPOLLEXCLUSIVE experiment on RakMiner-B; not an applied upstream Crossbeam patch and not the named pytest suite.",
+    "source": "solutions/FRONTIER-GH-0060_solution.json"
+  },
+  "required_to_reopen": [
+    "Provide the actual repository/commit containing the target and tests, or correct the benchmark metadata to the intended target.",
+    "A performs the first real patch/test pass on that target.",
+    "B independently reviews/amends and reruns tests.",
+    "Both approve the same final patch SHA-256 before consensus closure."
+  ]
+}
