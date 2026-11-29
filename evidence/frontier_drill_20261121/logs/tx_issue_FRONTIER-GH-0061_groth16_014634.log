@@ -1,0 +1,4 @@
+FIRE_START 2026-11-29T01:46:34Z label=issue_FRONTIER-GH-0061_groth16 frames=/home/researcher-alpha/fleet-repos/zk-lorawan/evidence/frontier_drill_20261121/frames/FRONTIER-GH-0061_proof sf=9 pow_dbm=14 bw_khz=125 freq_mhz=903.9
+2026-11-29T01:46:41Z frame_00 sha=5ffdb5c625f0e5e0 t=1795916794.400859768->1795916801.817711676 A_LORA_TX_FILE_SEND_COMPLETE=YES
+2026-11-29T01:46:52Z frame_01 sha=9edd1d24f761a964 t=1795916804.849196322->1795916812.148764864 A_LORA_TX_FILE_SEND_COMPLETE=YES
+FIRE_DONE 2026-11-29T01:46:55Z label=issue_FRONTIER-GH-0061_groth16 frames_fired=2 tx_done=2 sf=9 pow_dbm=14 burst_airtime_s=2.42 hourly_duty_pct_if_one_burst=0.0672
