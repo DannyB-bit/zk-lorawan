@@ -74,6 +74,9 @@ def ensure_issue_keys(
 
     if not all(path.is_file() for path in key_paths):
         environment = os.environ.copy()
+        # Frontier setups must be unique even in shells previously used for
+        # deterministic CI fixtures. Reproducible setups are forbidden here.
+        environment.pop("ZK_LORAWAN_REPRODUCIBLE_SETUP", None)
         environment["ZK_LORAWAN_KEY_DIR"] = str(private_dir.resolve())
         result = subprocess.run(
             [str(prover_binary), "setup"], cwd=REPO, env=environment,
