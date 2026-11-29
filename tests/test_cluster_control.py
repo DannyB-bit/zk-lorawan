@@ -69,7 +69,8 @@ class ClusterManifestTests(unittest.TestCase):
         self.assertEqual(payload["session_id"], "33" * 16)
         self.assertEqual(payload["workers"][0]["layer_end"], 12)
 
-    def sample(self, *, epoch=1, nonce="44" * 16, now=None, weight=1.0):
+    def sample(self, *, epoch=1, nonce="44" * 16, now=None, weight=1.0,
+               session_id="33" * 16, x25519_pub="22" * 32):
         coordinator_private, coordinator_public = identity()
         _, worker_public = identity()
         now = int(time.time()) if now is None else now
@@ -79,12 +80,12 @@ class ClusterManifestTests(unittest.TestCase):
             model_sha256="11" * 32,
             workers=[{
                 "node_id": worker_public,
-                "x25519_pub": "22" * 32,
+                "x25519_pub": x25519_pub,
                 "layer_start": 0,
                 "layer_end": 12,
                 "weight": weight,
             }],
-            session_id="33" * 16,
+            session_id=session_id,
             epoch=epoch,
             issued_at=now,
             expires_at=now + 300,
@@ -226,12 +227,23 @@ class ClusterManifestTests(unittest.TestCase):
         self.assertEqual(results.count(True), 1)
         self.assertEqual(results.count(False), 7)
 
+    def test_signed_hex_fields_require_exact_decoded_lengths(self):
+        envelope, coordinator, now = self.sample(session_id="33" * 15 + "  ")
+        with self.assertRaisesRegex(ValueError, "invalid"):
+            verify_manifest(envelope, now=now + 1,
+                            trusted_coordinators={coordinator})
+        envelope, coordinator, now = self.sample(x25519_pub=" " * 64)
+        with self.assertRaisesRegex(ValueError, "invalid"):
+            verify_manifest(envelope, now=now + 1,
+                            trusted_coordinators={coordinator})
+
     def test_corrupt_replay_state_fails_closed(self):
         session = "33" * 16
         cases = [
             "{",
             json.dumps({"sessions": {session: {"epoch": 0}}}),
             json.dumps({"sessions": {session: 7}}),
+            json.dumps({"sessions": {session: None}}),
         ]
         for content in cases:
             with self.subTest(content=content), tempfile.TemporaryDirectory() as directory:

@@ -86,9 +86,11 @@ def _hex(value: Any, length: int, field: str) -> str:
     if not isinstance(value, str) or len(value) != length or value.lower() != value:
         raise ValueError(f"invalid {field}")
     try:
-        bytes.fromhex(value)
+        decoded = bytes.fromhex(value)
     except ValueError as exc:
         raise ValueError(f"invalid {field}") from exc
+    if len(decoded) != length // 2:
+        raise ValueError(f"invalid {field}")
     return value
 
 
@@ -118,8 +120,8 @@ class ReplayGuard:
                 if not isinstance(loaded, dict) or not isinstance(loaded.get("sessions"), dict):
                     raise ValueError("corrupt replay state")
                 state = loaded
-            previous = state["sessions"].get(session)
-            if previous is not None:
+            if session in state["sessions"]:
+                previous = state["sessions"][session]
                 if not isinstance(previous, dict) or set(previous) != {
                     "epoch", "nonce", "expires_at"
                 }:
