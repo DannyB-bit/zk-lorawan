@@ -49,6 +49,20 @@ class CiWorkflowContractTests(unittest.TestCase):
         self.assertLess(SBF_SCRIPT.index(downgrade), SBF_SCRIPT.index("anchor build"))
         self.assertIn("mv Cargo.lock.bak Cargo.lock", SBF_SCRIPT)
 
+    def test_master_harness_gateway_marker_matches_suite_size(self):
+        suite = ROOT.joinpath("tests/test_gateway_rf_bindings.py").read_text()
+        count = suite.count("    def test_")
+        harness = ROOT.joinpath("tests/verify_all_modules.py").read_text()
+        self.assertIn(f'"Ran {count} tests", "OK"', harness)
+
+    def test_sbf_uses_reproducible_vk_and_size_safe_mode_a(self):
+        self.assertIn("export ZK_LORAWAN_REPRODUCIBLE_SETUP=1", SBF_SCRIPT)
+        suite = ROOT.joinpath("tests/zk_lorawan.ts").read_text()
+        mode_a = suite.split("Performs single shielded chirp verification (MODE A)", 1)[1]
+        mode_a = mode_a.split("\n  });", 1)[0]
+        self.assertNotIn(".verifySingle(", mode_a)
+        self.assertIn("verifyProofContext(", mode_a)
+
     def test_sbf_lockfile_excludes_edition_2024_getrandom_chain(self):
         self.assertIn('name = "cc"\nversion = "1.2.16"', LOCKFILE)
         self.assertIn('name = "jobserver"\nversion = "0.1.32"', LOCKFILE)

@@ -60,9 +60,11 @@ def extract_chunk(plaintext: bytes, frame: dict) -> bytes:
     """Remove transport padding without truncating significant chunk zeros."""
     if len(plaintext) < 3 or plaintext[0] not in (2, 3):
         raise ValueError("not a supported chunk plaintext")
+    if plaintext[0] == 3 and len(plaintext) < 4:
+        raise ValueError("truncated v3 chunk plaintext")
     # Legacy raw frames are [2, total, idx, chunk]; Frontier v3 frames
     # insert hop_count at byte 2 and carry hops before the chunk.
-    start = 3 if plaintext[0] == 2 else 3 + plaintext[1]
+    start = 3 if plaintext[0] == 2 else 4 + plaintext[3]
     chunk_len = int(frame["chunk_bytes"])
     end = start + chunk_len
     if start < 3 or end > len(plaintext):

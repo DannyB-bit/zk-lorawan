@@ -228,49 +228,48 @@ describe("zk_lorawan", () => {
   it("Performs single shielded chirp verification (MODE A)", async () => {
     const nullifierHash = Buffer.from(singleChirpProof.nullifier_hash, "hex");
     const attestationHash = Buffer.from(singleChirpProof.attestation_hash, "hex");
-    const zkVdeProofHash = Buffer.from(singleChirpProof.identity_hash, "hex");
+    const identityHash = Buffer.from(singleChirpProof.identity_hash, "hex");
     const ciphertextHash = Buffer.from(singleChirpProof.ciphertext_hash, "hex");
     const depositCommitment = Buffer.from(singleChirpProof.deposit_commitment, "hex");
     const firmwareHash = Buffer.from(singleChirpProof.firmware_hash, "hex");
-    const timestamp = new anchor.BN(Math.floor(Date.now() / 1000));
-
-    // Real, mathematically verified Groth16 proof coordinates
     const proofA = Buffer.from(singleChirpProof.proof_a, "hex");
     const proofB = Buffer.from(singleChirpProof.proof_b, "hex");
     const proofC = Buffer.from(singleChirpProof.proof_c, "hex");
 
-    // Find PDA for nullifier record
     const [nullifierRecordPda] = anchor.web3.PublicKey.findProgramAddressSync(
       [Buffer.from("nullifier"), nullifierHash],
       program.programId
     );
+    const proof0 = Array.from({ length: 10 }, (_, i) => getZeroHash(i));
+    const gwBytes = Buffer.from(gateway.publicKey.toBytes());
+    const gwPart1 = Buffer.alloc(32);
+    const gwPart2 = Buffer.alloc(32);
+    gwBytes.copy(gwPart1, 0, 0, 16);
+    gwBytes.copy(gwPart2, 0, 16, 32);
+    const publicInputs = [
+      identityHash, nullifierHash, attestationHash, ciphertextHash,
+      gwPart1, gwPart2, depositCommitment, firmwareHash,
+      ...rfBindingPublicInputs(singleChirpProof),
+    ];
 
-    // Get initial balances
+    // verify_single's 1288-byte transaction exceeds Solana's 1232-byte limit.
+    // Use the production size-safe path: stage three chunks, verify, then close.
+    const nonce = new anchor.BN(crypto.randomBytes(8), "le");
+    const proofCtxPda = await setupProofContextChunks(
+      nonce, proofA, proofB, proofC, publicInputs, proof0, 0, gateway
+    );
+    const ctxAfterWrites = await program.account.proofContext.fetch(proofCtxPda) as any;
+    assert.isTrue(ctxAfterWrites.isComplete);
+    assert.equal(ctxAfterWrites.chunksWritten, 7);
+
     const initialGatewayBal = await provider.connection.getBalance(gateway.publicKey);
     const initialTreasuryBal = await provider.connection.getBalance(treasuryAddress);
     const nullifierRent = await provider.connection.getMinimumBalanceForRentExemption(8 + 32 + 8);
 
-    // Compute Merkle proof for index 0 (all siblings are zero hashes)
-    const proof0 = Array.from({ length: 10 }, (_, i) => getZeroHash(i));
-
-    // Call verify_single
     await program.methods
-      .verifySingle(
-        Array.from(proofA),
-        Array.from(proofB),
-        Array.from(proofC),
-        Array.from(nullifierHash),
-        Array.from(attestationHash),
-        Array.from(zkVdeProofHash),
-        Array.from(ciphertextHash),
-        Array.from(depositCommitment),
-        Array.from(firmwareHash),
-        ...rfBindingPublicInputs(singleChirpProof).map(p => Array.from(p)),
-        timestamp,
-        proof0.map(p => Array.from(p)),
-        0
-      )
+      .verifyProofContext(nonce)
       .accounts({
+        proofContext: proofCtxPda,
         registry: registryPda,
         shieldedPool: shieldedPoolPda,
         nullifierRecord: nullifierRecordPda,
@@ -281,21 +280,22 @@ describe("zk_lorawan", () => {
       .signers([gateway])
       .rpc();
 
-    // Verify balances (Gateway gets 100K lamports, Treasury gets 50K lamports)
     const finalGatewayBal = await provider.connection.getBalance(gateway.publicKey);
     const finalTreasuryBal = await provider.connection.getBalance(treasuryAddress);
-
     assert.equal(finalGatewayBal - initialGatewayBal, 100000 - nullifierRent);
     assert.equal(finalTreasuryBal - initialTreasuryBal, 50000);
 
-    // Verify registry stats
     const registryAccount = await program.account.protocolRegistry.fetch(registryPda) as any;
     assert.equal(registryAccount.totalChirpsVerified.toNumber(), 1);
     assert.equal(registryAccount.totalFeesCollected.toNumber(), 150000);
-
-    // Verify nullifier record state
     const nullifierAccount = await program.account.nullifierRecord.fetch(nullifierRecordPda) as any;
     assert.deepEqual(nullifierAccount.nullifierHash, Array.from(nullifierHash));
+
+    await program.methods
+      .closeProofContext(nonce)
+      .accounts({ proofContext: proofCtxPda, gateway: gateway.publicKey })
+      .signers([gateway])
+      .rpc();
   });
 
   it("Performs batch chirp verification (MODE B)", async () => {

@@ -46,7 +46,7 @@ MODULES = [
         "name": "Gateway RF-Bound Proof Verification",
         "component": "Gateway Software",
         "script": "tests/test_gateway_rf_bindings.py",
-        "required_output": ["Ran 4 tests", "OK"],
+        "required_output": ["Ran 6 tests", "OK"],
     },
     {
         "name": "LoRa Gateway Engine",
