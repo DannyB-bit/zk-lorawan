@@ -1,0 +1,42 @@
+{
+  "experiment": "frontier-1000-per-issue-groth16-v1",
+  "generated_utc": "2026-11-29T09:25:01Z",
+  "issues": {
+    "FRONTIER-GH-0060": {
+      "policy": "public",
+      "payload_bytes": 1240,
+      "payload_sha256": "98d2f2b80a1c22b207b8ba093ac3a82c42c2acfd89df88d74abc51ccbb36d412",
+      "proof_sha256": "5eb9845b804e69b5abf9ad4b0ce05adeb03e5f44e2ed2cbcf127a5621a19ae43",
+      "verifying_key_sha256": "c2da66be84a681415175d7d7d1bc80aaf01a39cf2f2a6a4c0e263cb65679b87e",
+      "proving_key_sha256": "86fbea0df5cd899489ce881e4178cb8691ef706a82f196c484f01ef1764899e9",
+      "own_key_valid": true,
+      "public_copy_valid": true,
+      "private_key_modes": {
+        "proving_key.bin": "0o600",
+        "verifying_key.bin": "0o600"
+      },
+      "proof_metadata_file": "evidence/frontier_drill_20261121/issue_keys/FRONTIER-GH-0060/proof_metadata.json"
+    },
+    "FRONTIER-GH-0061": {
+      "policy": "withheld",
+      "payload_bytes": 1220,
+      "payload_sha256": "b878f6e6dbd44139d006fdf7e95611c34781ca62d645235fd79e0b35f4602481",
+      "proof_sha256": "15e7500da5b645540c6acee83e2e1e6533e5b6f6bc5800663f0599dca7d44e70",
+      "verifying_key_sha256": "e124f763d7de42e2afa4fff36d697b9e5af8fceccad9b3b227216eddaf6ba574",
+      "proving_key_sha256": "9b03ffab0b0267c2bbec343f3e3d98c7fa6b6402c749cbcbc572beb58e211c52",
+      "own_key_valid": true,
+      "public_copy_valid": null,
+      "private_key_modes": {
+        "proving_key.bin": "0o600",
+        "verifying_key.bin": "0o600"
+      },
+      "proof_metadata_file": "evidence/frontier_drill_20261121/FRONTIER-GH-0061_withheld_proof_packet.json"
+    }
+  },
+  "negative_controls": {
+    "0060_under_0061_key_valid": false,
+    "0060_under_legacy_shared_key_valid": false,
+    "payload_tamper_valid": false,
+    "proof_tamper_valid": false
+  }
+}

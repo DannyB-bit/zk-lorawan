@@ -44,6 +44,9 @@ cleanup() {
 trap cleanup EXIT
 
 cp Cargo.lock Cargo.lock.bak
+# Match the development VK committed in programs/zk_lorawan/src/lib.rs.
+# Production deployments must use their verified ceremony setup instead.
+export ZK_LORAWAN_REPRODUCIBLE_SETUP=1
 cargo +1.83.0 build -p zk-lorawan-groth16 --release
 # Solana 1.17's bundled Cargo predates lockfile v4. The v3 wire format is
 # compatible with these locked entries; restore the original file on exit.

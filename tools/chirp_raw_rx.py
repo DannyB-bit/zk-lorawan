@@ -56,6 +56,22 @@ def load_frame(path) -> bytes:
     return bytes.fromhex(raw.decode().strip())
 
 
+def extract_chunk(plaintext: bytes, frame: dict) -> bytes:
+    """Remove transport padding without truncating significant chunk zeros."""
+    if len(plaintext) < 3 or plaintext[0] not in (2, 3):
+        raise ValueError("not a supported chunk plaintext")
+    if plaintext[0] == 3 and len(plaintext) < 4:
+        raise ValueError("truncated v3 chunk plaintext")
+    # Legacy raw frames are [2, total, idx, chunk]; Frontier v3 frames
+    # insert hop_count at byte 2 and carry hops before the chunk.
+    start = 3 if plaintext[0] == 2 else 4 + plaintext[3]
+    chunk_len = int(frame["chunk_bytes"])
+    end = start + chunk_len
+    if start < 3 or end > len(plaintext):
+        raise ValueError("declared chunk length exceeds plaintext")
+    return plaintext[start:end]
+
+
 def main():
     if len(sys.argv) < 2:
         print(__doc__); sys.exit(2)
@@ -96,11 +112,16 @@ def main():
                                 "frame_sha256": fsha})
                 continue
             total, fidx = pt[1], pt[2]
-            chunk = pt[3:].rstrip(b"\x00")
-            # chunk length must match manifest unless it's the last chunk
+            try:
+                chunk = extract_chunk(pt, fr)
+            except ValueError as exc:
+                results.append({"idx": idx, "ok": False, "error": str(exc),
+                                "frame_sha256": fsha})
+                continue
             ok_sha = hashlib.sha256(chunk).hexdigest() == fr["chunk_sha256"]
             chunks[fidx] = chunk
-            results.append({"idx": idx, "ok": True, "verdict": "DECRYPT_OK",
+            results.append({"idx": idx, "ok": ok_sha,
+                            "verdict": "DECRYPT_OK" if ok_sha else "SHA_MISMATCH",
                             "frame_sha256": fsha, "chunk_sha_ok": ok_sha,
                             "chunk_bytes": len(chunk)})
         if len(chunks) != manifest["total_chunks"]:
