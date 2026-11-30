@@ -26,6 +26,7 @@ import os
 import ctypes
 import platform
 import subprocess
+import tempfile
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Optional
@@ -136,8 +137,7 @@ def load_idl_or_fallback() -> Idl:
                     {"name": "attestationHash", "type": {"array": ["u8", 32]}},
                     {"name": "zkVdeProofHash", "type": {"array": ["u8", 32]}},
                     {"name": "ciphertextHash", "type": {"array": ["u8", 32]}},
-                    {"name": "gatewayAddress", "type": {"array": ["u8", 32]}},
-                    {"name": "depositValue", "type": "u64"},
+                    {"name": "depositCommitment", "type": {"array": ["u8", 32]}},
                     {"name": "firmwareHash", "type": {"array": ["u8", 32]}},
                     {"name": "payloadCommitment", "type": {"array": ["u8", 32]}},
                     {"name": "payloadSha256Public", "type": {"array": ["u8", 32]}},
@@ -169,9 +169,8 @@ def load_idl_or_fallback() -> Idl:
                     {"name": "nullifierHash", "type": {"array": ["u8", 32]}},
                     {"name": "attestationHash", "type": {"array": ["u8", 32]}},
                     {"name": "zkVdeProofHash", "type": {"array": ["u8", 32]}},
-                    {"name": "payloadHash", "type": {"array": ["u8", 32]}},
-                    {"name": "gatewayAddress", "type": {"array": ["u8", 32]}},
-                    {"name": "depositValue", "type": "u64"},
+                    {"name": "ciphertextHash", "type": {"array": ["u8", 32]}},
+                    {"name": "depositCommitment", "type": {"array": ["u8", 32]}},
                     {"name": "firmwareHash", "type": {"array": ["u8", 32]}},
                     {"name": "payloadCommitment", "type": {"array": ["u8", 32]}},
                     {"name": "payloadSha256Public", "type": {"array": ["u8", 32]}},
@@ -492,6 +491,12 @@ class ZKVerifier:
         payload_commitment_hex = frame.get("payload_commitment", b"").hex().encode('utf-8')
         if len(payload_sha256_hex) != 64 or len(payload_commitment_hex) != 64:
             return False
+        # The proof's field element is SHA256(actual RF payload) reduced from
+        # little-endian bytes into BN254 Fr. Never trust the transmitted hash.
+        bn254_modulus = 21888242871839275222246405745257275088548364400416034343698204186575808495617
+        expected_payload_sha = int.from_bytes(hashlib.sha256(frame.get("payload", b"")).digest(), "little") % bn254_modulus
+        if frame["payload_sha256"] != expected_payload_sha.to_bytes(32, "little"):
+            return False
         gateway_address_hex_bytes = gateway_address_hex.encode('utf-8')
 
         deposit_value = 150000
@@ -563,6 +568,28 @@ class ZKVerifier:
         # Fail closed if neither library nor binary is present
         logging.getLogger("gateway").error("No local Groth16 verifier library or binary found. FAILED CLOSED.")
         return False
+
+    def derive_deposit_commitment(self, identity_hash: bytes, fee_lamports: int) -> bytes:
+        """Derive MiMC(identity, fee) natively; never substitute the fee scalar."""
+        if len(identity_hash) != 32 or fee_lamports < 0:
+            raise ValueError("invalid deposit commitment inputs")
+        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        bin_name = "zk_lorawan_prove.exe" if platform.system() == "Windows" else "zk_lorawan_prove"
+        for profile in ("release", "debug"):
+            bin_path = os.path.join(base_dir, "target", profile, bin_name)
+            if not os.path.exists(bin_path):
+                continue
+            proc = subprocess.run(
+                [bin_path, "derive-deposit", identity_hash.hex(), str(fee_lamports)],
+                capture_output=True, text=True, check=False, timeout=60,
+            )
+            value = proc.stdout.strip()
+            if proc.returncode == 0 and len(value) == 64:
+                try:
+                    return bytes.fromhex(value)
+                except ValueError:
+                    pass
+        raise RuntimeError("native deposit commitment derivation unavailable or invalid")
 
     def compute_proof_hash(self, frame: dict) -> bytes:
         """Hash the proof for Merkle tree inclusion."""
@@ -680,6 +707,7 @@ class SolanaSubmitter:
         self.wallet = Wallet(self.keypair)
         self.provider = Provider(self.client, self.wallet)
         self.idl = load_idl_or_fallback()
+        self.verifier = ZKVerifier()
         self.program = Program(self.idl, self.program_id, self.provider)
         self.logger.info(f"Initialized Solana submitter for gateway wallet: {self.keypair.pubkey()}")
 
@@ -694,6 +722,21 @@ class SolanaSubmitter:
     async def get_nullifier_pda(self, nullifier: bytes) -> Pubkey:
         pda, _ = Pubkey.find_program_address([b"nullifier", nullifier], self.program_id)
         return pda
+
+    def _chirp_args(self, chirp: Chirp, proof_a_list, proof_b_list, proof_c_list,
+                    merkle_proof: list, leaf_index: int) -> list:
+        """Exact Rust ABI: ciphertext hash then native deposit commitment."""
+        deposit_commitment = self.verifier.derive_deposit_commitment(
+            chirp.zk_vde_proof_hash, self.config.fee_total
+        )
+        return [
+            proof_a_list, proof_b_list, proof_c_list,
+            list(chirp.nullifier_hash), list(chirp.attestation_hash),
+            list(chirp.zk_vde_proof_hash), list(chirp.ciphertext_hash),
+            list(deposit_commitment), list(self.config.firmware_hash),
+            list(chirp.payload_commitment), list(chirp.payload_sha256),
+            int(chirp.timestamp), [list(p) for p in merkle_proof], int(leaf_index),
+        ]
 
     async def submit_single(self, chirp: Chirp) -> str:
         """
@@ -743,21 +786,10 @@ class SolanaSubmitter:
             leaf_index = getattr(chirp, 'leaf_index', 0)
 
             tx = await self.program.methods.verifySingle(
-                proof_a_list,
-                proof_b_list,
-                proof_c_list,
-                list(chirp.nullifier_hash),
-                list(chirp.attestation_hash),
-                list(chirp.zk_vde_proof_hash),
-                list(chirp.ciphertext_hash),
-                list(bytes(self.keypair.pubkey())),
-                int(self.config.fee_total),
-                list(self.config.firmware_hash),
-                list(chirp.payload_commitment),
-                list(chirp.payload_sha256),
-                int(chirp.timestamp),
-                [list(p) for p in merkle_proof],
-                int(leaf_index)
+                *self._chirp_args(
+                    chirp, proof_a_list, proof_b_list, proof_c_list,
+                    merkle_proof, leaf_index,
+                )
             ).accounts({
                 "registry": registry_pda,
                 "shieldedPool": shielded_pool_pda,
@@ -849,21 +881,10 @@ class SolanaSubmitter:
                 merkle_proof = MerkleTree.build_proof(leaves, idx)
 
                 add_tx = await self.program.methods.addChirp(
-                    proof_a_list,
-                    proof_b_list,
-                    proof_c_list,
-                    list(chirp.nullifier_hash),
-                    list(chirp.attestation_hash),
-                    list(chirp.zk_vde_proof_hash),
-                    list(chirp.payload_hash),
-                    list(bytes(self.keypair.pubkey())),
-                    int(self.config.fee_total),
-                    list(self.config.firmware_hash),
-                    list(chirp.payload_commitment),
-                    list(chirp.payload_sha256),
-                    int(chirp.timestamp),
-                    [list(p) for p in merkle_proof],
-                    int(idx)
+                    *self._chirp_args(
+                        chirp, proof_a_list, proof_b_list, proof_c_list,
+                        merkle_proof, idx,
+                    )
                 ).accounts({
                     "batch": batch_pda,
                     "shieldedPool": shielded_pool_pda,
@@ -1038,43 +1059,33 @@ class Gateway:
 # Self-test & Demo
 # ============================================================================
 
-def generate_real_demo_proof(private_key_hex: str = None) -> dict:
-    """Generate a real ZK proof dynamically using the prover binary."""
-    import subprocess
-    import platform
-    import json
-
+def generate_real_demo_proof(private_key_hex: Optional[str] = None, payload: bytes = b"") -> dict:
+    """Generate a real proof bound to the exact application payload bytes."""
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     bin_name = "zk_lorawan_prove.exe" if platform.system() == "Windows" else "zk_lorawan_prove"
     prover_path = os.path.join(base_dir, "target", "release", bin_name)
     if not os.path.exists(prover_path):
         prover_path = os.path.join(base_dir, "target", "debug", bin_name)
 
-    # Test private key and decryption key
     if private_key_hex is None:
         private_key_hex = bytes.fromhex("0102030405060708010203040506070801020304050607080102030405060708").hex()
     decryption_key_hex = bytes.fromhex("090a0b0c0d0e0f10090a0b0c0d0e0f10090a0b0c0d0e0f10090a0b0c0d0e0f10").hex()
-    coordinate_val = "15" # Modality range coordinate
+    coordinate_val = "15"
     firmware_hash_hex = b"enclave-firmware-version-v1.0.2".hex()
-    gateway_address_hex = "0000000000000000000000000000000000000000000000000000000000000000"
+    gateway_address_hex = "00" * 32
     deposit_value = "150000"
 
-    cmd = [
-        prover_path,
-        "generate",
-        private_key_hex,
-        decryption_key_hex,
-        coordinate_val,
-        firmware_hash_hex,
-        gateway_address_hex,
-        deposit_value
-    ]
-
     env = os.environ.copy()
-    if "ZK_LORAWAN_REPRODUCIBLE_SETUP" in env:
-        del env["ZK_LORAWAN_REPRODUCIBLE_SETUP"]
-
-    proc = subprocess.run(cmd, capture_output=True, text=True, check=True, env=env)
+    env.pop("ZK_LORAWAN_REPRODUCIBLE_SETUP", None)
+    with tempfile.NamedTemporaryFile() as payload_file:
+        payload_file.write(payload)
+        payload_file.flush()
+        cmd = [
+            prover_path, "generate-bound", private_key_hex, decryption_key_hex,
+            coordinate_val, firmware_hash_hex, gateway_address_hex,
+            deposit_value, payload_file.name,
+        ]
+        proc = subprocess.run(cmd, capture_output=True, text=True, check=True, env=env)
     return json.loads(proc.stdout)
 
 
@@ -1108,7 +1119,8 @@ async def _demo():
         priv_key = bytearray(bytes.fromhex("0102030405060708010203040506070801020304050607080102030405060708"))
         priv_key[-1] = (priv_key[-1] + i) & 0xFF
 
-        real_proof = generate_real_demo_proof(priv_key.hex())
+        semantic_payload = bytes([0] * 57)
+        real_proof = generate_real_demo_proof(priv_key.hex(), payload=semantic_payload)
 
         # Extract components from real proof (use compressed components to fit 256-byte limit)
         proof_a = bytes.fromhex(real_proof["proof_a_compressed"])
@@ -1138,15 +1150,10 @@ async def _demo():
         coords_bytes = struct.pack("BBBBBB", 42, 7, 15, 128, 200, 15) # match coord 15 (Modality)
         tag = bytes([0] * 8)
         proof_len_bytes = struct.pack(">H", len(compressed_proof) - 1)
-        semantic_payload = bytes([0] * 57)
 
-        core_data = header + coords_bytes + tag + proof_len_bytes + compressed_proof + semantic_payload
-
-        # Apply FEC protection
-        from fec.xor_fec import XorFEC
-        fec = XorFEC()
-        padded, parity_blocks, _, checksum = fec.encode(core_data)
-        frame = padded + b"".join(parity_blocks) + checksum
+        # The parsed application payload must be exactly the proved bytes.
+        # This complete-proof simulation intentionally exceeds one RF MTU.
+        frame = header + coords_bytes + tag + proof_len_bytes + compressed_proof + semantic_payload
 
         await gw.handle_chirp(frame, rssi=-75 - (i % 20), snr=8.0 - (i % 5))
         await asyncio.sleep(0.01)

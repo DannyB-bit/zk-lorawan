@@ -15,9 +15,12 @@ from proof_compression.lld_ac_encoder import LLDACEncoder  # noqa: E402
 
 
 class GatewayRFBindingTests(unittest.TestCase):
+    PAYLOAD = bytes(range(57))
+
     @classmethod
     def setUpClass(cls) -> None:
-        proof = generate_real_demo_proof()
+        proof = generate_real_demo_proof(payload=cls.PAYLOAD)
+        cls.proof = proof
         cls.bundle = b"".join(
             bytes.fromhex(proof[name])
             for name in (
@@ -45,7 +48,7 @@ class GatewayRFBindingTests(unittest.TestCase):
         coords = struct.pack("BBBBBB", 42, 7, 15, 128, 200, 15)
         tag = bytes(8)
         length = struct.pack(">H", len(proof) - 1)
-        return header + coords + tag + length + proof + bytes(57)
+        return header + coords + tag + length + proof + GatewayRFBindingTests.PAYLOAD
 
     def test_valid_complete_bundle_verifies(self) -> None:
         verifier = ZKVerifier()
@@ -73,6 +76,18 @@ class GatewayRFBindingTests(unittest.TestCase):
         if parsed is None:
             self.fail("tampered proof bundle did not parse")
         self.assertFalse(verifier.verify_proof(parsed))
+
+    def test_received_payload_tamper_fails_even_with_untouched_proof(self) -> None:
+        verifier = ZKVerifier()
+        parsed = verifier.parse_frame(self.frame(self.bundle))
+        if parsed is None:
+            self.fail("complete proof bundle did not parse")
+        parsed["payload"] = b"attacker-controlled replacement"
+        self.assertFalse(verifier.verify_proof(parsed))
+
+    def test_native_deposit_commitment_parity(self) -> None:
+        derived = ZKVerifier().derive_deposit_commitment(bytes.fromhex(self.proof["identity_hash"]), 150000)
+        self.assertEqual(derived.hex(), self.proof["deposit_commitment"])
 
     def test_legacy_256_byte_bundle_fails_closed(self) -> None:
         verifier = ZKVerifier()

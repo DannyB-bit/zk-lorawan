@@ -6,7 +6,7 @@ pub mod ceremony;
 pub mod circuit;
 
 use ark_bn254::{Bn254, Fr};
-use ark_ff::PrimeField;
+use ark_ff::{BigInteger, PrimeField};
 use ark_groth16::{PreparedVerifyingKey, Proof, ProvingKey, VerifyingKey};
 use ark_serialize::{CanonicalDeserialize, CanonicalSerialize};
 use sha2::Digest;
@@ -621,6 +621,26 @@ fn main() {
             );
         }
 
+        std::process::exit(0);
+    }
+
+    if args.len() > 1 && args[1] == "derive-deposit" {
+        if args.len() != 4 {
+            eprintln!("Usage: zk_lorawan_prove derive-deposit <identity_hash_hex> <fee_lamports>");
+            std::process::exit(2);
+        }
+        let identity_bytes = hex::decode(&args[2]).expect("Invalid identity_hash hex");
+        let identity = Fr::deserialize_compressed(&identity_bytes[..])
+            .expect("Invalid canonical identity_hash field element");
+        let fee = args[3].parse::<u64>().expect("Invalid fee_lamports");
+        let deposit = circuit::mimc_hash(
+            identity,
+            Some(Fr::from(fee)),
+            &circuit::generate_mimc_constants(MIMC_ROUNDS),
+        );
+        let mut bytes = deposit.into_bigint().to_bytes_le();
+        bytes.resize(32, 0);
+        println!("{}", hex::encode(bytes));
         std::process::exit(0);
     }
 
