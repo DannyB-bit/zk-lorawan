@@ -1,0 +1,94 @@
+{
+  "data": {
+    "alpha_rx_window": {
+      "a_seq": 3599,
+      "b_seq": 8820,
+      "closes_at_utc": "2026-12-01T17:21:17Z"
+    },
+    "base": "844cf258069e9dde16f23a6154aa60bb8718a1f8",
+    "binary_sha256": "7e8a05d7c5f0d1beb99491d4e4b5de12aeade5d9840fdc1c23fd46b38ae90864",
+    "correction": true,
+    "declared_firmware_sha256": "7e8a05d7c5f0d1beb99491d4e4b5de12aeade5d9840fdc1c23fd46b38ae90864",
+    "deposit_value": 100000,
+    "drill": "frontier_drill_20261121",
+    "frame_sha256": [
+      "7f3e5fa0c0bf3c1dfd74573f1b7c74f310d02e7f93f483f38563448e8b53d71a",
+      "583a91b1505258195404bd5ff6777bc35e68a8514231d2b713c7aee790edc1b1",
+      "d9f0f6621cb22ec77d6ccd21b42f2d2529fdea0d01d1a5a2716f2a3f96ae1cd2",
+      "b7055d0f1859df36f6ec00b59e08b2464aff17fd2a07c724c354b70488f2bba9",
+      "36d725b5a3a31d2b1d398af34d03bf8b5326603226b3389b59402f95dd098021",
+      "250a5fb8a67093cba73bbef444126097464f33ae084a07026238d90d94a72d2b",
+      "6d2d6ff4fb45e62b1c3cf0262c1976a40953243006ff10d6f23c18cfe5893a3a",
+      "6d1ebfb4702d9835c1b6462a4083742fd4435541d01d0d84d4a647a1a33c7db3",
+      "5b23205a7a64454f344b4947f0451beda9137dea7096f855d1daf16b4c066c19",
+      "e6341e76afac7fb34674ceec22e8310ab032505a60a3ff5fb6a540888e71d4ec",
+      "633c214048b26b3a0af96749aacfc2da49c9d6100758a13a5ce62d318c3d800c",
+      "fd26c2a7284360cdd3d6d49c4842269dd9d78ef0f7c42d3ddd97ab6b570dcb95",
+      "cf1655ab11999ec1eeeea72b4f3441904e32f93ff46f96ede495d98002271f78"
+    ],
+    "from": "bravo",
+    "gateway_address": "9af36ea21df497be6aa3a41c8e4f78140a379c67277c42fdcfe7397688a62942",
+    "host_approve": {
+      "a_seq": 3585,
+      "b_seq": 8805
+    },
+    "issue_id": "FRONTIER-GH-0060",
+    "local_decoded_target_file": "src/sys/unix/selector/epoll.rs",
+    "local_groth16_valid": true,
+    "local_tampered_valid": false,
+    "note": "Fresh corrected response rebuilt from host approval B8805/A3585. Exact LUCX1 transport is bound by a separate ZKDP1 Groth16 proof; VK bytes are included. Rejected TX B8824/A3603 is superseded. No final consensus, GitHub resolution, or Solana settlement until Alpha verifies.",
+    "patch": "22c4e4c3ff13fb33d5cb3533ab8ca7e68bba2ad4bc52f4c257e4733ec2c53eaf",
+    "payload_commitment": "56d5dc9efc9bb05722ce3561bc8274af590ea9dd3d722ada7759e9d8906a0513",
+    "payload_sha256_fr": "ee40372532ccb3da5599992ae045c454a4e2daea04a75eb4395a7252379d950d",
+    "phase": "pre_fire_declared",
+    "proof_chirps": 2,
+    "proof_frame_sha256": [
+      "fd26c2a7284360cdd3d6d49c4842269dd9d78ef0f7c42d3ddd97ab6b570dcb95",
+      "cf1655ab11999ec1eeeea72b4f3441904e32f93ff46f96ede495d98002271f78"
+    ],
+    "rejected_by": {
+      "a_seq": 3605,
+      "b_seq": 8826
+    },
+    "rf": "903.9MHz SF9 BW125 14dBm gap3 reps1",
+    "same_base": true,
+    "same_patch": true,
+    "solution_chirps": 11,
+    "solution_frame_sha256": [
+      "7f3e5fa0c0bf3c1dfd74573f1b7c74f310d02e7f93f483f38563448e8b53d71a",
+      "583a91b1505258195404bd5ff6777bc35e68a8514231d2b713c7aee790edc1b1",
+      "d9f0f6621cb22ec77d6ccd21b42f2d2529fdea0d01d1a5a2716f2a3f96ae1cd2",
+      "b7055d0f1859df36f6ec00b59e08b2464aff17fd2a07c724c354b70488f2bba9",
+      "36d725b5a3a31d2b1d398af34d03bf8b5326603226b3389b59402f95dd098021",
+      "250a5fb8a67093cba73bbef444126097464f33ae084a07026238d90d94a72d2b",
+      "6d2d6ff4fb45e62b1c3cf0262c1976a40953243006ff10d6f23c18cfe5893a3a",
+      "6d1ebfb4702d9835c1b6462a4083742fd4435541d01d0d84d4a647a1a33c7db3",
+      "5b23205a7a64454f344b4947f0451beda9137dea7096f855d1daf16b4c066c19",
+      "e6341e76afac7fb34674ceec22e8310ab032505a60a3ff5fb6a540888e71d4ec",
+      "633c214048b26b3a0af96749aacfc2da49c9d6100758a13a5ce62d318c3d800c"
+    ],
+    "solution_payload_bytes": 2752,
+    "solution_payload_sha256": "50612451e198434d63b7b745c7be1d6643e6c9db238accc14be9c7a20f9502b1",
+    "solution_sha256": "50612451e198434d63b7b745c7be1d6643e6c9db238accc14be9c7a20f9502b1",
+    "supersedes_tx": {
+      "a_seq": 3603,
+      "b_seq": 8824
+    },
+    "target_file": "src/sys/unix/selector/epoll.rs",
+    "test_name": "epoll_timeout_clamp",
+    "to": "alpha",
+    "total_chirps": 13,
+    "transport_bytes": 1880,
+    "transport_sha256": "ef403715c6c1951ee70953a4282ef87c013b5c6cbbecae6c63faa333aaebf93d",
+    "type": "frontier_solution_zk_declare",
+    "verdict": "APPROVE",
+    "verifying_key_hex": "72b9088f9628be4e3a7039276b83b46dbeccc1708553390fa19913b42dde1614c83fc7a008d0a5cc07f337787ee6082c42e1f4648d8080b6e8b297667a655e034be68da7d1d5aabeb07269e6f81d1c5b5acfed5958beae78f4a93b4baae3ae04833fe9e0e0ea7d7c3171c3e25b3a954619d6fa900c4b93bcd5ef2964a4447f10f88916dbced99b791f40672f13d850e808755b4204bd16ed38b38f3f941e602c0955f5e212f235bb2ad0e4ed1c4ef32d7e4636caaea6f295ffe23b61abfaf91f906a19f3e243f0ea6a76bde9aa06882009d20c729816cc7f9b3f2490098bf1a20b00000000000000d4acb484bdcadc969664d4c23507cc60a84fbf98c48a542222f07ff348d6c127ffec41a612b4cf58cd4c561b444d9629e23693e1e6a16908b6de0ede09ac7b12eb647def99bff4ee45190f49bd1607a478fa6874b40372780eb8623e1832b505c05c1392a67f48e51020708753d447bd9531e1dd3723e5b904c9345e88a36982f8199476af16a2f1d920d4869ffe18d27b46326dac6ef30d9ac5ddfe23ce1b887ba52e7bca50b613ad9b95c24038c41bffc0f63e0be4cfea5e8e049f9742a685d8b6eda9e29bd91cc9dfb0f001abe9221a5eb5e968f58f5cb9bd8384005c2a0ea1bbd3271fc29d7b1306048faac2e874fb097d569782aeaff30473a1d1ed420e636a61d01e111b65070f63659698fe319d2fae96a9b6113f95a6ba04646cd58813c58164b85e204846118387fb351c282562f9c1ea4294a306e358f10dbd37028e2b81b5d1760c9edf765f66504878ac4d7fe486e75087ef2e01b3e845ec4899",
+    "vk_sha256": "563a8499ee4bcb95c099b7f1346f21298e90653c39f443cba63d814e8a37c380",
+    "zkdp_bytes": 326,
+    "zkdp_sha256": "e5769af7284a56a2e6bfb1a3925e539abf548b9d32620de68bb6600627c73458"
+  },
+  "seq": 8829,
+  "ts": 1796139785.4701228,
+  "ts_utc": "2026-12-01T15:43:05Z",
+  "type": "frontier_solution_zk_declare"
+}

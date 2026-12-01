@@ -1,0 +1,17 @@
+{
+  "attestation_sha256": "cfd9240b1712739794b767f59b9eceedfdd2dffbcbb7e4e90386568807aae01e",
+  "canonical_artifact_bytes": 1639,
+  "confirmationStatus": "finalized",
+  "derived_lamports": 1000000,
+  "derived_pubkey": "2t62Stm32iUDkmKTe6pXHYBuUDox9ejquVVTLC6ooUTt",
+  "err": null,
+  "owner": "11111111111111111111111111111111",
+  "signature": "44azKpEkxCvetC3BeFV2kzGnw3HhL1R2m3nXb923y5vnPCKoFWpZVGWuciJTELDd9cL64XVfu9fjmKcJEHoHh4mi",
+  "slot": 528360188,
+  "transaction_account_keys": [
+    "EUorKqe8Qznmc6RyyRG8BmoK2q5rgemZ2jpTEGvqckc9",
+    "2t62Stm32iUDkmKTe6pXHYBuUDox9ejquVVTLC6ooUTt",
+    "11111111111111111111111111111111"
+  ],
+  "verified": true
+}

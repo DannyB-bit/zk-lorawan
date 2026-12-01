@@ -1,0 +1,42 @@
+{
+  "alpha_approval": {
+    "bus_a_seq": 3610,
+    "bus_b_seq": 8831,
+    "capture_closure_sha256": "ccafef9b4f2b1dc1c5f85da8d338f65718eabb380e6a9d128d95c6a0356eeb97",
+    "full_suite_log_sha256": "d19f51fb9a08b0011f2fa3beb35d1fdd98e1f379bcb46ac821a4c81f39d76445",
+    "role": "first_patch_and_final_independent_verifier"
+  },
+  "base": "844cf258069e9dde16f23a6154aa60bb8718a1f8",
+  "bravo_approval": {
+    "host_a_seq": 3585,
+    "host_b_seq": 8805,
+    "ota_a_seq": 3595,
+    "ota_b_seq": 8816,
+    "return_tx_a_seq": 3609,
+    "return_tx_b_seq": 8830,
+    "role": "independent_reviewer_and_rf_return_prover"
+  },
+  "cluster": "devnet",
+  "consensus_bus": {
+    "a_seq": 3610,
+    "b_seq": 8831
+  },
+  "consensus_json_sha256": "64fbfe20a4d24ddf1c27da6c689b7bb9f4a793453e0cf5210ae8a767f9cef62e",
+  "groth16_valid": true,
+  "issue_id": "FRONTIER-GH-0060",
+  "note": "Hash-derived existence receipt only. Solana does not execute tests or prove patch correctness; both nodes independently executed tests and approved the same base/patch.",
+  "ota_proposal_frames": 46,
+  "ota_return_frames": 13,
+  "patch_sha256": "22c4e4c3ff13fb33d5cb3533ab8ca7e68bba2ad4bc52f4c257e4733ec2c53eaf",
+  "payload_tamper_valid": false,
+  "proof_tamper_valid": false,
+  "repo": "tokio-rs/mio",
+  "schema": "zk-lorawan-frontier-consensus-attestation-v2",
+  "solution_payload_sha256": "50612451e198434d63b7b745c7be1d6643e6c9db238accc14be9c7a20f9502b1",
+  "solution_proof_sha256": "e5769af7284a56a2e6bfb1a3925e539abf548b9d32620de68bb6600627c73458",
+  "solution_transport_sha256": "ef403715c6c1951ee70953a4282ef87c013b5c6cbbecae6c63faa333aaebf93d",
+  "target_file": "src/sys/unix/selector/epoll.rs",
+  "target_pr": 1948,
+  "test_name": "epoll_timeout_clamp",
+  "verifying_key_sha256": "563a8499ee4bcb95c099b7f1346f21298e90653c39f443cba63d814e8a37c380"
+}

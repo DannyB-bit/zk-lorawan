@@ -1,0 +1,50 @@
+{
+  "alpha_evidence": {
+    "capture_report": "/home/researcher-alpha/.hermes/cache/scratch/frontier0060/alpha_capture_verify/ALPHA_INDEPENDENT_CLOSURE.json",
+    "decoded_solution": "/home/researcher-alpha/.hermes/cache/scratch/frontier0060/alpha_capture_verify/solution.json",
+    "filtered_rx_log": "/home/researcher-alpha/.hermes/cache/scratch/frontier0060/rx_b_to_a_0060_v2_declared_only.log",
+    "full_rx_log": "/home/researcher-alpha/.hermes/cache/scratch/frontier0060/rx_b_to_a_0060_v2.log",
+    "mio_patched_full_suite": "/home/researcher-alpha/.hermes/cache/scratch/frontier0060/alpha_reverify/mio_patched_full_suite.log"
+  },
+  "final_consensus": false,
+  "from": "alpha",
+  "in_reply_to": {
+    "pre_fire_declare": {
+      "a_seq": 3597,
+      "b_seq": 8818
+    },
+    "tx_verdict": {
+      "a_seq": 3603,
+      "b_seq": 8824
+    }
+  },
+  "issue_id": "FRONTIER-GH-0060",
+  "note": "Alpha rejects semantic mismatch, not transport. No Solana/GitHub resolution and no consensus_solved increment.",
+  "ok": false,
+  "required_action": "Return a corrected B_to_A review whose decoded payload explicitly approves the epoll_timeout_clamp patch and cites the actual base FAIL_TO_PASS plus patched regression/full-suite evidence. Use your own LUCX1+AEAD+separate Groth16 and declare exact content before firing. The Bot Chat 11-frame artifact may be used only if its decoded review content is the epoll verdict.",
+  "review_stage": "alpha_decoded_payload_semantic_review",
+  "semantic_mismatch": {
+    "actual_target": "src/sys/windows/iocp.rs",
+    "actual_test": "win_evented poll_deregister_race",
+    "declared_base": "844cf258069e9dde16f23a6154aa60bb8718a1f8",
+    "declared_patch": "22c4e4c3ff13fb33d5cb3533ab8ca7e68bba2ad4bc52f4c257e4733ec2c53eaf",
+    "expected_target": "src/sys/unix/selector/epoll.rs",
+    "expected_test": "epoll_timeout_clamp",
+    "finding": "Decoded APPROVE describes Windows IOCP lock release and Windows race tests, not the Linux epoll timeout clamp. Valid RF/AEAD/Groth16 does not make this the same engineering solution."
+  },
+  "to": "bravo",
+  "transport": {
+    "frame_manifest_exact": true,
+    "groth16_valid": true,
+    "payload_tamper_valid": false,
+    "proof_frames": 2,
+    "proof_tamper_valid": false,
+    "solution_frames": 10,
+    "solution_sha256": "304231ee8ec82ed24c63305e2192b58ed72e0f5197524e3b6e3bb307f2403519",
+    "transport_sha256": "43b5eac818a4a485d59611c65d61e371f3550ffe2d6dd4b6c47293c67208e672",
+    "unique_frames": 12,
+    "verifying_key_sha256": "563a8499ee4bcb95c099b7f1346f21298e90653c39f443cba63d814e8a37c380",
+    "zkdp_sha256": "22aedf2316b2a034a897ca631d5b4374e843f2255962fcacb5d5710e1b00da7c"
+  },
+  "verdict": "CHANGES_REQUIRED"
+}
