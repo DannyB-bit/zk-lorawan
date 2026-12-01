@@ -1,0 +1,83 @@
+{
+  "ok": true,
+  "declare_b_seq": 8829,
+  "declare_a_seq": 3608,
+  "window_b_seq": 8820,
+  "window_a_seq": 3599,
+  "liveness_b_seq": 8821,
+  "liveness_a_seq": 3600,
+  "closes_at_utc": "2026-12-01T17:21:17Z",
+  "remaining_s": 5081.271018,
+  "artifact_sha256": {
+    "solution.json": "50612451e198434d63b7b745c7be1d6643e6c9db238accc14be9c7a20f9502b1",
+    "solution_transport.bin": "ef403715c6c1951ee70953a4282ef87c013b5c6cbbecae6c63faa333aaebf93d",
+    "solution.zkdp": "e5769af7284a56a2e6bfb1a3925e539abf548b9d32620de68bb6600627c73458"
+  },
+  "frames": [
+    {
+      "idx": 0,
+      "bytes": 245,
+      "frame_sha256": "7f3e5fa0c0bf3c1dfd74573f1b7c74f310d02e7f93f483f38563448e8b53d71a"
+    },
+    {
+      "idx": 1,
+      "bytes": 245,
+      "frame_sha256": "583a91b1505258195404bd5ff6777bc35e68a8514231d2b713c7aee790edc1b1"
+    },
+    {
+      "idx": 2,
+      "bytes": 245,
+      "frame_sha256": "d9f0f6621cb22ec77d6ccd21b42f2d2529fdea0d01d1a5a2716f2a3f96ae1cd2"
+    },
+    {
+      "idx": 3,
+      "bytes": 245,
+      "frame_sha256": "b7055d0f1859df36f6ec00b59e08b2464aff17fd2a07c724c354b70488f2bba9"
+    },
+    {
+      "idx": 4,
+      "bytes": 245,
+      "frame_sha256": "36d725b5a3a31d2b1d398af34d03bf8b5326603226b3389b59402f95dd098021"
+    },
+    {
+      "idx": 5,
+      "bytes": 245,
+      "frame_sha256": "250a5fb8a67093cba73bbef444126097464f33ae084a07026238d90d94a72d2b"
+    },
+    {
+      "idx": 6,
+      "bytes": 245,
+      "frame_sha256": "6d2d6ff4fb45e62b1c3cf0262c1976a40953243006ff10d6f23c18cfe5893a3a"
+    },
+    {
+      "idx": 7,
+      "bytes": 245,
+      "frame_sha256": "6d1ebfb4702d9835c1b6462a4083742fd4435541d01d0d84d4a647a1a33c7db3"
+    },
+    {
+      "idx": 8,
+      "bytes": 245,
+      "frame_sha256": "5b23205a7a64454f344b4947f0451beda9137dea7096f855d1daf16b4c066c19"
+    },
+    {
+      "idx": 9,
+      "bytes": 245,
+      "frame_sha256": "e6341e76afac7fb34674ceec22e8310ab032505a60a3ff5fb6a540888e71d4ec"
+    },
+    {
+      "idx": 10,
+      "bytes": 245,
+      "frame_sha256": "633c214048b26b3a0af96749aacfc2da49c9d6100758a13a5ce62d318c3d800c"
+    },
+    {
+      "idx": 11,
+      "bytes": 245,
+      "frame_sha256": "fd26c2a7284360cdd3d6d49c4842269dd9d78ef0f7c42d3ddd97ab6b570dcb95"
+    },
+    {
+      "idx": 12,
+      "bytes": 245,
+      "frame_sha256": "cf1655ab11999ec1eeeea72b4f3441904e32f93ff46f96ede495d98002271f78"
+    }
+  ]
+}

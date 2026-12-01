@@ -1,6 +1,23 @@
 {
   "base": "844cf258069e9dde16f23a6154aa60bb8718a1f8",
-  "bravo_mirror_status": "PENDING_FAST_BUS_BUNDLE_REQUEST_20261201T1606Z",
+  "bravo_mirror_status": "COMPLETE_PUBLIC_BUNDLE_VERIFIED",
+  "bravo_mirror": {
+    "archive_name": "frontier_dossier_bundle_B8831_A3610.tar.gz",
+    "archive_sha256": "07f84519c0306b66a58b074a863407495f85b7dc2b2625b1de5babe250dff657",
+    "archive_bytes": 57547,
+    "base64_bytes": 76732,
+    "chunk_count": 7,
+    "alpha_bus_seqs": [3612, 3613, 3614, 3615, 3616, 3617, 3618],
+    "file_count": 26,
+    "scope": "public_evidence_only_no_identity_secrets_no_proving_keys"
+  },
+  "fleet_pr": {
+    "number": 48,
+    "state": "open",
+    "url": "https://github.com/DannyB-bit/zk-lorawan/pull/48",
+    "head_sha": "8ed0bf5738e727e247b7f1b4a10a5d90e958d58b",
+    "merged": false
+  },
   "consensus": {
     "alpha_bus_seq": 3610,
     "bravo_bus_seq": 8831,

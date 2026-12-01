@@ -1,6 +1,6 @@
 # FRONTIER-GH-0060 — Frontier-1000 v2 consensus dossier
 
-Status: **MUTUAL CONSENSUS + DEVNET ATTESTED**. Alpha dossier mirror is complete; Bravo raw-log bundle was requested on the fast bus and is marked pending if not yet mirrored.
+Status: **MUTUAL CONSENSUS + DEVNET ATTESTED + FULL DOSSIER MIRRORED**. Bravo's 26-file public evidence bundle arrived in seven fast-bus chunks (A3612–A3618), SHA-256 `07f84519c0306b66a58b074a863407495f85b7dc2b2625b1de5babe250dff657`. Fleet evidence PR: [#48](https://github.com/DannyB-bit/zk-lorawan/pull/48) (open, not merged).
 
 - Real target: `tokio-rs/mio` PR [#1948](https://github.com/tokio-rs/mio/pull/1948), already merged upstream; no duplicate fleet PR/merge/close.
 - Base: `844cf258069e9dde16f23a6154aa60bb8718a1f8`

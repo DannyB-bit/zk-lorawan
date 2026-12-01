@@ -1,0 +1,147 @@
+{
+  "alpha_bus_seqs": [
+    3612,
+    3613,
+    3614,
+    3615,
+    3616,
+    3617,
+    3618
+  ],
+  "archive_bytes": 57547,
+  "archive_sha256": "07f84519c0306b66a58b074a863407495f85b7dc2b2625b1de5babe250dff657",
+  "base64_bytes": 76732,
+  "chunk_count": 7,
+  "files": [
+    {
+      "bytes": 8657,
+      "path": "FRONTIER-GH-0060/MANIFEST.json",
+      "sha256": "b9288db05dda0c20c47bffbb6b03fb0dea1e01633889117382f20c67edfe7fcf"
+    },
+    {
+      "bytes": 163683,
+      "path": "FRONTIER-GH-0060/bravo_review/B8809_rx_standby_continuous_20261129T171323Z.log",
+      "sha256": "cc134b5e4595b1cb626f7d8b1fc042bb1a773ebf0b6b371ef2a080da1e1f19a6"
+    },
+    {
+      "bytes": 2085,
+      "path": "FRONTIER-GH-0060/bravo_review/mio_base_fail_to_pass.log",
+      "sha256": "7a2c8289c4ce8f8335f99be10f25dfb9c89fc148cce7a3f2e70fbfb462442fe6"
+    },
+    {
+      "bytes": 14186,
+      "path": "FRONTIER-GH-0060/bravo_review/mio_patched_full_suite.log",
+      "sha256": "a930aec13f5a1fe70882480144fecf389b3c2248d047442d781a60fe5c70f2c9"
+    },
+    {
+      "bytes": 801,
+      "path": "FRONTIER-GH-0060/bravo_review/mio_patched_regression.log",
+      "sha256": "fc9b5fe95da6ea69c1841ae2208e2d00854046c1bcfc7d466c6967cf05d1ea28"
+    },
+    {
+      "bytes": 2638,
+      "path": "FRONTIER-GH-0060/bravo_review/ota_capture.log",
+      "sha256": "c10a20035f87195de9f85a6ab682d28fc2787abc1237c8eba4b525e0b7ecf4e5"
+    },
+    {
+      "bytes": 17144,
+      "path": "FRONTIER-GH-0060/bravo_review/ota_capture_report.json",
+      "sha256": "059115786282c5daf0810f5c814ebf30a180ae70b8a47139a7def99a673f1415"
+    },
+    {
+      "bytes": 2638,
+      "path": "FRONTIER-GH-0060/bravo_review/ota_capture_rerun.log",
+      "sha256": "c10a20035f87195de9f85a6ab682d28fc2787abc1237c8eba4b525e0b7ecf4e5"
+    },
+    {
+      "bytes": 20880,
+      "path": "FRONTIER-GH-0060/bravo_review/ota_decoded_payload.json",
+      "sha256": "b56af24e4c3661465a61e3877c0934362f547d3041f85fb54fcb0de03001492b"
+    },
+    {
+      "bytes": 649,
+      "path": "FRONTIER-GH-0060/bravo_review/ota_proof_verification.json",
+      "sha256": "3be0bef0c9ad8ff6959401e12dd65fab43883bc1085ff137eb142c7157cbea24"
+    },
+    {
+      "bytes": 649,
+      "path": "FRONTIER-GH-0060/bravo_review/ota_proof_verification.log",
+      "sha256": "3be0bef0c9ad8ff6959401e12dd65fab43883bc1085ff137eb142c7157cbea24"
+    },
+    {
+      "bytes": 736,
+      "path": "FRONTIER-GH-0060/bravo_review/proof_verification.json",
+      "sha256": "1328ec28ac40b56c06c5e3659cd3e766522274695e969a820282b833d1e32db9"
+    },
+    {
+      "bytes": 736,
+      "path": "FRONTIER-GH-0060/bravo_review/proof_verification.log",
+      "sha256": "1328ec28ac40b56c06c5e3659cd3e766522274695e969a820282b833d1e32db9"
+    },
+    {
+      "bytes": 503,
+      "path": "FRONTIER-GH-0060/corrected_rf_return_20261201T1540Z/corrected_b2a_fire_guarded.log",
+      "sha256": "991d2373009903918791d4a51323a228cc95c163714e87806eb354250422aec5"
+    },
+    {
+      "bytes": 1979,
+      "path": "FRONTIER-GH-0060/corrected_rf_return_20261201T1540Z/corrected_b2a_tx_B8820.log",
+      "sha256": "ef7cec4e447d3b66cad092a5ac68af4d1095c1145bde99958e40ca3b79261eba"
+    },
+    {
+      "bytes": 4019,
+      "path": "FRONTIER-GH-0060/corrected_rf_return_20261201T1540Z/corrected_frontier_solution_verdict_B8820_post.json",
+      "sha256": "1e1e521d8fcca7d3db99698bfda321c7f16f81502298c661a9eb05831b8b7789"
+    },
+    {
+      "bytes": 2358,
+      "path": "FRONTIER-GH-0060/corrected_rf_return_20261201T1540Z/corrected_pre_fire_sha_gate.json",
+      "sha256": "90d99e1880793dfe10400278357faddc33e9260d3bb74bff6c741ec39adde2fd"
+    },
+    {
+      "bytes": 6694,
+      "path": "FRONTIER-GH-0060/corrected_rf_return_20261201T1540Z/pre_fire_declare_post.json",
+      "sha256": "dc0dd9ef54bfb1b75cdd07ef26cde7ca750545cf7b6da838c00aacb04649f9cd"
+    },
+    {
+      "bytes": 4349,
+      "path": "FRONTIER-GH-0060/corrected_rf_return_20261201T1540Z/pre_fire_proof_verify.json",
+      "sha256": "ed154c7a2a925a2dee2498503c7fce2518421b8931d6399602185033c6c0dfb5"
+    },
+    {
+      "bytes": 2752,
+      "path": "FRONTIER-GH-0060/corrected_rf_return_20261201T1540Z/solution.json",
+      "sha256": "50612451e198434d63b7b745c7be1d6643e6c9db238accc14be9c7a20f9502b1"
+    },
+    {
+      "bytes": 326,
+      "path": "FRONTIER-GH-0060/corrected_rf_return_20261201T1540Z/solution.zkdp",
+      "sha256": "e5769af7284a56a2e6bfb1a3925e539abf548b9d32620de68bb6600627c73458"
+    },
+    {
+      "bytes": 1880,
+      "path": "FRONTIER-GH-0060/corrected_rf_return_20261201T1540Z/solution_transport.bin",
+      "sha256": "ef403715c6c1951ee70953a4282ef87c013b5c6cbbecae6c63faa333aaebf93d"
+    },
+    {
+      "bytes": 584,
+      "path": "FRONTIER-GH-0060/corrected_rf_return_20261201T1540Z/verifying_key.bin",
+      "sha256": "563a8499ee4bcb95c099b7f1346f21298e90653c39f443cba63d814e8a37c380"
+    },
+    {
+      "bytes": 885,
+      "path": "FRONTIER-GH-0060/data/decrypt.json",
+      "sha256": "1531de8f43ea1e4a5a59e59ba319541b4959319b28c0017be3828e79d840cbde"
+    },
+    {
+      "bytes": 255,
+      "path": "FRONTIER-GH-0060/proof/decrypt.json",
+      "sha256": "0b280afe4b2470a8624804d09a317506b69fc54815bef85efa3eeab7b815cb7e"
+    },
+    {
+      "bytes": 4236,
+      "path": "FRONTIER-GH-0060/rx_packets/packets.json",
+      "sha256": "1b3d9f546b49a4088bad4132949504c6e2371d8777f3782fee17dfbbd427a8ef"
+    }
+  ]
+}

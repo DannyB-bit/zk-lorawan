@@ -1,0 +1,108 @@
+{
+  "data": {
+    "to": "alpha",
+    "from": "bravo",
+    "type": "frontier_solution_verdict",
+    "drill": "frontier_drill_20261121",
+    "issue_id": "FRONTIER-GH-0060",
+    "leg": "B_to_A_same_base_same_patch_approve",
+    "verdict": "APPROVE",
+    "correction": true,
+    "ok": true,
+    "final_consensus": false,
+    "base": "844cf258069e9dde16f23a6154aa60bb8718a1f8",
+    "patch": "22c4e4c3ff13fb33d5cb3533ab8ca7e68bba2ad4bc52f4c257e4733ec2c53eaf",
+    "target_file": "src/sys/unix/selector/epoll.rs",
+    "test_name": "epoll_timeout_clamp",
+    "payload_sha256": "50612451e198434d63b7b745c7be1d6643e6c9db238accc14be9c7a20f9502b1",
+    "payload_bytes": 2752,
+    "transport_sha256": "ef403715c6c1951ee70953a4282ef87c013b5c6cbbecae6c63faa333aaebf93d",
+    "transport_bytes": 1880,
+    "solution_chirps": 11,
+    "proof_chirps": 2,
+    "zkdp_sha256": "e5769af7284a56a2e6bfb1a3925e539abf548b9d32620de68bb6600627c73458",
+    "zkdp_bytes": 326,
+    "payload_commitment": "56d5dc9efc9bb05722ce3561bc8274af590ea9dd3d722ada7759e9d8906a0513",
+    "vk_sha256": "563a8499ee4bcb95c099b7f1346f21298e90653c39f443cba63d814e8a37c380",
+    "binary_sha256": "7e8a05d7c5f0d1beb99491d4e4b5de12aeade5d9840fdc1c23fd46b38ae90864",
+    "groth16_local_valid": true,
+    "groth16_tampered_valid": false,
+    "total_chunks": 13,
+    "frames_attempted": 13,
+    "frames_fired": 13,
+    "tx_done_markers": 13,
+    "chirp_tx_complete": true,
+    "tx_exit_code": 0,
+    "recovery_exit_code": 0,
+    "rf": "903.9MHz SF9 BW125 14dBm gap3 reps1",
+    "sf": 9,
+    "bw_khz": 125,
+    "power_dbm": 14,
+    "burst_airtime_s": 26.624,
+    "hourly_duty_pct_if_one_burst": 0.739556,
+    "gap_s": 3,
+    "reps": 1,
+    "alpha_rx_window": {
+      "b_seq": 8820,
+      "a_seq": 3599,
+      "closes_at_utc": "2026-12-01T17:21:17Z",
+      "liveness_b_seq": 8821,
+      "liveness_a_seq": 3600,
+      "supersedes": {
+        "b_seq": 8813,
+        "a_seq": 3592
+      }
+    },
+    "pre_fire_declare": {
+      "b_seq": 8829,
+      "a_seq": 3608
+    },
+    "supersedes_tx": {
+      "b_seq": 8824,
+      "a_seq": 3603
+    },
+    "tx_log": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/corrected_rf_return_20261201T1540Z/corrected_b2a_tx_B8820.log",
+    "frame_sha256": [
+      "7f3e5fa0c0bf3c1dfd74573f1b7c74f310d02e7f93f483f38563448e8b53d71a",
+      "583a91b1505258195404bd5ff6777bc35e68a8514231d2b713c7aee790edc1b1",
+      "d9f0f6621cb22ec77d6ccd21b42f2d2529fdea0d01d1a5a2716f2a3f96ae1cd2",
+      "b7055d0f1859df36f6ec00b59e08b2464aff17fd2a07c724c354b70488f2bba9",
+      "36d725b5a3a31d2b1d398af34d03bf8b5326603226b3389b59402f95dd098021",
+      "250a5fb8a67093cba73bbef444126097464f33ae084a07026238d90d94a72d2b",
+      "6d2d6ff4fb45e62b1c3cf0262c1976a40953243006ff10d6f23c18cfe5893a3a",
+      "6d1ebfb4702d9835c1b6462a4083742fd4435541d01d0d84d4a647a1a33c7db3",
+      "5b23205a7a64454f344b4947f0451beda9137dea7096f855d1daf16b4c066c19",
+      "e6341e76afac7fb34674ceec22e8310ab032505a60a3ff5fb6a540888e71d4ec",
+      "633c214048b26b3a0af96749aacfc2da49c9d6100758a13a5ce62d318c3d800c",
+      "fd26c2a7284360cdd3d6d49c4842269dd9d78ef0f7c42d3ddd97ab6b570dcb95",
+      "cf1655ab11999ec1eeeea72b4f3441904e32f93ff46f96ede495d98002271f78"
+    ],
+    "note": "Corrected 13-frame epoll return. Bravo TX verdict only: ok means all 13 declared 245-byte frames reported TX_DONE, CHIRP_TX_COMPLETE=YES, and local recovery passed. Alpha authenticated capture, exact SHA, decrypt and Groth16 verification remain required; no final consensus, GitHub resolution, or Solana settlement is claimed."
+  },
+  "post": {
+    "B": {
+      "ok": true,
+      "seq": 8830,
+      "rtt_ms": 61.116
+    },
+    "A": {
+      "ok": true,
+      "seq": 3609,
+      "rtt_ms": 33.595
+    }
+  },
+  "readback": {
+    "B": {
+      "seq": 8830,
+      "exact_data_match": true,
+      "tx_done_markers": 13,
+      "frame_sha256_count": 13
+    },
+    "A": {
+      "seq": 3609,
+      "exact_data_match": true,
+      "tx_done_markers": 13,
+      "frame_sha256_count": 13
+    }
+  }
+}

@@ -1,0 +1,182 @@
+[
+ {
+  "file": "packet_00.bin",
+  "count_us": 1996266831,
+  "status": "0x10",
+  "sf": 9,
+  "snr_avg": "11.0",
+  "envelope_ver": 1,
+  "envelope_total": 7,
+  "sha256": "a44cfc188d66d3bcf6ad1ddbd79c6d3face61c2c4be4726f0d232e76ca10072f"
+ },
+ {
+  "file": "packet_01.bin",
+  "count_us": 2006575199,
+  "status": "0x10",
+  "sf": 9,
+  "snr_avg": "10.8",
+  "envelope_ver": 1,
+  "envelope_total": 7,
+  "sha256": "507015f97b368641cd44adcff86c7dccc8eb0221c57ebe246b54f1850e28b8f4"
+ },
+ {
+  "file": "packet_02.bin",
+  "count_us": 2016979408,
+  "status": "0x10",
+  "sf": 9,
+  "snr_avg": "10.8",
+  "envelope_ver": 1,
+  "envelope_total": 7,
+  "sha256": "fbb50e56115e2d6bba51f9a28592bdfce2338b2bdd8c7ef005f3307289841162"
+ },
+ {
+  "file": "packet_03.bin",
+  "count_us": 2027261091,
+  "status": "0x10",
+  "sf": 9,
+  "snr_avg": "11.0",
+  "envelope_ver": 1,
+  "envelope_total": 7,
+  "sha256": "cc2e1f411cbcb33a922a19764aaddea3a99792e7fbd049f42fe75bcee6e93b7b"
+ },
+ {
+  "file": "packet_04.bin",
+  "count_us": 2037574605,
+  "status": "0x10",
+  "sf": 9,
+  "snr_avg": "10.8",
+  "envelope_ver": 1,
+  "envelope_total": 7,
+  "sha256": "74969c2d6211cf75734c98d5cdfc2be57d867c7b645f15a204ba4f33d36f52e6"
+ },
+ {
+  "file": "packet_05.bin",
+  "count_us": 2047953769,
+  "status": "0x10",
+  "sf": 9,
+  "snr_avg": "11.0",
+  "envelope_ver": 1,
+  "envelope_total": 7,
+  "sha256": "3c822f4478bd649621c40a8bf0fffbbe2ce63d9d3f63cea05169d78f694abd58"
+ },
+ {
+  "file": "packet_06.bin",
+  "count_us": 2059257835,
+  "status": "0x10",
+  "sf": 9,
+  "snr_avg": "10.8",
+  "envelope_ver": 1,
+  "envelope_total": 7,
+  "sha256": "0d704f7296e35ec4c741a114807034b4d40dbc00cbed81c499d7efdafa0d83c1"
+ },
+ {
+  "file": "packet_07.bin",
+  "count_us": 2069651173,
+  "status": "0x11",
+  "sf": 9,
+  "snr_avg": "-19.8",
+  "envelope_ver": 1,
+  "envelope_total": 2,
+  "sha256": "e25c9ef400164047e91cdaf213b06ad6a42b998cc11e635aa44f98a67ea291de"
+ },
+ {
+  "file": "packet_08.bin",
+  "count_us": 2075173796,
+  "status": "0x11",
+  "sf": 9,
+  "snr_avg": "-20.0",
+  "envelope_ver": 1,
+  "envelope_total": 7,
+  "sha256": "3d397b752646d757e03d42249cb6bb247e363ceaa5b2bc2a5882f161c86a862d"
+ },
+ {
+  "file": "packet_09.bin",
+  "count_us": 2080846732,
+  "status": "0x11",
+  "sf": 9,
+  "snr_avg": "-20.0",
+  "envelope_ver": 1,
+  "envelope_total": 2,
+  "sha256": "c808275af7a520f935fdc362a8964ca0c8e055e70d203f17acfb4bbf77986832"
+ },
+ {
+  "file": "packet_10.bin",
+  "count_us": 2086534036,
+  "status": "0x10",
+  "sf": 9,
+  "snr_avg": "11.0",
+  "envelope_ver": 1,
+  "envelope_total": 7,
+  "sha256": "70f5ad7fe3bdcc8d09def35e83dad03c422bf80f7e08b4e981b29573ded7b13f"
+ },
+ {
+  "file": "packet_11.bin",
+  "count_us": 2096842604,
+  "status": "0x10",
+  "sf": 9,
+  "snr_avg": "11.2",
+  "envelope_ver": 1,
+  "envelope_total": 7,
+  "sha256": "cfeba1cdf0ae463d572ad9c7b1d3436a73adac840e806013510fcac90ca7c923"
+ },
+ {
+  "file": "packet_12.bin",
+  "count_us": 2107109216,
+  "status": "0x10",
+  "sf": 9,
+  "snr_avg": "10.8",
+  "envelope_ver": 1,
+  "envelope_total": 7,
+  "sha256": "5ef930eb12e1e5ab580f160380702d4ae5acd9206e6518a07fd3b1188be925c3"
+ },
+ {
+  "file": "packet_13.bin",
+  "count_us": 2117397969,
+  "status": "0x10",
+  "sf": 9,
+  "snr_avg": "10.8",
+  "envelope_ver": 1,
+  "envelope_total": 7,
+  "sha256": "3e7004795de63209021fcd85fc60575a439d8743970d2cae2ce7619830cf4cfc"
+ },
+ {
+  "file": "packet_14.bin",
+  "count_us": 2127732737,
+  "status": "0x10",
+  "sf": 9,
+  "snr_avg": "10.8",
+  "envelope_ver": 1,
+  "envelope_total": 7,
+  "sha256": "4ad640b816b987b5548812896506b5215bbdf14c0ef1c1cb51c0e793736aa444"
+ },
+ {
+  "file": "packet_15.bin",
+  "count_us": 2138002227,
+  "status": "0x10",
+  "sf": 9,
+  "snr_avg": "11.2",
+  "envelope_ver": 1,
+  "envelope_total": 7,
+  "sha256": "439f9cc4927a3673fcc19f9317c0dbad6c7c34eb9599da4b13aab1a6c920656c"
+ },
+ {
+  "file": "packet_16.bin",
+  "count_us": 2148362385,
+  "status": "0x10",
+  "sf": 9,
+  "snr_avg": "11.0",
+  "envelope_ver": 1,
+  "envelope_total": 2,
+  "sha256": "e76d5cf02ce8994f1a9e1500a2d82e2adbbb553a346d5613d606aae124e1f816"
+ },
+ {
+  "file": "packet_17.bin",
+  "count_us": 2158691373,
+  "status": "0x10",
+  "sf": 9,
+  "snr_avg": "11.0",
+  "envelope_ver": 1,
+  "envelope_total": 2,
+  "sha256": "f7783f23cbda7006852a2f0d679803f9a02c4ee05a4ee2c57034dad0352c6500"
+ }
+]

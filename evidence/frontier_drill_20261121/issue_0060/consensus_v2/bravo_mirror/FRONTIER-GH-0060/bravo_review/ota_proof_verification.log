@@ -1,0 +1,13 @@
+{
+  "proof_source": "committed_dossier_ZKDP",
+  "proof_ota_frames_observed": 0,
+  "zkdp_sha256": "a47238658d94ab6081128c65fdf285f91b7a99b930596459d2b3350e73b671a3",
+  "transport_sha256": "bf83a0fc034cec39ee167731faf126e8e3e39271e6f1a7856a2fd782ff57e9b8",
+  "verifying_key_sha256": "eedb092ffe2212e28da24f61d58403576288781b089800e69d7755e41ebeb4ef",
+  "firmware_sha256": "e162211735267a55e744a20d3a244a80fa6a51ddb6e579fa87c576cf1f3eb8ea",
+  "groth16_valid": true,
+  "payload_tamper_valid": false,
+  "proof_tamper_valid": false,
+  "wrong_key_vk_sha256": "e09ce00b6c65ecde209286a2166f1562d835707bf38f685c3e351d85e23984d1",
+  "wrong_key_valid": false
+}
