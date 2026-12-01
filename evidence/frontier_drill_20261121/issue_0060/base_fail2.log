@@ -1,0 +1,22 @@
+   Compiling mio v1.2.0 (/home/researcher-alpha/fleet-repos/mio-0060)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.61s
+     Running tests/epoll_timeout_clamp.rs (target/debug/deps/epoll_timeout_clamp-57a744c5b2d8c27f)
+
+running 1 test
+test huge_epoll_timeout_does_not_truncate_to_zero ... FAILED
+
+failures:
+
+---- huge_epoll_timeout_does_not_truncate_to_zero stdout ----
+
+thread 'huge_epoll_timeout_does_not_truncate_to_zero' (6338) panicked at tests/epoll_timeout_clamp.rs:34:5:
+epoll_wait returned after 6.514µs, before the 300ms waker: the huge timeout was truncated by the unchecked u128 -> c_int cast (mio#1948)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    huge_epoll_timeout_does_not_truncate_to_zero
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+
+error: test failed, to rerun pass `--test epoll_timeout_clamp`

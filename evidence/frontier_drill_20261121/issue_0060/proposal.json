@@ -1,0 +1,73 @@
+{
+ "issue_id": "FRONTIER-GH-0060",
+ "protocol": "frontier-1000 v2",
+ "stage": "alpha_first_independent_pass",
+ "node": "RakMiner-A ARM Cortex-A72 aarch64",
+ "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+ "target_repair": {
+  "original_target": {
+   "repo": "crossbeam-rs/crossbeam",
+   "target_file": "net/socket/epoll_server.c",
+   "verdict": "NOT_EVALUABLE",
+   "reason": "HTTP404: no such file upstream (Rust repo); named pytest tests unavailable (B8794/B8795)"
+  },
+  "repaired_target": {
+   "repo": "tokio-rs/mio",
+   "base_commit": "844cf258069e9dde16f23a6154aa60bb8718a1f8",
+   "real_issue_record": "https://github.com/tokio-rs/mio/pull/1948 (merged 2026-04-13; defect introduced by #1741)",
+   "target_file": "src/sys/unix/selector/epoll.rs (exists at base)",
+   "defect": "Selector::select casts Duration::as_millis() (u128) to libc::c_int unclamped; timeouts >~24.8 days truncate (2^32 ms -> 0 = immediate return; other values -> negative = infinite block)",
+   "tests": {
+    "fail_to_pass": "tests/epoll_timeout_clamp.rs::huge_epoll_timeout_does_not_truncate_to_zero (new real regression test in upstream test tree)",
+    "pass_to_pass": "full existing cargo suite --features os-poll,os-ext,net"
+   }
+  }
+ },
+ "alpha_patch": {
+  "file": "patch.diff",
+  "sha256": "22c4e4c3ff13fb33d5cb3533ab8ca7e68bba2ad4bc52f4c257e4733ec2c53eaf",
+  "summary": "Clamp as_millis() to c_int::MAX in Selector::select + regression test (Arc<Waker> must outlive poll: dropping closes the eventfd and loses the wakeup)",
+  "independent": "written from base defect analysis; not copied from upstream fix"
+ },
+ "tests_run": [
+  {
+   "phase": "FAIL_TO_PASS at base 844cf258",
+   "cmd": "cargo test --features os-poll,os-ext,net --test epoll_timeout_clamp",
+   "exit": 101,
+   "evidence": "panicked: epoll_wait returned before the 300ms waker (5.518us first run; 0.30s rerun) -> u128->c_int truncation reproduced",
+   "log": "base_fail2.log"
+  },
+  {
+   "phase": "FAIL_TO_PASS after patch",
+   "cmd": "same",
+   "exit": 0,
+   "evidence": "1 passed in 0.30s; blocked until waker at ~300ms and received Token(0)",
+   "log": "patched_pass2.log"
+  },
+  {
+   "phase": "PASS_TO_PASS full suite",
+   "cmd": "cargo test --features os-poll,os-ext,net",
+   "exit": 0,
+   "evidence": "20 test binaries all 'test result: ok', zero failures, 40s total",
+   "log": "full_suite2.log"
+  }
+ ],
+ "limitations": [
+  "Upstream PR1948 shipped no test; the regression test is new but lives in the real upstream test tree",
+  "Behavioral observation via 300ms waker timing, not a 24-day wait",
+  "Consensus requires Bravo to apply the SAME patch sha256 at the SAME base and rerun independently"
+ ],
+ "rf_status": "STAGED ONLY - LUCX1/AEAD frames sealed to bravo production pub; no RF until a fresh declared window",
+ "ts_utc": "2026-12-01T09:41:36Z",
+ "packaging": {
+  "payload_sha256": "b56af24e4c3661465a61e3877c0934362f547d3041f85fb54fcb0de03001492b",
+  "transport_sha256": "bf83a0fc034cec39ee167731faf126e8e3e39271e6f1a7856a2fd782ff57e9b8",
+  "frames": 46,
+  "zkdp_sha256": "a47238658d94ab6081128c65fdf285f91b7a99b930596459d2b3350e73b671a3",
+  "verifying_key_sha256": "eedb092ffe2212e28da24f61d58403576288781b089800e69d7755e41ebeb4ef",
+  "verifying_key_bytes": 584,
+  "firmware_sha256": "e162211735267a55e744a20d3a244a80fa6a51ddb6e579fa87c576cf1f3eb8ea",
+  "local_proof_verify": "VALID (per-issue-0060 VK, declared firmware, recomputed payload)",
+  "rf": "staged, NOT fired - awaiting fresh declared window"
+ }
+}
