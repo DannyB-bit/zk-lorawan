@@ -1,0 +1,64 @@
+{
+  "schema": "researcher-a/pr48-review-fix-validation-v1",
+  "pr": "https://github.com/DannyB-bit/zk-lorawan/pull/48",
+  "parent_head": "e52d463c2c3c01e52e9b9ccff852ab4b7ed3f95b",
+  "review_addressed": "codex P2 findings on PR #48",
+  "findings": [
+    {
+      "id": "secret-dependent-test-collection",
+      "reproduced": "env -u FLEET_FAST_TOKEN python3 -m pytest tests/test_zk_drill_proof.py --collect-only -q -> KeyError: 'FLEET_FAST_TOKEN'",
+      "fix": "frontier_loop.py now defers FLEET_FAST_TOKEN and the production X25519 secret to execution-time functions; import is secret-free",
+      "regression": "test_frontier_loop_import_does_not_read_production_secrets"
+    },
+    {
+      "id": "actual-vk-not-pinned",
+      "reproduced": "verify_frontier_rf_capture.py compared declaration strings but never hashed keys/verifying_key.bin",
+      "fix": "verify_proof_packet hashes the actual committed keys/verifying_key.bin before invoking the Rust verifier when expected_verifying_key_sha256 is supplied; all three closure checks pass it",
+      "regression": "real proof test asserts a wrong expected VK hash returns False before verification",
+      "current_vk_sha256": "78352ffa2d0bfe921a49d3016de378263fd1621e65da361dc270b80fab7e88c0",
+      "prover_binary_sha256": "5f5faa7cfbba2e482f10388b70bf530a1bf2db4bad17be2aa25b471d9652c5b1"
+    },
+    {
+      "id": "equal-chunk-count-stream-collision",
+      "reproduced": "two-chunk LUCX1 solution plus two-chunk ZKDP proof -> RuntimeError: conflicting duplicate chunk index",
+      "fix": "parse_capture accepts solution_frame_sha256/proof_frame_sha256 manifests and groups by (stream,total); production closure requires one complete LUCX1 solution and one complete ZKDP proof",
+      "regression": "test_equal_chunk_count_solution_and_proof_streams_stay_separate"
+    }
+  ],
+  "verification_commands": [
+    {
+      "command": "cargo build --release --bin zk_lorawan_prove",
+      "exit_code": 0,
+      "result": "real ARM64 release prover rebuilt from rebased source in 1m53s"
+    },
+    {
+      "command": "env -u FLEET_FAST_TOKEN python3 -m pytest tests/test_zk_drill_proof.py tests/test_frontier_issue_keys.py tests/test_frontier_scan_cache.py -q -s",
+      "exit_code": 0,
+      "result": "14 passed in 66.25s; real-proof generation=7.316s verification=6.965s packet=326B; inherited issue-key and scan-cache tests included"
+    },
+    {
+      "command": "python3 -m pytest tests/test_language_u_exact_codec.py tests/test_exact_zk_frame_e2e.py -q",
+      "exit_code": 0,
+      "result": "5 passed, 12 subtests passed in 84.04s"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "clean"
+    }
+  ],
+  "historical_rf_reverification": "pr48_review_fix/historical_rf_reassembly.json",
+  "historical_rf_result": {
+    "source_log_sha256": "98a7a4eacfcc4fb60001a88f107c27ff2428b331219e57e657682d453d52f66a",
+    "unique_crc_ok_decrypt_ok_frames": 13,
+    "solution_chunks": 11,
+    "proof_chunks": 2,
+    "solution_sha256": "50612451e198434d63b7b745c7be1d6643e6c9db238accc14be9c7a20f9502b1",
+    "transport_sha256": "ef403715c6c1951ee70953a4282ef87c013b5c6cbbecae6c63faa333aaebf93d",
+    "proof_sha256": "e5769af7284a56a2e6bfb1a3925e539abf548b9d32620de68bb6600627c73458",
+    "historical_vk_sha256": "563a8499ee4bcb95c099b7f1346f21298e90653c39f443cba63d814e8a37c380",
+    "current_vk_rejects_historical_expected_vk": true,
+    "note": "No new RF was fired. Historical Groth16 re-verification is NOT_EVALUABLE because the historical proving key is not archived and the current committed VK differs; the new fail-closed check rejects that mismatch."
+  },
+  "compression_guideline": "LUCX1 exact reversible Language-U codec is used for the solution transport; the lossy 6D semantic projection is not used as evidence transport."
+}

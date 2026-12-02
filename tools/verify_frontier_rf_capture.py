@@ -200,6 +200,7 @@ def main() -> int:
         deposit_value=int(declaration.get("deposit_value", 100000)),
         firmware_sha256=declaration["firmware_sha256"],
         key_dir=args.key_dir,
+        expected_verifying_key_sha256=args.expected_vk_sha256,
     )
     tampered_transport = bytearray(transport)
     tampered_transport[len(tampered_transport) // 2] ^= 1
@@ -211,6 +212,7 @@ def main() -> int:
         deposit_value=int(declaration.get("deposit_value", 100000)),
         firmware_sha256=declaration["firmware_sha256"],
         key_dir=args.key_dir,
+        expected_verifying_key_sha256=args.expected_vk_sha256,
     )
     tampered_proof = bytearray(proof_packet)
     tampered_proof[10] ^= 1
@@ -222,6 +224,7 @@ def main() -> int:
         deposit_value=int(declaration.get("deposit_value", 100000)),
         firmware_sha256=declaration["firmware_sha256"],
         key_dir=args.key_dir,
+        expected_verifying_key_sha256=args.expected_vk_sha256,
     )
     if not valid or payload_tamper_valid or proof_tamper_valid:
         raise RuntimeError(f"proof verdicts invalid: valid={valid} payload_tamper={payload_tamper_valid} proof_tamper={proof_tamper_valid}")

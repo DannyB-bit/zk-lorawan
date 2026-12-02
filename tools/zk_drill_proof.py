@@ -199,6 +199,7 @@ def verify_proof_packet(
     deposit_value: int = DEFAULT_DEPOSIT,
     firmware_sha256: str | None = None,
     key_dir: str | Path = REPO / "keys",
+    expected_verifying_key_sha256: str | None = None,
 ) -> bool:
     """Return true only for a canonical packet cryptographically bound to payload_file.
 
@@ -206,10 +207,18 @@ def verify_proof_packet(
     prover-declared firmware_sha256 from the public proof JSON, not the hash
     of the verifier's own binary — each node builds a different binary.
     The payload hash is still always recomputed from payload_file.
-    Both nodes must pin the same issue-specific verifying key in key_dir. The
-    declaration carries its SHA-256; a different issue or substituted VK rejects.
+    Both nodes must pin the same issue-specific verifying key in key_dir. When
+    expected_verifying_key_sha256 is supplied, the actual key file is hashed
+    before the verifier subprocess; a missing, regenerated, or substituted key
+    fails closed rather than merely matching declaration strings.
     """
     try:
+        if expected_verifying_key_sha256 is not None:
+            actual_vk_sha256 = hashlib.sha256(
+                (Path(key_dir) / "verifying_key.bin").read_bytes()
+            ).hexdigest()
+            if actual_vk_sha256 != expected_verifying_key_sha256:
+                return False
         fields = unpack_proof_packet(Path(packet_file).read_bytes())
         binary = Path(prover_binary)
         firmware_hash = firmware_sha256 or hashlib.sha256(binary.read_bytes()).hexdigest()
