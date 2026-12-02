@@ -247,7 +247,8 @@ def verify_declared_proof_packet(proof_path: Path, transport_path: Path,
     return verify_proof_packet(
         proof_path, transport_path, gateway_address=ALPHA_PUB,
         firmware_sha256=firmware_sha256,
-        key_dir=key_dir or (REPO / "keys"))
+        key_dir=key_dir or (REPO / "keys"),
+        expected_verifying_key_sha256=expected_verifying_key_sha256)
 
 
 def scan_rx_payloads(expected_sizes=None):

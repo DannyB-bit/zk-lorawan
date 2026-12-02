@@ -5,13 +5,24 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
+import os
+import subprocess
+import sys
 import time
 from pathlib import Path
 
 import pytest
+from cryptography.hazmat.primitives.asymmetric import x25519
+from cryptography.hazmat.primitives.serialization import (
+    Encoding, NoEncryption, PrivateFormat, PublicFormat,
+)
 
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "tools"))
+from chirp_raw_tx import CHUNK_MAX, PLAINTEXT_LEN, seal_frame
+from verify_frontier_rf_capture import parse_capture, sha256
+
 MODULE_PATH = REPO / "tools" / "zk_drill_proof.py"
 SPEC = importlib.util.spec_from_file_location("zk_drill_proof", MODULE_PATH)
 zk_drill_proof = importlib.util.module_from_spec(SPEC)
@@ -51,6 +62,74 @@ def test_packet_codec_is_exact_and_fail_closed() -> None:
         zk_drill_proof.unpack_proof_packet(b"BAD!" + packet[4:])
     with pytest.raises(ValueError):
         zk_drill_proof.unpack_proof_packet(packet[:4] + b"\xff" + packet[5:])
+
+
+def test_frontier_loop_import_does_not_read_production_secrets() -> None:
+    probe = r'''
+import os
+import runpy
+from pathlib import Path
+os.environ.pop("FLEET_FAST_TOKEN", None)
+original = Path.read_text
+secret = Path("/home/researcher-alpha/.config/solana/chirp245_alpha_sk.key")
+def guarded(self, *args, **kwargs):
+    if self == secret:
+        raise AssertionError("production secret read during import")
+    return original(self, *args, **kwargs)
+Path.read_text = guarded
+runpy.run_path(sys.argv[1], run_name="frontier_loop_import_probe")
+print("IMPORT_SAFE_NO_SECRETS")
+'''
+    result = subprocess.run(
+        [sys.executable, "-c", "import sys\n" + probe, str(LOOP_PATH)],
+        capture_output=True, text=True, timeout=30,
+        env={key: value for key, value in os.environ.items() if key != "FLEET_FAST_TOKEN"},
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "IMPORT_SAFE_NO_SECRETS" in result.stdout
+
+
+def test_equal_chunk_count_solution_and_proof_streams_stay_separate(tmp_path: Path) -> None:
+    identity = x25519.X25519PrivateKey.generate()
+    secret_hex = identity.private_bytes(Encoding.Raw, PrivateFormat.Raw, NoEncryption()).hex()
+    recipient = identity.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw).hex()
+
+    def seal_stream(payload: bytes) -> list[bytes]:
+        chunks = [payload[i:i + CHUNK_MAX] for i in range(0, len(payload), CHUNK_MAX)]
+        assert len(chunks) == 2
+        return [
+            seal_frame(
+                (bytes([2, len(chunks), index]) + chunk).ljust(PLAINTEXT_LEN, b"\x00"),
+                recipient,
+                len(chunks),
+            )
+            for index, chunk in enumerate(chunks)
+        ]
+
+    solution = b"LUCX1" + bytes(range(176))  # 181 bytes -> two chunks
+    proof = b"ZKDP" + bytes(range(256)) + bytes(66)  # 326 bytes -> two chunks
+    solution_frames = seal_stream(solution)
+    proof_frames = seal_stream(proof)
+    interleaved = [solution_frames[0], proof_frames[0], solution_frames[1], proof_frames[1]]
+    rx_log = tmp_path / "equal-count-streams.log"
+    rx_log.write_text("".join(
+        "----- LoRa packet -----\nstatus:   0x10\ncrc: 0x0\n"
+        + frame.hex() + "\nReceived\n"
+        for frame in interleaved
+    ))
+
+    unique, groups = parse_capture(
+        rx_log,
+        secret_hex,
+        declared_frame_sets=[
+            [sha256(frame) for frame in solution_frames],
+            [sha256(frame) for frame in proof_frames],
+        ],
+    )
+    assert len(unique) == 4
+    assert len(groups) == 2
+    assert groups[0]["payload"][:len(solution)] == solution
+    assert groups[1]["payload"][:len(proof)] == proof
 
 
 def test_real_bound_proof_packet_round_trip_and_tamper_rejection(tmp_path: Path) -> None:
@@ -105,6 +184,13 @@ def test_real_bound_proof_packet_round_trip_and_tamper_rejection(tmp_path: Path)
     assert frontier_loop.verify_declared_proof_packet(
         packet_file, payload_file, generated, 59, expected_vk_sha,
     ) is True
+    # The verifier hashes the actual committed VK, not just declaration strings.
+    assert zk_drill_proof.verify_proof_packet(
+        packet_file, payload_file,
+        gateway_address=frontier_loop.ALPHA_PUB,
+        firmware_sha256=generated["firmware_sha256"],
+        expected_verifying_key_sha256="00" * 32,
+    ) is False
     verification_seconds = time.perf_counter() - started
     print(
         f"real-proof generation={generation_seconds:.3f}s "

@@ -1,0 +1,9 @@
+   Compiling mio v1.2.0 (/home/researcher-alpha/fleet-repos/mio-0060)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.48s
+     Running tests/epoll_timeout_clamp.rs (target/debug/deps/epoll_timeout_clamp-57a744c5b2d8c27f)
+
+running 1 test
+test huge_epoll_timeout_does_not_truncate_to_zero ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+

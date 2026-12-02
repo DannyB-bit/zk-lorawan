@@ -1,0 +1,55 @@
+    Updating crates.io index
+     Locking 27 packages to latest compatible versions
+      Adding rand v0.9.5 (available: v0.10.4)
+      Adding wasi v0.11.1+wasi-snapshot-preview1 (available: v0.14.7+wasi-0.2.4)
+      Adding windows-sys v0.61.2 (available: v0.101.0)
+ Downloading crates ...
+  Downloaded env_filter v2.1.0
+  Downloaded cfg-if v1.0.5
+  Downloaded env_logger v0.11.12
+  Downloaded ppv-lite86 v0.2.21
+  Downloaded rand_core v0.9.5
+  Downloaded rand_chacha v0.9.0
+  Downloaded getrandom v0.3.4
+  Downloaded log v0.4.35
+  Downloaded rand v0.9.5
+  Downloaded memchr v2.8.3
+  Downloaded aho-corasick v1.1.5
+  Downloaded regex v1.13.2
+  Downloaded zerocopy v0.8.66
+  Downloaded regex-syntax v0.8.12
+  Downloaded regex-automata v0.4.19
+  Downloaded libc v0.2.191
+   Compiling libc v0.2.191
+   Compiling zerocopy v0.8.66
+   Compiling getrandom v0.3.4
+   Compiling cfg-if v1.0.5
+   Compiling log v0.4.35
+   Compiling env_filter v2.1.0
+   Compiling env_logger v0.11.12
+   Compiling mio v1.2.0 (/home/researcher-bravo/fleet-repos/mio-0060-base)
+   Compiling rand_core v0.9.5
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.9.0
+   Compiling rand v0.9.5
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 30.59s
+     Running tests/epoll_timeout_clamp.rs (/home/researcher-bravo/fleet/cargo-target/mio-0060/debug/deps/epoll_timeout_clamp-57a744c5b2d8c27f)
+
+running 1 test
+test huge_epoll_timeout_does_not_truncate_to_zero ... FAILED
+
+failures:
+
+---- huge_epoll_timeout_does_not_truncate_to_zero stdout ----
+
+thread 'huge_epoll_timeout_does_not_truncate_to_zero' (418231) panicked at tests/epoll_timeout_clamp.rs:34:5:
+epoll_wait returned after 6.686µs, before the 300ms waker: the huge timeout was truncated by the unchecked u128 -> c_int cast (mio#1948)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    huge_epoll_timeout_does_not_truncate_to_zero
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+
+error: test failed, to rerun pass `--test epoll_timeout_clamp`

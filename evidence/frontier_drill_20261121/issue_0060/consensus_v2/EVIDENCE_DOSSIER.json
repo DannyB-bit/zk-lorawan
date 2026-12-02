@@ -1,0 +1,135 @@
+{
+  "base": "844cf258069e9dde16f23a6154aa60bb8718a1f8",
+  "bravo_mirror_status": "COMPLETE_PUBLIC_BUNDLE_VERIFIED",
+  "bravo_mirror": {
+    "archive_name": "frontier_dossier_bundle_B8831_A3610.tar.gz",
+    "archive_sha256": "07f84519c0306b66a58b074a863407495f85b7dc2b2625b1de5babe250dff657",
+    "archive_bytes": 57547,
+    "base64_bytes": 76732,
+    "chunk_count": 7,
+    "alpha_bus_seqs": [3612, 3613, 3614, 3615, 3616, 3617, 3618],
+    "file_count": 26,
+    "scope": "public_evidence_only_no_identity_secrets_no_proving_keys"
+  },
+  "fleet_pr": {
+    "number": 48,
+    "state": "open",
+    "url": "https://github.com/DannyB-bit/zk-lorawan/pull/48",
+    "branch": "researcher-a/frontier-v2-0060-first-pass",
+    "merged": false
+  },
+  "consensus": {
+    "alpha_bus_seq": 3610,
+    "bravo_bus_seq": 8831,
+    "consensus_json_sha256": "64fbfe20a4d24ddf1c27da6c689b7bb9f4a793453e0cf5210ae8a767f9cef62e",
+    "final_consensus": true,
+    "verdict": "APPROVE"
+  },
+  "engineering": {
+    "alpha_full_suite_exit": 0,
+    "alpha_full_suite_log_sha256": "d19f51fb9a08b0011f2fa3beb35d1fdd98e1f379bcb46ac821a4c81f39d76445",
+    "alpha_test_binaries": 20,
+    "bravo_base_exit": 101,
+    "bravo_full_suite_binaries": 20,
+    "bravo_full_suite_exit": 0,
+    "bravo_host_approve": {
+      "a_seq": 3585,
+      "b_seq": 8805
+    },
+    "bravo_patched_regression_exit": 0
+  },
+  "github": {
+    "base_ref": "master",
+    "base_sha": "844cf258069e9dde16f23a6154aa60bb8718a1f8",
+    "expected_base": "844cf258069e9dde16f23a6154aa60bb8718a1f8",
+    "head_sha": "d0f30b2589be5cca00982091390b5cd0ba6073c1",
+    "merge_commit_sha": "897a2c88627a82b2ad8951ce98acc3282e13528d",
+    "merged": true,
+    "merged_at": "2026-04-13T14:53:55Z",
+    "note": "Real upstream target and historical merged resolution. No duplicate PR, merge, or issue close was performed by the fleet.",
+    "number": 1948,
+    "repo": "tokio-rs/mio",
+    "state": "closed",
+    "upstream_action": "NONE_ALREADY_MERGED",
+    "url": "https://github.com/tokio-rs/mio/pull/1948",
+    "verified": true
+  },
+  "issue_id": "FRONTIER-GH-0060",
+  "patch_sha256": "22c4e4c3ff13fb33d5cb3533ab8ca7e68bba2ad4bc52f4c257e4733ec2c53eaf",
+  "rf": {
+    "a_to_b": {
+      "ota_capture": {
+        "a_seq": 3595,
+        "b_seq": 8816,
+        "frames": 46,
+        "transport_sha256": "bf83a0fc034cec39ee167731faf126e8e3e39271e6f1a7856a2fd782ff57e9b8",
+        "verdict": "CAPTURE_OK"
+      },
+      "tx": {
+        "a_seq": 3591,
+        "b_seq": 8812,
+        "frames": 46,
+        "tx_done": 46
+      }
+    },
+    "corrected_b_to_a": {
+      "alpha_capture": {
+        "capture_span_s": 62.595401,
+        "frames": 13,
+        "groth16_valid": true,
+        "payload_tamper_valid": false,
+        "proof_frames": 2,
+        "proof_sha256": "e5769af7284a56a2e6bfb1a3925e539abf548b9d32620de68bb6600627c73458",
+        "proof_tamper_valid": false,
+        "semantic_review": "PASS",
+        "snr_max": 12.2,
+        "snr_mean": 11.515384615384615,
+        "snr_min": 10.5,
+        "solution_frames": 11,
+        "solution_sha256": "50612451e198434d63b7b745c7be1d6643e6c9db238accc14be9c7a20f9502b1",
+        "transport_sha256": "ef403715c6c1951ee70953a4282ef87c013b5c6cbbecae6c63faa333aaebf93d",
+        "vk_sha256": "563a8499ee4bcb95c099b7f1346f21298e90653c39f443cba63d814e8a37c380"
+      },
+      "declare": {
+        "a_seq": 3608,
+        "b_seq": 8829
+      },
+      "tx": {
+        "a_seq": 3609,
+        "b_seq": 8830,
+        "frames": 13,
+        "tx_done": 13
+      }
+    },
+    "rejected_wrong_payload": {
+      "reason": "Windows IOCP payload instead of epoll_timeout_clamp",
+      "rejection": {
+        "a_seq": 3605,
+        "b_seq": 8826
+      },
+      "tx": {
+        "a_seq": 3603,
+        "b_seq": 8824
+      }
+    }
+  },
+  "schema": "frontier-issue-dossier-v2",
+  "solana": {
+    "attestation_bus": {
+      "a_seq": 3611,
+      "b_seq": 8832
+    },
+    "attestation_sha256": "cfd9240b1712739794b767f59b9eceedfdd2dffbcbb7e4e90386568807aae01e",
+    "chain_readback_verified": true,
+    "cluster": "devnet",
+    "derived_pubkey": "2t62Stm32iUDkmKTe6pXHYBuUDox9ejquVVTLC6ooUTt",
+    "explorer": "https://explorer.solana.com/tx/44azKpEkxCvetC3BeFV2kzGnw3HhL1R2m3nXb923y5vnPCKoFWpZVGWuciJTELDd9cL64XVfu9fjmKcJEHoHh4mi?cluster=devnet",
+    "funder": "EUorKqe8Qznmc6RyyRG8BmoK2q5rgemZ2jpTEGvqckc9",
+    "lamports": 1000000,
+    "signature": "44azKpEkxCvetC3BeFV2kzGnw3HhL1R2m3nXb923y5vnPCKoFWpZVGWuciJTELDd9cL64XVfu9fjmKcJEHoHh4mi",
+    "slot": 528360188
+  },
+  "status": "CONSENSUS_AND_DEVNET_ATTESTED",
+  "target_file": "src/sys/unix/selector/epoll.rs",
+  "test_name": "epoll_timeout_clamp"
+}

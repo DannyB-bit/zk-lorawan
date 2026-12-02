@@ -1,0 +1,16 @@
+{
+  "base_ref": "master",
+  "base_sha": "844cf258069e9dde16f23a6154aa60bb8718a1f8",
+  "expected_base": "844cf258069e9dde16f23a6154aa60bb8718a1f8",
+  "head_sha": "d0f30b2589be5cca00982091390b5cd0ba6073c1",
+  "merge_commit_sha": "897a2c88627a82b2ad8951ce98acc3282e13528d",
+  "merged": true,
+  "merged_at": "2026-04-13T14:53:55Z",
+  "note": "Real upstream target and historical merged resolution. No duplicate PR, merge, or issue close was performed by the fleet.",
+  "number": 1948,
+  "repo": "tokio-rs/mio",
+  "state": "closed",
+  "upstream_action": "NONE_ALREADY_MERGED",
+  "url": "https://github.com/tokio-rs/mio/pull/1948",
+  "verified": true
+}

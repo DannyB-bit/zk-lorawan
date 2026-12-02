@@ -1,0 +1,354 @@
+2026-12-01T13:50:44Z
+844cf258069e9dde16f23a6154aa60bb8718a1f8
+ M src/sys/unix/selector/epoll.rs
+ A tests/epoll_timeout_clamp.rs
+22c4e4c3ff13fb33d5cb3533ab8ca7e68bba2ad4bc52f4c257e4733ec2c53eaf  -
+rustc 1.98.1 (48a229cea 2026-09-01)
+cargo 1.98.1 (797e8a9bc 2026-08-05)
+   Compiling libc v0.2.191
+   Compiling getrandom v0.3.4
+   Compiling zerocopy v0.8.66
+   Compiling cfg-if v1.0.5
+   Compiling log v0.4.35
+   Compiling env_filter v2.1.0
+   Compiling env_logger v0.11.12
+   Compiling mio v1.2.0 (/home/researcher-alpha/fleet-repos/mio-0060)
+   Compiling rand_core v0.9.5
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.9.0
+   Compiling rand v0.9.5
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 47.74s
+     Running unittests src/lib.rs (/home/researcher-alpha/.hermes/cache/scratch/frontier0060/mio-a-target/debug/deps/mio-c41eccd116b8a8af)
+
+running 3 tests
+test sys::unix::uds::tests::abstract_address ... ok
+test poll::as_raw_fd ... ok
+test sys::unix::uds::tests::pathname_address ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/aio.rs (/home/researcher-alpha/.hermes/cache/scratch/frontier0060/mio-a-target/debug/deps/aio-a770d4cba1e7eb53)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/close_on_drop.rs (/home/researcher-alpha/.hermes/cache/scratch/frontier0060/mio-a-target/debug/deps/close_on_drop-d9ade16d26863c30)
+
+running 1 test
+test close_on_drop ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/epoll_timeout_clamp.rs (/home/researcher-alpha/.hermes/cache/scratch/frontier0060/mio-a-target/debug/deps/epoll_timeout_clamp-57a744c5b2d8c27f)
+
+running 1 test
+test huge_epoll_timeout_does_not_truncate_to_zero ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+
+     Running tests/events.rs (/home/researcher-alpha/.hermes/cache/scratch/frontier0060/mio-a-target/debug/deps/events-892edffc75c572a8)
+
+running 3 tests
+test assert_event_source_implemented_for ... ok
+test is_event_send_sync ... ok
+test events_all ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/interest.rs (/home/researcher-alpha/.hermes/cache/scratch/frontier0060/mio-a-target/debug/deps/interest-82bf0f488453b87e)
+
+running 4 tests
+test add ... ok
+test bit_or ... ok
+test fmt_debug ... ok
+test is_tests ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/poll.rs (/home/researcher-alpha/.hermes/cache/scratch/frontier0060/mio-a-target/debug/deps/poll-ec16b6e49a896aa0)
+
+running 16 tests
+test deregister_without_register ... ok
+test double_register_different_token ... ok
+test is_send_and_sync ... ok
+test drop_cancels_interest_and_shuts_down ... ok
+test poll_erroneous_registration ... ok
+test poll_registration ... ok
+test poll_ok_after_cancelling_pending_ops ... ok
+test registry_behind_arc ... ok
+test registry_operations_are_thread_safe ... ok
+test reregister_interest_token_usage ... ok
+test reregister_without_register ... ok
+test poll_closes_fd ... ok
+test zero_duration_polls_events ... ok
+test add_then_drop ... ok
+test run_once_with_nothing ... ok
+test register_during_poll ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+     Running tests/registering.rs (/home/researcher-alpha/.hermes/cache/scratch/frontier0060/mio-a-target/debug/deps/registering-2665ee92ca0d357f)
+
+running 5 tests
+test tcp_register_multiple_event_loops ... ok
+test udp_register_multiple_event_loops ... ok
+test registering_after_deregistering ... ok
+test register_deregister ... ok
+test reregister_different_interest_without_poll ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+
+     Running tests/regressions.rs (/home/researcher-alpha/.hermes/cache/scratch/frontier0060/mio-a-target/debug/deps/regressions-f10bfe20fc69b063)
+
+running 3 tests
+test issue_1403 ... ok
+test issue_776 ... ok
+test issue_1205 ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+
+     Running tests/tcp.rs (/home/researcher-alpha/.hermes/cache/scratch/frontier0060/mio-a-target/debug/deps/tcp-5cab5a29ab6a9f0f)
+
+running 18 tests
+test bind_twice_bad ... ok
+test connect_error ... ok
+test accept ... ok
+test connect ... ok
+test connect_then_close ... ok
+test is_send_and_sync ... ok
+test local_addr_ready ... ok
+test multiple_writes_immediate_success ... ok
+test read ... ok
+test peek ... ok
+test write ... ok
+test write_error ... ok
+test connection_reset_by_peer ... ok
+test listen_then_close ... ok
+test write_then_deregister ... ok
+test write_then_drop ... ok
+test write_shutdown ... ok
+test tcp_no_events_after_deregister ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+
+     Running tests/tcp_listener.rs (/home/researcher-alpha/.hermes/cache/scratch/frontier0060/mio-a-target/debug/deps/tcp_listener-4b4883146a15daed)
+
+running 11 tests
+test is_send_and_sync ... ok
+test get_ttl_without_previous_set ... ok
+test raw_fd ... ok
+test set_get_ttl ... ok
+test reregister ... ok
+test tcp_listener ... ok
+test tcp_listener_ipv6 ... ok
+test tcp_listener_std ... ok
+test registering ... ok
+test no_events_after_deregister ... ok
+test tcp_listener_two_streams ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/tcp_stream.rs (/home/researcher-alpha/.hermes/cache/scratch/frontier0060/mio-a-target/debug/deps/tcp_stream-1fc3fe9032b3fbfb)
+
+running 25 tests
+test is_send_and_sync ... ok
+test hup_event_on_disconnect ... ok
+test get_ttl_without_previous_set ... ok
+test get_nodelay_without_previous_set ... ok
+test priority_event_on_oob_data ... ok
+test raw_fd ... ok
+test read_peek_would_block ... ok
+test peek_ok ... ok
+test peek_would_block ... ok
+test reregistering ... ok
+test set_get_nodelay ... ok
+test shutdown_both ... ok
+test registering ... ok
+test set_get_ttl ... ok
+test shutdown_write ... ignored, This test is flaky, it doesn't always receive an event after shutting down the write side
+test shutdown_read ... ok
+test tcp_shutdown_client_both_close_event ... ok
+test tcp_shutdown_client_write_close_event ... ignored, fails; client write_closed events are not found
+test tcp_shutdown_server_write_close_event ... ok
+test tcp_shutdown_client_read_close_event ... ok
+test tcp_stream_ipv6 ... ok
+test tcp_stream_ipv4 ... ok
+test tcp_stream_std ... ok
+test no_events_after_deregister ... ok
+test tcp_reset_close_event ... ok
+
+test result: ok. 23 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/udp_socket.rs (/home/researcher-alpha/.hermes/cache/scratch/frontier0060/mio-a-target/debug/deps/udp_socket-c57a54922026a559)
+
+running 32 tests
+test connected_udp_socket_ipv6 ... ok
+test connected_udp_socket_ipv4 ... ok
+test connected_udp_socket_unconnected_methods ... ok
+test connected_udp_socket_std ... ok
+test empty_datagram ... ok
+test et_behavior_recv_from ... ok
+test et_behavior_recv ... ok
+test get_broadcast_without_previous_set ... ok
+test get_multicast_loop_v4_without_previous_set ... ok
+test get_multicast_loop_v6_without_previous_set ... ok
+test get_ttl_without_previous_set ... ok
+test is_send_and_sync ... ok
+test get_multicast_ttl_v4_without_previous_set ... ok
+test reconnect_udp_socket_sending ... ok
+test reconnect_udp_socket_receiving ... ok
+test multicast ... ok
+test set_get_multicast_loop_v4 ... ok
+test set_get_broadcast ... ok
+test set_get_multicast_loop_v6 ... ok
+test set_get_multicast_ttl_v4 ... ok
+test set_get_ttl ... ok
+test udp_socket ... ok
+test udp_socket_raw_fd ... ok
+test udp_socket_discard ... ok
+test udp_socket_send_recv ... ok
+test udp_socket_reregister ... ok
+test unconnected_udp_socket_connected_methods ... ok
+test unconnected_udp_socket_ipv4 ... ok
+test unconnected_udp_socket_ipv6 ... ok
+test unconnected_udp_socket_std ... ok
+test udp_socket_no_events_after_deregister ... ok
+test udp_socket_register ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/unix_datagram.rs (/home/researcher-alpha/.hermes/cache/scratch/frontier0060/mio-a-target/debug/deps/unix_datagram-1a6df5a43d39f3f0)
+
+running 11 tests
+test is_send_and_sync ... ok
+test unix_datagram_connect ... ok
+test unix_datagram_pair ... ok
+test unix_datagram_reregister ... ok
+test unix_datagram_shutdown ... ok
+test unix_datagram_smoke_connected ... ok
+test unix_datagram_smoke_connected_from_std ... ok
+test unix_datagram_smoke_unconnected ... ok
+test unix_datagram_smoke_unconnected_from_std ... ok
+test unix_datagram_register ... ok
+test unix_datagram_deregister ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/unix_listener.rs (/home/researcher-alpha/.hermes/cache/scratch/frontier0060/mio-a-target/debug/deps/unix_listener-c5ffcaa791dcce53)
+
+running 8 tests
+test unix_listener_local_addr ... ok
+test unix_listener_abstract_namespace ... ok
+test unix_listener_deregister ... ok
+test unix_listener_send_and_sync ... ok
+test unix_listener_from_std ... ok
+test unix_listener_register ... ok
+test unix_listener_reregister ... ok
+test unix_listener_smoke ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/unix_pipe.rs (/home/researcher-alpha/.hermes/cache/scratch/frontier0060/mio-a-target/debug/deps/unix_pipe-4a5d1193a9d0a9df)
+
+running 5 tests
+test event_when_sender_is_dropped ... ok
+test smoke ... ok
+test event_when_receiver_is_dropped ... ok
+test nonblocking_child_process_io ... ok
+test from_child_process_io ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/unix_stream.rs (/home/researcher-alpha/.hermes/cache/scratch/frontier0060/mio-a-target/debug/deps/unix_stream-bbe758f3b014ab94)
+
+running 14 tests
+test unix_stream_connect_addr ... ok
+test unix_stream_connect ... ok
+test unix_stream_from_std ... ok
+test unix_stream_pair ... ok
+test unix_stream_peer_addr ... ok
+test unix_stream_send_and_sync ... ok
+test unix_stream_reregister ... ok
+test unix_stream_shutdown_both ... ok
+test unix_stream_shutdown_listener_write ... ok
+test unix_stream_shutdown_read ... ok
+test unix_stream_shutdown_write ... ok
+test unix_stream_smoke ... ok
+test unix_stream_deregister ... ok
+test unix_stream_register ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/waker.rs (/home/researcher-alpha/.hermes/cache/scratch/frontier0060/mio-a-target/debug/deps/waker-76805e8bee245f50)
+
+running 7 tests
+test is_send_and_sync ... ok
+test waker ... ok
+test using_multiple_wakers_panics_different_cloned_registries - should panic ... ok
+test using_multiple_wakers_panics - should panic ... ok
+test waker_multiple_wakeups_same_thread ... ok
+test waker_multiple_wakeups_different_thread ... ok
+test waker_wakeup_different_thread ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/win_named_pipe.rs (/home/researcher-alpha/.hermes/cache/scratch/frontier0060/mio-a-target/debug/deps/win_named_pipe-83ba350b03d22531)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mio
+
+running 45 tests
+test src/event/events.rs - event::events::Events::capacity (line 100) ... ok
+test src/event/events.rs - event::events::Events (line 20) ... ok
+test src/event/events.rs - event::events::Events::is_empty (line 114) ... ok
+test src/event/events.rs - event::events::Events::clear (line 164) ... ok
+test src/event/source.rs - event::source::Source (line 41) ... ok
+test src/event/events.rs - event::events::Events::with_capacity (line 86) ... ok
+test src/event/events.rs - event::events::Iter (line 55) ... ok
+test src/event/events.rs - event::events::Events::iter (line 128) ... ok
+test src/interest.rs - interest::Interest::add (line 59) ... ok
+test src/interest.rs - interest::Interest::remove (line 76) ... ok
+test src/lib.rs - guide (line 162) ... ok
+test src/lib.rs - guide (line 196) ... ok
+test src/lib.rs - guide (line 234) ... ok
+test src/net/tcp/stream.rs - net::tcp::stream::TcpStream::try_io (line 233) - compile ... ok
+test src/net/tcp/listener.rs - net::tcp::listener::TcpListener (line 30) ... ok
+test src/net/tcp/stream.rs - net::tcp::stream::TcpStream (line 26) ... ok
+test src/net/udp.rs - net::udp::UdpSocket::bind (line 106) ... ok
+test src/net/udp.rs - net::udp::UdpSocket::peek_from (line 270) - compile ... ok
+test src/net/udp.rs - net::udp::UdpSocket (line 34) ... ok
+test src/net/udp.rs - net::udp::UdpSocket::recv_from (line 234) - compile ... ok
+test src/net/udp.rs - net::udp::UdpSocket::broadcast (line 376) ... ok
+test src/net/udp.rs - net::udp::UdpSocket::local_addr (line 147) ... ok
+test src/net/udp.rs - net::udp::UdpSocket::send_to (line 201) - compile ... ok
+test src/net/udp.rs - net::udp::UdpSocket::try_io (line 579) - compile ... ok
+test src/net/udp.rs - net::udp::UdpSocket::peer_addr (line 174) ... ok
+test src/net/udp.rs - net::udp::UdpSocket::set_broadcast (line 344) ... ok
+test src/net/udp.rs - net::udp::UdpSocket::set_ttl (line 459) ... ok
+test src/net/udp.rs - net::udp::UdpSocket::ttl (line 488) ... ok
+test src/net/uds/datagram.rs - net::uds::datagram::UnixDatagram::try_io (line 133) ... ok
+test src/net/uds/stream.rs - net::uds::stream::UnixStream::try_io (line 98) ... ok
+test src/poll.rs - poll::Poll (line 52) ... ok
+test src/poll.rs - poll::Poll::poll (line 387) ... ok
+test src/poll.rs - poll::Poll::new (line 301) ... ok
+test src/poll.rs - poll::Poll (line 148) ... ok
+test src/poll.rs - poll::Registry::register (line 526) ... ok
+test src/sys/unix/pipe.rs - sys::unix::pipe::Receiver::try_io (line 429) ... ok
+test src/poll.rs - poll::Registry::reregister (line 604) ... ok
+test src/poll.rs - poll::Registry::deregister (line 671) ... ok
+test src/sys/unix/pipe.rs - sys::unix::pipe::Sender::try_io (line 244) ... ok
+test src/sys/unix/pipe.rs - sys::unix::pipe::new (line 117) ... ok
+test src/sys/unix/pipe.rs - sys::unix::pipe::new (line 172) ... ok
+test src/sys/unix/sourcefd.rs - sys::unix::sourcefd::SourceFd (line 33) ... ok
+test src/sys/unix/sourcefd.rs - sys::unix::sourcefd::SourceFd (line 61) ... ok
+test src/token.rs - token::Token (line 20) ... ok
+test src/waker.rs - waker::Waker (line 37) ... ok
+
+test result: ok. 45 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.95s
+
+CARGO_TEST_EXIT=0
+2026-12-01T13:51:47Z

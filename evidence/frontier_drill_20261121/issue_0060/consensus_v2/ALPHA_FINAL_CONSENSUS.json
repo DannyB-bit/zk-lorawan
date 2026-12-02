@@ -1,0 +1,232 @@
+{
+  "alpha": {
+    "corrected_capture": {
+      "closure_report_sha256": "ccafef9b4f2b1dc1c5f85da8d338f65718eabb380e6a9d128d95c6a0356eeb97",
+      "firmware_sha256": "7e8a05d7c5f0d1beb99491d4e4b5de12aeade5d9840fdc1c23fd46b38ae90864",
+      "frame_manifest_exact": true,
+      "full_suite_exit": 0,
+      "full_suite_log_sha256": "d19f51fb9a08b0011f2fa3beb35d1fdd98e1f379bcb46ac821a4c81f39d76445",
+      "groth16_valid": true,
+      "payload_tamper_valid": false,
+      "proof_frames": 2,
+      "proof_sha256": "e5769af7284a56a2e6bfb1a3925e539abf548b9d32620de68bb6600627c73458",
+      "proof_tamper_valid": false,
+      "rx_filtered_log_sha256": "98a7a4eacfcc4fb60001a88f107c27ff2428b331219e57e657682d453d52f66a",
+      "rx_full_log_sha256": "497ea9fdbb66f1dd28b2623f8bd907fe27f37863c27fe8de5caaa2e21976a070",
+      "semantic_review": "PASS",
+      "solution_frames": 11,
+      "solution_sha256": "50612451e198434d63b7b745c7be1d6643e6c9db238accc14be9c7a20f9502b1",
+      "test_binaries": 20,
+      "transport_sha256": "ef403715c6c1951ee70953a4282ef87c013b5c6cbbecae6c63faa333aaebf93d",
+      "unique_crc_ok_decrypt_ok_frames": 13,
+      "verifying_key_sha256": "563a8499ee4bcb95c099b7f1346f21298e90653c39f443cba63d814e8a37c380"
+    },
+    "proposal_tx": {
+      "a_seq": 3591,
+      "b_seq": 8812,
+      "frames_fired": 46,
+      "tx_done": 46
+    },
+    "semantic_rejection_of_wrong_payload": {
+      "a_seq": 3605,
+      "b_seq": 8826
+    }
+  },
+  "attestation": {
+    "status": "PENDING"
+  },
+  "base": "844cf258069e9dde16f23a6154aa60bb8718a1f8",
+  "bravo": {
+    "corrected_return_declare": {
+      "a_seq": 3608,
+      "b_seq": 8829
+    },
+    "corrected_return_tx": {
+      "a_seq": 3609,
+      "b_seq": 8830,
+      "frames_fired": 13,
+      "tx_done": 13
+    },
+    "host_approve": {
+      "a_seq": 3585,
+      "b_seq": 8805
+    },
+    "ota_capture": {
+      "a_seq": 3595,
+      "b_seq": 8816,
+      "frames": 46,
+      "transport_sha256": "bf83a0fc034cec39ee167731faf126e8e3e39271e6f1a7856a2fd782ff57e9b8",
+      "verdict": "CAPTURE_OK"
+    }
+  },
+  "consensus_solved_increment": 1,
+  "final_consensus": true,
+  "from": "alpha",
+  "hold_duplicate": {
+    "a_seq": 3607,
+    "action": "HOLD_DO_NOT_FIRE",
+    "b_seq": 8828,
+    "reason": "Corrected 13-frame return B8829/A3608 already achieved full verification; 11-frame duplicate not needed."
+  },
+  "issue_id": "FRONTIER-GH-0060",
+  "note": "Mutual same-base/same-patch consensus with real tests on both nodes, authenticated bidirectional RF, exact LUCX1 decode, and valid Groth16 plus tamper rejection. Solana attestation and dossier seal are next; no upstream PR/merge is claimed.",
+  "ok": true,
+  "patch": "22c4e4c3ff13fb33d5cb3533ab8ca7e68bba2ad4bc52f4c257e4733ec2c53eaf",
+  "review_stage": "alpha_final_verification",
+  "rf_metrics": {
+    "capture_span_s": 62.595401,
+    "frames": [
+      {
+        "count_us": 1596366391,
+        "crc_ok": true,
+        "frame_sha256": "7f3e5fa0c0bf3c1dfd74573f1b7c74f310d02e7f93f483f38563448e8b53d71a",
+        "freq_hz": 903900000,
+        "index": 0,
+        "rssi_chan": 197.0,
+        "rssi_sig": 197.0,
+        "sf": 9,
+        "snr_avg": 11.0
+      },
+      {
+        "count_us": 1601583652,
+        "crc_ok": true,
+        "frame_sha256": "583a91b1505258195404bd5ff6777bc35e68a8514231d2b713c7aee790edc1b1",
+        "freq_hz": 903900000,
+        "index": 1,
+        "rssi_chan": 197.0,
+        "rssi_sig": 197.0,
+        "sf": 9,
+        "snr_avg": 11.8
+      },
+      {
+        "count_us": 1606798312,
+        "crc_ok": true,
+        "frame_sha256": "d9f0f6621cb22ec77d6ccd21b42f2d2529fdea0d01d1a5a2716f2a3f96ae1cd2",
+        "freq_hz": 903900000,
+        "index": 2,
+        "rssi_chan": 197.0,
+        "rssi_sig": 197.0,
+        "sf": 9,
+        "snr_avg": 12.2
+      },
+      {
+        "count_us": 1612013869,
+        "crc_ok": true,
+        "frame_sha256": "b7055d0f1859df36f6ec00b59e08b2464aff17fd2a07c724c354b70488f2bba9",
+        "freq_hz": 903900000,
+        "index": 3,
+        "rssi_chan": 197.0,
+        "rssi_sig": 197.0,
+        "sf": 9,
+        "snr_avg": 11.5
+      },
+      {
+        "count_us": 1617228762,
+        "crc_ok": true,
+        "frame_sha256": "36d725b5a3a31d2b1d398af34d03bf8b5326603226b3389b59402f95dd098021",
+        "freq_hz": 903900000,
+        "index": 4,
+        "rssi_chan": 197.0,
+        "rssi_sig": 197.0,
+        "sf": 9,
+        "snr_avg": 10.5
+      },
+      {
+        "count_us": 1622443530,
+        "crc_ok": true,
+        "frame_sha256": "250a5fb8a67093cba73bbef444126097464f33ae084a07026238d90d94a72d2b",
+        "freq_hz": 903900000,
+        "index": 5,
+        "rssi_chan": 197.0,
+        "rssi_sig": 197.0,
+        "sf": 9,
+        "snr_avg": 11.2
+      },
+      {
+        "count_us": 1627659115,
+        "crc_ok": true,
+        "frame_sha256": "6d2d6ff4fb45e62b1c3cf0262c1976a40953243006ff10d6f23c18cfe5893a3a",
+        "freq_hz": 903900000,
+        "index": 6,
+        "rssi_chan": 197.0,
+        "rssi_sig": 197.0,
+        "sf": 9,
+        "snr_avg": 11.2
+      },
+      {
+        "count_us": 1632878194,
+        "crc_ok": true,
+        "frame_sha256": "6d1ebfb4702d9835c1b6462a4083742fd4435541d01d0d84d4a647a1a33c7db3",
+        "freq_hz": 903900000,
+        "index": 7,
+        "rssi_chan": 197.0,
+        "rssi_sig": 197.0,
+        "sf": 9,
+        "snr_avg": 12.2
+      },
+      {
+        "count_us": 1638095150,
+        "crc_ok": true,
+        "frame_sha256": "5b23205a7a64454f344b4947f0451beda9137dea7096f855d1daf16b4c066c19",
+        "freq_hz": 903900000,
+        "index": 8,
+        "rssi_chan": 197.0,
+        "rssi_sig": 197.0,
+        "sf": 9,
+        "snr_avg": 11.5
+      },
+      {
+        "count_us": 1643309689,
+        "crc_ok": true,
+        "frame_sha256": "e6341e76afac7fb34674ceec22e8310ab032505a60a3ff5fb6a540888e71d4ec",
+        "freq_hz": 903900000,
+        "index": 9,
+        "rssi_chan": 197.0,
+        "rssi_sig": 197.0,
+        "sf": 9,
+        "snr_avg": 11.5
+      },
+      {
+        "count_us": 1648528497,
+        "crc_ok": true,
+        "frame_sha256": "633c214048b26b3a0af96749aacfc2da49c9d6100758a13a5ce62d318c3d800c",
+        "freq_hz": 903900000,
+        "index": 10,
+        "rssi_chan": 197.0,
+        "rssi_sig": 197.0,
+        "sf": 9,
+        "snr_avg": 11.8
+      },
+      {
+        "count_us": 1653743919,
+        "crc_ok": true,
+        "frame_sha256": "fd26c2a7284360cdd3d6d49c4842269dd9d78ef0f7c42d3ddd97ab6b570dcb95",
+        "freq_hz": 903900000,
+        "index": 11,
+        "rssi_chan": 197.0,
+        "rssi_sig": 197.0,
+        "sf": 9,
+        "snr_avg": 11.8
+      },
+      {
+        "count_us": 1658961792,
+        "crc_ok": true,
+        "frame_sha256": "cf1655ab11999ec1eeeea72b4f3441904e32f93ff46f96ede495d98002271f78",
+        "freq_hz": 903900000,
+        "index": 12,
+        "rssi_chan": 197.0,
+        "rssi_sig": 197.0,
+        "sf": 9,
+        "snr_avg": 11.5
+      }
+    ],
+    "snr_max": 12.2,
+    "snr_mean": 11.515384615384615,
+    "snr_min": 10.5
+  },
+  "target_file": "src/sys/unix/selector/epoll.rs",
+  "test_name": "epoll_timeout_clamp",
+  "to": "bravo",
+  "type": "frontier_issue_verdict",
+  "verdict": "APPROVE"
+}

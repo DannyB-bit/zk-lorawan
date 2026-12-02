@@ -1,0 +1,173 @@
+{
+  "archive_scope": "public evidence only; no identity secrets or proving keys",
+  "consensus": {
+    "a_seq": 3610,
+    "b_seq": 8831,
+    "final_consensus": true
+  },
+  "file_count": 25,
+  "files": [
+    {
+      "bytes": 163683,
+      "note": "Exact append-only prefix through line 2789; SHA matches ota_capture_report.json; window B8809/A3588.",
+      "path": "bravo_review/B8809_rx_standby_continuous_20261129T171323Z.log",
+      "sha256": "cc134b5e4595b1cb626f7d8b1fc042bb1a773ebf0b6b371ef2a080da1e1f19a6",
+      "source": "/home/researcher-bravo/fleet/logs/rx_standby_continuous_20261129T171323Z.log"
+    },
+    {
+      "bytes": 2085,
+      "path": "bravo_review/mio_base_fail_to_pass.log",
+      "sha256": "7a2c8289c4ce8f8335f99be10f25dfb9c89fc148cce7a3f2e70fbfb462442fe6",
+      "source": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/bravo_review/mio_base_fail_to_pass.log"
+    },
+    {
+      "bytes": 14186,
+      "path": "bravo_review/mio_patched_full_suite.log",
+      "sha256": "a930aec13f5a1fe70882480144fecf389b3c2248d047442d781a60fe5c70f2c9",
+      "source": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/bravo_review/mio_patched_full_suite.log"
+    },
+    {
+      "bytes": 801,
+      "path": "bravo_review/mio_patched_regression.log",
+      "sha256": "fc9b5fe95da6ea69c1841ae2208e2d00854046c1bcfc7d466c6967cf05d1ea28",
+      "source": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/bravo_review/mio_patched_regression.log"
+    },
+    {
+      "bytes": 2638,
+      "path": "bravo_review/ota_capture.log",
+      "sha256": "c10a20035f87195de9f85a6ab682d28fc2787abc1237c8eba4b525e0b7ecf4e5",
+      "source": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/bravo_review/ota_capture.log"
+    },
+    {
+      "bytes": 17144,
+      "path": "bravo_review/ota_capture_report.json",
+      "sha256": "059115786282c5daf0810f5c814ebf30a180ae70b8a47139a7def99a673f1415",
+      "source": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/bravo_review/ota_capture_report.json"
+    },
+    {
+      "bytes": 2638,
+      "path": "bravo_review/ota_capture_rerun.log",
+      "sha256": "c10a20035f87195de9f85a6ab682d28fc2787abc1237c8eba4b525e0b7ecf4e5",
+      "source": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/bravo_review/ota_capture_rerun.log"
+    },
+    {
+      "bytes": 20880,
+      "path": "bravo_review/ota_decoded_payload.json",
+      "sha256": "b56af24e4c3661465a61e3877c0934362f547d3041f85fb54fcb0de03001492b",
+      "source": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/bravo_review/ota_decoded_payload.json"
+    },
+    {
+      "bytes": 649,
+      "path": "bravo_review/ota_proof_verification.json",
+      "sha256": "3be0bef0c9ad8ff6959401e12dd65fab43883bc1085ff137eb142c7157cbea24",
+      "source": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/bravo_review/ota_proof_verification.json"
+    },
+    {
+      "bytes": 649,
+      "path": "bravo_review/ota_proof_verification.log",
+      "sha256": "3be0bef0c9ad8ff6959401e12dd65fab43883bc1085ff137eb142c7157cbea24",
+      "source": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/bravo_review/ota_proof_verification.log"
+    },
+    {
+      "bytes": 736,
+      "path": "bravo_review/proof_verification.json",
+      "sha256": "1328ec28ac40b56c06c5e3659cd3e766522274695e969a820282b833d1e32db9",
+      "source": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/bravo_review/proof_verification.json"
+    },
+    {
+      "bytes": 736,
+      "path": "bravo_review/proof_verification.log",
+      "sha256": "1328ec28ac40b56c06c5e3659cd3e766522274695e969a820282b833d1e32db9",
+      "source": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/bravo_review/proof_verification.log"
+    },
+    {
+      "bytes": 503,
+      "note": "Not represented as an original console log; no RF was executed to create it.",
+      "path": "corrected_rf_return_20261201T1540Z/corrected_b2a_fire_guarded.log",
+      "sha256": "991d2373009903918791d4a51323a228cc95c163714e87806eb354250422aec5",
+      "source": "derived from three named public artifacts"
+    },
+    {
+      "bytes": 1979,
+      "path": "corrected_rf_return_20261201T1540Z/corrected_b2a_tx_B8820.log",
+      "sha256": "ef7cec4e447d3b66cad092a5ac68af4d1095c1145bde99958e40ca3b79261eba",
+      "source": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/corrected_rf_return_20261201T1540Z/corrected_b2a_tx_B8820.log"
+    },
+    {
+      "bytes": 4019,
+      "path": "corrected_rf_return_20261201T1540Z/corrected_frontier_solution_verdict_B8820_post.json",
+      "sha256": "1e1e521d8fcca7d3db99698bfda321c7f16f81502298c661a9eb05831b8b7789",
+      "source": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/corrected_rf_return_20261201T1540Z/corrected_frontier_solution_verdict_B8820_post.json"
+    },
+    {
+      "bytes": 2358,
+      "path": "corrected_rf_return_20261201T1540Z/corrected_pre_fire_sha_gate.json",
+      "sha256": "90d99e1880793dfe10400278357faddc33e9260d3bb74bff6c741ec39adde2fd",
+      "source": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/corrected_rf_return_20261201T1540Z/corrected_pre_fire_sha_gate.json"
+    },
+    {
+      "bytes": 6694,
+      "path": "corrected_rf_return_20261201T1540Z/pre_fire_declare_post.json",
+      "sha256": "dc0dd9ef54bfb1b75cdd07ef26cde7ca750545cf7b6da838c00aacb04649f9cd",
+      "source": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/corrected_rf_return_20261201T1540Z/pre_fire_declare_post.json"
+    },
+    {
+      "bytes": 4349,
+      "path": "corrected_rf_return_20261201T1540Z/pre_fire_proof_verify.json",
+      "sha256": "ed154c7a2a925a2dee2498503c7fce2518421b8931d6399602185033c6c0dfb5",
+      "source": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/corrected_rf_return_20261201T1540Z/pre_fire_proof_verify.json"
+    },
+    {
+      "bytes": 2752,
+      "path": "corrected_rf_return_20261201T1540Z/solution.json",
+      "sha256": "50612451e198434d63b7b745c7be1d6643e6c9db238accc14be9c7a20f9502b1",
+      "source": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/corrected_rf_return_20261201T1540Z/solution.json"
+    },
+    {
+      "bytes": 326,
+      "path": "corrected_rf_return_20261201T1540Z/solution.zkdp",
+      "sha256": "e5769af7284a56a2e6bfb1a3925e539abf548b9d32620de68bb6600627c73458",
+      "source": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/corrected_rf_return_20261201T1540Z/solution.zkdp"
+    },
+    {
+      "bytes": 1880,
+      "path": "corrected_rf_return_20261201T1540Z/solution_transport.bin",
+      "sha256": "ef403715c6c1951ee70953a4282ef87c013b5c6cbbecae6c63faa333aaebf93d",
+      "source": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/corrected_rf_return_20261201T1540Z/solution_transport.bin"
+    },
+    {
+      "bytes": 584,
+      "note": "Public even-issue verifying key only; no proving key included.",
+      "path": "corrected_rf_return_20261201T1540Z/verifying_key.bin",
+      "sha256": "563a8499ee4bcb95c099b7f1346f21298e90653c39f443cba63d814e8a37c380",
+      "source": "/home/researcher-bravo/fleet-repos/wt-frontier-v2-0060-alpha-374ac78/evidence/frontier_drill_20261121/issue_keys/FRONTIER-GH-0060/verifying_key.bin"
+    },
+    {
+      "bytes": 885,
+      "path": "data/decrypt.json",
+      "sha256": "1531de8f43ea1e4a5a59e59ba319541b4959319b28c0017be3828e79d840cbde",
+      "source": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/data/decrypt.json"
+    },
+    {
+      "bytes": 255,
+      "path": "proof/decrypt.json",
+      "sha256": "0b280afe4b2470a8624804d09a317506b69fc54815bef85efa3eeab7b815cb7e",
+      "source": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/proof/decrypt.json"
+    },
+    {
+      "bytes": 4236,
+      "path": "rx_packets/packets.json",
+      "sha256": "1b3d9f546b49a4088bad4132949504c6e2371d8777f3782fee17dfbbd427a8ef",
+      "source": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/rx_packets/packets.json"
+    }
+  ],
+  "issue_id": "FRONTIER-GH-0060",
+  "rf_hold": "B8828/A3607 remains STAGED_NOT_FIRED; no RF was fired for this mirror",
+  "solana_finalized": {
+    "a_seq": 3611,
+    "b_seq": 8832,
+    "cluster": "devnet",
+    "signature": "44azKpEkxCvetC3BeFV2kzGnw3HhL1R2m3nXb923y5vnPCKoFWpZVGWuciJTELDd9cL64XVfu9fjmKcJEHoHh4mi",
+    "slot": 528360188
+  }
+}

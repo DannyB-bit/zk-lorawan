@@ -1,0 +1,13 @@
+{
+  "frames": 46,
+  "frame_manifest_exact": true,
+  "transport_reassembled_exact": true,
+  "transport_sha256": "bf83a0fc034cec39ee167731faf126e8e3e39271e6f1a7856a2fd782ff57e9b8",
+  "verifying_key_sha256": "eedb092ffe2212e28da24f61d58403576288781b089800e69d7755e41ebeb4ef",
+  "firmware_sha256": "e162211735267a55e744a20d3a244a80fa6a51ddb6e579fa87c576cf1f3eb8ea",
+  "groth16_valid": true,
+  "payload_tamper_valid": false,
+  "proof_tamper_valid": false,
+  "verifier_root": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/bravo_review/verifier_root",
+  "loader_note": "Committed VK used for verification; a valid proving-key file was supplied only to satisfy the native prover loader. No proof was regenerated."
+}

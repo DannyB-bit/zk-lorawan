@@ -1,0 +1,19 @@
+{
+  "verdict": "ALPHA_INDEPENDENT_RF_CAPTURE_AND_GROTH16_VALID",
+  "issue_id": "FRONTIER-GH-0060",
+  "rx_log": "/home/researcher-alpha/.hermes/cache/scratch/frontier0060/rx_b_to_a_0060_corrected_declared_only.log",
+  "rx_log_sha256": "98a7a4eacfcc4fb60001a88f107c27ff2428b331219e57e657682d453d52f66a",
+  "unique_crc_ok_decrypt_ok_frames": 13,
+  "solution_frames": 11,
+  "proof_frames": 2,
+  "solution_sha256": "50612451e198434d63b7b745c7be1d6643e6c9db238accc14be9c7a20f9502b1",
+  "transport_sha256": "ef403715c6c1951ee70953a4282ef87c013b5c6cbbecae6c63faa333aaebf93d",
+  "proof_sha256": "e5769af7284a56a2e6bfb1a3925e539abf548b9d32620de68bb6600627c73458",
+  "firmware_sha256": "7e8a05d7c5f0d1beb99491d4e4b5de12aeade5d9840fdc1c23fd46b38ae90864",
+  "verifying_key_sha256": "563a8499ee4bcb95c099b7f1346f21298e90653c39f443cba63d814e8a37c380",
+  "groth16_valid": true,
+  "payload_tamper_valid": false,
+  "proof_tamper_valid": false,
+  "frame_manifest_exact": true
+}
+REPORT=/home/researcher-alpha/.hermes/cache/scratch/frontier0060/corrected_capture_verify/ALPHA_INDEPENDENT_CLOSURE.json

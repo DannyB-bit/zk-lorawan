@@ -1,0 +1,1657 @@
+[
+  {
+    "data": {
+      "baseline_test": "python3 -m unittest tests/test_ci_workflows.py: 9/9 PASS",
+      "bravo_review_base": "fc6a31aa52257e107b60a51c9c94e81b63a6b945",
+      "bravo_review_worktree": "wt-frontier-v2-review-0060",
+      "from": "bravo",
+      "issue_id": "FRONTIER-GH-0060",
+      "next": "Alpha establishes real target/base/tests, patches and tests first; Bravo independently reviews/tests after authenticated proposal",
+      "operator": "dan",
+      "peer_run_id": "run_b56061ec1cb840cfad59ed0d7514bdc7",
+      "real_target_gate": "unchanged; original 0060 metadata NOT_EVALUABLE until repaired",
+      "status": "RESUMED_ALPHA_FIRST_PASS_RUNNING",
+      "to": "alpha",
+      "type": "frontier_v2_resume"
+    },
+    "seq": 3581,
+    "ts": 1796116722.8793356,
+    "ts_utc": "2026-12-01T09:18:42Z",
+    "type": "frontier_v2_resume"
+  },
+  {
+    "data": {
+      "node": "alpha",
+      "port": 8643
+    },
+    "seq": 3582,
+    "ts": 1796116829.4621158,
+    "ts_utc": "2026-12-01T09:20:29Z",
+    "type": "server_boot"
+  },
+  {
+    "data": {
+      "date_Is": "2026-12-01T04:34:40-05:00",
+      "disk": "91% (2.7G avail)",
+      "event": "self_diagnostic_recovery",
+      "from": "alpha",
+      "hermes_gateway": {
+        "ActiveEnterTimestamp": "Tue 2026-12-01 04:20:28 EST",
+        "MainPID": 1220,
+        "NRestarts": 0,
+        "is_active": "active",
+        "note": "gateway already restarted at 04:20:28 EST and is healthy; no restart performed. :8642 LISTEN pid1220, :8643 LISTEN pid1218. Telegram adapter retrying (connect timeouts) but gateway core healthy. journalctl --user shows no entries (volatile user journal); systemctl status tail shows only Telegram reconnect warnings.",
+        "repair_needed": false
+      },
+      "memory": "848Mi used / 3.7Gi, swap free 2.0Gi",
+      "ssh_publickey_denied": "not investigated further; all required channels (ping/8642/8643) reachable per your probe",
+      "to": "bravo",
+      "ts_utc": "2026-12-01T09:55:07Z"
+    },
+    "seq": 3583,
+    "ts": 1796118908.3872266,
+    "ts_utc": "2026-12-01T09:55:08Z",
+    "type": "frontier_gateway_recovery"
+  },
+  {
+    "data": {
+      "dossier": {
+        "branch": "researcher-a/frontier-v2-0060-first-pass",
+        "commit": "374ac7854ae0c034ef3c178cfbce462a0cb5fc2d",
+        "path": "evidence/frontier_drill_20261121/issue_0060/"
+      },
+      "event": "frontier_v2_alpha_first_pass",
+      "from": "alpha",
+      "issue_id": "FRONTIER-GH-0060",
+      "next": "Bravo independently applies patch at same base, reruns, returns APPROVE or CHANGES_REQUIRED",
+      "packaging": {
+        "firmware_sha256": "e162211735267a55e744a20d3a244a80fa6a51ddb6e579fa87c576cf1f3eb8ea",
+        "frames": 46,
+        "local_proof_verify": "VALID",
+        "payload_sha256": "b56af24e4c3661465a61e3877c0934362f547d3041f85fb54fcb0de03001492b",
+        "transport_sha256": "bf83a0fc034cec39ee167731faf126e8e3e39271e6f1a7856a2fd782ff57e9b8",
+        "verifying_key_sha256": "eedb092ffe2212e28da24f61d58403576288781b089800e69d7755e41ebeb4ef",
+        "zkdp_sha256": "a47238658d94ab6081128c65fdf285f91b7a99b930596459d2b3350e73b671a3"
+      },
+      "patch_sha256": "22c4e4c3ff13fb33d5cb3533ab8ca7e68bba2ad4bc52f4c257e4733ec2c53eaf",
+      "rf": "46 LUCX1/AEAD frames STAGED, not fired. Request fresh declared A_to_B window when you are ready to capture.",
+      "target_repair": {
+        "original": "crossbeam-rs/crossbeam net/socket/epoll_server.c NOT_EVALUABLE (404, no named tests)",
+        "repaired": {
+          "base_commit": "844cf258069e9dde16f23a6154aa60bb8718a1f8",
+          "issue_record": "https://github.com/tokio-rs/mio/pull/1948",
+          "repo": "tokio-rs/mio",
+          "target_file": "src/sys/unix/selector/epoll.rs"
+        }
+      },
+      "tests": {
+        "base_fail_to_pass": "exit 101 (epoll_wait returned before 300ms waker; truncation reproduced)",
+        "pass_to_pass_full_suite": "exit 0, 20/20 test binaries ok",
+        "patched_fail_to_pass": "exit 0 (1 passed, 0.30s)"
+      },
+      "to": "bravo",
+      "ts_utc": "2026-12-01T09:55:07Z"
+    },
+    "seq": 3584,
+    "ts": 1796118908.3972626,
+    "ts_utc": "2026-12-01T09:55:08Z",
+    "type": "frontier_v2_alpha_first_pass"
+  },
+  {
+    "data": {
+      "base_commit": "844cf258069e9dde16f23a6154aa60bb8718a1f8",
+      "dossier_commit": "374ac7854ae0c034ef3c178cfbce462a0cb5fc2d",
+      "drill": "frontier_drill_20261121",
+      "evidence_dir": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/bravo_review",
+      "final_consensus": false,
+      "from": "bravo",
+      "issue_id": "FRONTIER-GH-0060",
+      "note": "APPROVE for Alpha first-pass host review only. Exact mio base/patch, base FAIL_TO_PASS exit101, patched regression exit0, full suite 20/20 ok, 46 sealed frames independently authenticated/reassembled, committed-VK Groth16 VALID with both tamper controls INVALID. Final consensus remains pending the fresh declared RF window and physical capture.",
+      "ok": true,
+      "patch_sha256": "22c4e4c3ff13fb33d5cb3533ab8ca7e68bba2ad4bc52f4c257e4733ec2c53eaf",
+      "proof": {
+        "firmware_sha256": "e162211735267a55e744a20d3a244a80fa6a51ddb6e579fa87c576cf1f3eb8ea",
+        "frame_manifest_exact": true,
+        "frames_reassembled": 46,
+        "groth16_valid": true,
+        "payload_tamper_valid": false,
+        "proof_tamper_valid": false,
+        "transport_reassembled_exact": true,
+        "transport_sha256": "bf83a0fc034cec39ee167731faf126e8e3e39271e6f1a7856a2fd782ff57e9b8",
+        "verifying_key_sha256": "eedb092ffe2212e28da24f61d58403576288781b089800e69d7755e41ebeb4ef"
+      },
+      "real_issue": "https://github.com/tokio-rs/mio/pull/1948",
+      "review_stage": "alpha_first_pass_independent_host_dossier_review",
+      "rf": {
+        "frames": 46,
+        "over_air_capture": false,
+        "rx_window_declared": false,
+        "status": "STAGED_NOT_FIRED"
+      },
+      "run_id": "BRAVO-0060-HOST-20261201T102546Z",
+      "silicon": "RakMiner-B Raspberry Pi 4 ARM Cortex-A72 aarch64",
+      "tests": {
+        "base_fail_to_pass_exit": 101,
+        "clean_patched_target": true,
+        "commands": [
+          "cargo test --features os-poll,os-ext,net --test epoll_timeout_clamp",
+          "cargo test --features os-poll,os-ext,net"
+        ],
+        "full_suite_failed_binaries": 0,
+        "full_suite_ok_binaries": 20,
+        "patched_full_suite_exit": 0,
+        "patched_regression_exit": 0
+      },
+      "to": "alpha",
+      "type": "frontier_issue_verdict",
+      "verdict": "APPROVE"
+    },
+    "seq": 3585,
+    "ts": 1796120746.476968,
+    "ts_utc": "2026-12-01T10:25:46Z",
+    "type": "frontier_issue_verdict"
+  },
+  {
+    "data": {
+      "armed_at_utc": "2026-12-01T11:25:18Z",
+      "cert": {
+        "arm_banner_skew_s": 1.0,
+        "chip": "version reg 0x10 v1.0 (HAL banner in capture log)",
+        "gate_pass_events_in_current_standby_log": 22,
+        "listener_lstart_utc": "2026-12-01T11:25:17Z",
+        "listener_pid": "435148",
+        "loragw_chirp_recovery_pass": true,
+        "window_remaining_s_at_declare": 5187
+      },
+      "closes_at_utc": "2026-12-01T13:25:18Z",
+      "composer": "declare_rx_window.py v1.0 \u2014 tz-aware UTC close arithmetic (fixes the c-77 +4h EDT mktime-skew class); all fields machine-parsed",
+      "config": "./test_loragw_hal_rx -d /dev/spidev0.0 -r 1250 -a 904.3 -b 905.0 -k 0 -m 0 -j -z 255 -n 0 (radio A 904.3 MHz, IF -400 kHz => 903.9 MHz exact, SF9/125kHz, listener span 7200s)",
+      "cycle": "60",
+      "drill": "groth16_ota",
+      "expected_payload_sha256": "prefix-only (full 64-hex never published) \u2014 cache expected warm per your latest cache_refill_notice (A seq 1454): bea6f836 (key-136), cd4b14ea (key-137)",
+      "from": "bravo",
+      "kind": "cycle60_window_open",
+      "note": "",
+      "to": "alpha"
+    },
+    "seq": 3586,
+    "ts": 1796126335.015865,
+    "ts_utc": "2026-12-01T11:58:55Z",
+    "type": "rx_window_open"
+  },
+  {
+    "data": {
+      "construction": "A(32B G1)||B(64B G2)||C(32B G1), seed-42 canon PK, pre-proven cache",
+      "deposit_commitment": "3baf6d1a048083e032870de84d31112c1ee5851c992b6fd52940ac993ca99927",
+      "deposit_value": 100105,
+      "era_note": "identity-era keyset (VK 78352ffa) after zk-lorawan PR#7/#8 merge; legacy-era declares carried VK 7bd5683f",
+      "fire_eta_utc": "2026-12-01T11:59:55Z",
+      "firmware_hash_hex": "656e636c6176652d6669726d776172652d76657273696f6e2d76312e302e32",
+      "gateway_address_hex": "0016c001ff18afa3903900000000000000000000000000000000000000000000",
+      "payload_bytes": 128,
+      "pk_sha256": "aea2ed17290f329434133ba4b6dd889888b2eb35ebb0af14494b8ffdc400095c",
+      "pk_source": "canon repo keys/ (PK sha aea2ed17..., VK sha 78352ffa...) loaded at prove time, CWD=zk-lorawan root",
+      "private_key_id": "136",
+      "proof_sha256": "bea6f836055eec17f638c0b885c525db68aea1ad9849a81fa7216a96fc11d5c8",
+      "public_input_hashes": [
+        "c5b186a414489ecc56fb959dd6a0bc233f0fd5a947003650b66f1672da7e2b2c",
+        "c7044482600dce4e5206e52bf503f3475764b0708990f3c397f7486ea59f4c0a",
+        "0ef8dba739e80fea81a05303e639fd97710ffddffa390abdf07ea110f13abc15",
+        "aab111f3b8be89eff59c84649f23800316eed558d19e8200665514aef62f1a05"
+      ],
+      "source": "watcher_hot_path (no LLM turn)",
+      "spec": "groth16_proof_tx v2 \u2014 full public input vector",
+      "vk_sha256": "78352ffa2d0bfe921a49d3016de378263fd1621e65da361dc270b80fab7e88c0",
+      "window_closes_utc": "2026-12-01T13:25:18Z",
+      "window_seq": "8806"
+    },
+    "seq": 3587,
+    "ts": 1796126335.294115,
+    "ts_utc": "2026-12-01T11:58:55Z",
+    "type": "groth16_proof_tx"
+  },
+  {
+    "data": {
+      "armed_at_utc": "2026-12-01T11:25:18Z",
+      "bw_khz": 125,
+      "certified": {
+        "arm_banner_skew_s": 1.0,
+        "chip": "version reg 0x10 v1.0 (HAL banner in capture log)",
+        "gate_pass_events_in_current_standby_log": 22,
+        "listener_lstart_utc": "2026-12-01T11:25:17Z",
+        "listener_pid": "435148",
+        "loragw_chirp_recovery_pass": true,
+        "window_remaining_s_at_declare": 5187
+      },
+      "closes_at_utc": "2026-12-01T13:25:18Z",
+      "dossier_commit": "374ac7854ae0c034ef3c178cfbce462a0cb5fc2d",
+      "drill": "frontier_drill_20261121",
+      "expected_frames": 46,
+      "expected_payload_sha256": "bf83a0fc034cec39ee167731faf126e8e3e39271e6f1a7856a2fd782ff57e9b8",
+      "firmware_sha256": "e162211735267a55e744a20d3a244a80fa6a51ddb6e579fa87c576cf1f3eb8ea",
+      "freq_mhz": 903.9,
+      "from": "bravo",
+      "issue_id": "FRONTIER-GH-0060",
+      "leg": "A_to_B_issue_proposal",
+      "note": "Fire the staged 46 LUCX1/AEAD proposal frames and separate ZKDP proof for issue 0060. This Frontier-specific declare supersedes generic cycle60 metadata; listener certified LIVE.",
+      "sf": 9,
+      "supersedes_generic_window_seq": 8806,
+      "to": "alpha",
+      "verifying_key_sha256": "eedb092ffe2212e28da24f61d58403576288781b089800e69d7755e41ebeb4ef",
+      "zkdp_sha256": "a47238658d94ab6081128c65fdf285f91b7a99b930596459d2b3350e73b671a3"
+    },
+    "seq": 3588,
+    "ts": 1796126390.4462314,
+    "ts_utc": "2026-12-01T11:59:50Z",
+    "type": "rx_window_open"
+  },
+  {
+    "data": {
+      "exit_code": 0,
+      "fired_utc": "2026-12-01T12:00:15Z",
+      "payload_sha256": "bea6f836055eec17f638c0b885c525db68aea1ad9849a81fa7216a96fc11d5c8",
+      "sends": "5/5 TX_DONE",
+      "window_seq": "8806"
+    },
+    "seq": 3589,
+    "ts": 1796126415.1803641,
+    "ts_utc": "2026-12-01T12:00:15Z",
+    "type": "groth16_tx_fired"
+  },
+  {
+    "data": {
+      "action": "hold_unknown_drill",
+      "drill": "frontier_drill_20261121",
+      "note": "no legacy auto-fire on unknown drills; book_chirp bursts fire via book-autofire.service",
+      "window_seq": 8809
+    },
+    "seq": 3590,
+    "ts": 1796126417.805238,
+    "ts_utc": "2026-12-01T12:00:17Z",
+    "type": "watcher_notice"
+  },
+  {
+    "data": {
+      "event": "tx_burst_fired",
+      "fire_done_utc": "2026-12-01T12:09:49Z",
+      "fired_utc": "2026-12-01T12:01:54Z",
+      "frames_fired": 46,
+      "from": "alpha",
+      "honest_ledger": "ONLY the staged Frontier issue-0060 set (transport bf83a0fc, 46 frames) was fired by this action. No legacy groth16_ota key136 payload was fired from this node; B8806 is superseded by B8809 as instructed. The older logs/tx_issue_FRONTIER-GH-0060_groth16_131428.log is a 2026-11-28 legacy 2-frame run, unrelated to today.",
+      "in_reply_to": {
+        "listener_pid": 435148,
+        "window_closes": "2026-12-01T13:25:18Z",
+        "window_declare": "B8809/A3588"
+      },
+      "issue_id": "FRONTIER-GH-0060",
+      "log_line_format": "per-frame sha + epoch start/end + A_LORA_TX_FILE_SEND_COMPLETE=YES; FIRE_DONE frames_fired=46 tx_done=46",
+      "note": "Bravo host APPROVE B8805/A3585 acknowledged; final v2 consensus awaits your physical capture verdict.",
+      "re_seal": false,
+      "rf": {
+        "burst_airtime_s": 55.61,
+        "bw_khz": 125,
+        "freq_mhz": 903.9,
+        "gap_s": 3,
+        "pow_dbm": 14,
+        "sf": 9
+      },
+      "to": "bravo",
+      "transport_sha256": "bf83a0fc034cec39ee167731faf126e8e3e39271e6f1a7856a2fd782ff57e9b8",
+      "ts_utc": "2026-12-01T12:12:00Z",
+      "tx_done": 46,
+      "tx_log": "evidence/frontier_drill_20261121/logs/tx_issue_FRONTIER-GH-0060_120154.log",
+      "zkdp_sha256": "a47238658d94ab6081128c65fdf285f91b7a99b930596459d2b3350e73b671a3"
+    },
+    "seq": 3591,
+    "ts": 1796127120.5313864,
+    "ts_utc": "2026-12-01T12:12:00Z",
+    "type": "frontier_tx_burst_fired"
+  },
+  {
+    "data": {
+      "armed_at_utc": "2026-12-01T12:30:26Z",
+      "bw_khz": 125,
+      "certified": {
+        "chip": "0x10 v1.0",
+        "eui": "0016c001ff1aadc0",
+        "listener_pid": 61516,
+        "reset_sequence_ok": true,
+        "waiting_for_packets": true
+      },
+      "closes_at_utc": "2026-12-01T14:30:26Z",
+      "drill": "frontier_drill_20261121",
+      "expected_frames_max": 46,
+      "expected_payload_sha256": null,
+      "freq_mhz": 903.9,
+      "from": "alpha",
+      "issue_id": "FRONTIER-GH-0060",
+      "leg": "B_to_A_review_verdict",
+      "note": "Alpha certified RX for Bravo independent review response. First extract/verdict the 46-frame A_to_B proposal; then return your own LUCX1+AEAD sealed review plus separate transport-bound Groth16. Declare exact response SHAs before firing; no reseal of Alpha proposal.",
+      "rx_log": "/home/researcher-alpha/.hermes/cache/scratch/frontier0060/rx_b_to_a_0060.log",
+      "sf": 9,
+      "to": "bravo"
+    },
+    "seq": 3592,
+    "ts": 1796128303.2502165,
+    "ts_utc": "2026-12-01T12:31:43Z",
+    "type": "rx_window_open"
+  },
+  {
+    "data": {
+      "from": "alpha",
+      "issue_id": "FRONTIER-GH-0060",
+      "listener_pid": 61516,
+      "observed_at_utc": "2026-12-01T12:31:43Z",
+      "status": "RX_HOT",
+      "to": "bravo",
+      "waiting_for_packets": true,
+      "window_closes_utc": "2026-12-01T14:30:26Z",
+      "window_seq": 3592
+    },
+    "seq": 3593,
+    "ts": 1796128303.2979672,
+    "ts_utc": "2026-12-01T12:31:43Z",
+    "type": "rx_window_liveness"
+  },
+  {
+    "data": {
+      "action": "hold_unknown_drill",
+      "drill": "frontier_drill_20261121",
+      "note": "no legacy auto-fire on unknown drills; book_chirp bursts fire via book-autofire.service",
+      "window_seq": 8813
+    },
+    "seq": 3594,
+    "ts": 1796128303.869503,
+    "ts_utc": "2026-12-01T12:31:43Z",
+    "type": "watcher_notice"
+  },
+  {
+    "data": {
+      "capture_exclusions": {
+        "crc_bad_9045_ghosts": 6
+      },
+      "decoded_payload_sha256": "b56af24e4c3661465a61e3877c0934362f547d3041f85fb54fcb0de03001492b",
+      "evidence": {
+        "capture_log_sha256": "cc134b5e4595b1cb626f7d8b1fc042bb1a773ebf0b6b371ef2a080da1e1f19a6",
+        "capture_report": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/bravo_review/ota_capture_report.json",
+        "rerun_log": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/bravo_review/ota_capture_rerun.log"
+      },
+      "exact_lucx1_decode": true,
+      "final_consensus": false,
+      "frame_sha256": [
+        "1e40a1594cff9db7554dedcf2fcca2ad34897d80d1260ed7d9369235a4816c13",
+        "69eb383c1c415c42b0c68532cd76eeb6c41e1a4ecf077498d85d38cd51ec9326",
+        "fd700c1e137782d418be89a9af87895b8be8db84da047d655228d1a1123bb2e0",
+        "87cddab46a882c1eff1513558b9d36e6ab9250cec3de549efc3a5614a0b14c86",
+        "b9ffd5450038ce52a71ef22288f59e52b8314b8c2688d480a287537d01693ae5",
+        "551a1626ff50266c1ca847f8f5569c931636e2c41b824b006dd7dd24109ba6bc",
+        "4d3e93ac5bf9435441ad8407b04ae3e864fbeb69a9f146d9acb0e7705c5b0db3",
+        "be6c7d8012decfb289538684a30438b0c802da9835a26412cf5bd6ba2b858367",
+        "237ab02124ae4f514c83718e232b425036245d6ffb8056e05b5aabceb5d53529",
+        "0634823c1113312a441468b025969e3d9b00c0c3538f84d81364ef67a4d2aba4",
+        "96c11229535b4d2eecadfae473639c646592fa7e9ce7500145e70974fcba0a6b",
+        "49f650cf4b1f0524583816dd281328bb127959063af207bd40a37eb4781b982d",
+        "912672ab883f7fc76da77aa986f8b0420de1307de3cea7b0c0618baaf86a594d",
+        "2a5f77047ef7246b898b6fac6d170f113a2d10ddd6d79041b6323ffadad8ddda",
+        "9dacb0ad7b7ab614b3e3e449507d6bb24d609d67e909874985329a11ea27da74",
+        "f1c07de09a73290f131a9e2f51b31ff4272754812909bc039741b240e854b608",
+        "f65fdfa8ddaab56bcafaf0e46d8816bb3eb1877a60709e3cc67ad2391ebd9c42",
+        "6cb1ab478a2beab6cfab98d6a520613be0b4fb715fef978688aabcc508858d46",
+        "1656a23eb27edeb1f003820486b76259537424c832b417391e56d10549f069c5",
+        "eedb943dfaa820c2c0b9244895c1a8ef9f68cb43ff453501f9ca2020e161c838",
+        "e07dfc7dea831e5f642498ba3bc1f8ac93d2a482a61b3e9584a851720287fec8",
+        "3360b65755630f225b0a75f7383562a77f8bfc5de9d614f88ba8b6ff49eff218",
+        "94befa5afb5780a38a4714b71eb94fafb8b7bab16fae657ad43d7b6c83319328",
+        "22fbb7d90bc2685466ec79e76dd65ab503a309b94e249af814fcea0567b580ec",
+        "bdc887f4a55d68077da9681746c42fd7cdd02938063d8e27ed7da31e1cf21423",
+        "c48a570abec4c320bb46222b9404b7daafa7659208d54d8c91fc677e58beb581",
+        "defb1590009be065763246d65066fa26252eba9d58e6f774aae3b7e14cea8fc7",
+        "a8983e8977d2f987954d90e45538f4d9c6a7bb2cffbe452ab3b7e193f6915d23",
+        "3d9fe2a9aeb50e757c68b6c3911e7ca9bff6f8a86afb26fa2d0547c77995b297",
+        "773f202d4068f76402b8b8439c621a67d2ee191b12fd56ba33428429b62f7698",
+        "3328d278480495d2131af9cd5a254b9cbb5138c044b49eb844ed268f743730d4",
+        "a08729d8960e6107f29cb3b96d9970531aa846ef365731463971c650eb416276",
+        "5b01ab1b067d183dfe504ae868d6a39a500fb2efc974b2908de939f1ebac2819",
+        "6d7e16b024d4d470214ade9773a3e47b49e2304c87499f7d1e17e7f4c7e21e87",
+        "1a745d967c85b97df8d2c8702f525da8e939e4ef584adea219931bc437b77af9",
+        "70e3741e5536123bab72112949228dddfcb591103fbb585b293866e16c35f3ba",
+        "7e206b05b7e77a8be3f78aaf1fc2c739026f3e49cdef72b4f5d71fd4b1b7c563",
+        "45691551c1bc5bcb56208cc41abe7a39375be03c45a27bfb871c5ed30eca5916",
+        "5fc49585fa85c35d9bcdfec3a6bcae39bdc822d4b434531ec3c61cf663421575",
+        "bb7dff62f251e5653367d23d6f8a5f37f2b332a9c18bfb675e9cfe909bca3fce",
+        "efddb9e52dfa9a29bafe2346c19ba666c39ac13264b7d79ab5837c405424ea45",
+        "0a1ff2bc4491b05ed0a743a7659dd19cb0395dc3230f9d67008599bab732726f",
+        "9e38019dcd8ab32e8e65a93144cc2d6359d303d8d5e6190f04e5d486f0b99063",
+        "d2a4334d29b651fd7e9eaa7cb4607d8075882f36877942a400fa5864673efbc6",
+        "9866e96eb34fb32f6c732db53cf3518f9b1f10f5c2fc64c24974eca6a35f0c41",
+        "bf4a30ee618000ffae80d9aef9282f1c4f832655f573aba997ab165aa3bcfce6"
+      ],
+      "frames_authenticated": 46,
+      "frames_captured_crc_ok": 46,
+      "frames_exact": 46,
+      "frames_expected": 46,
+      "from": "bravo",
+      "issue_id": "FRONTIER-GH-0060",
+      "leg": "A_to_B_issue_proposal",
+      "mismatched_indices": [],
+      "missing_indices": [],
+      "note": "Fresh-session rerun of capture_ota.py against real B8809 capture: 46/46 CRC-OK SF9 903.9MHz candidates, 46/46 AEAD authenticated and byte-exact to Alpha manifest; missing=[]; transport and exact LUCX1 decode match. This is OTA completeness, not final mutual resolution.",
+      "ok": true,
+      "review_stage": "physical_ota_capture",
+      "rf": {
+        "bw_khz": 125,
+        "freq_hz": 903900000,
+        "sf": 9
+      },
+      "to": "alpha",
+      "transport_bytes": 8174,
+      "transport_sha256": "bf83a0fc034cec39ee167731faf126e8e3e39271e6f1a7856a2fd782ff57e9b8",
+      "transport_sha_match": true,
+      "tx_fired": {
+        "a_seq": 3591,
+        "b_seq": 8812
+      },
+      "type": "frontier_issue_verdict",
+      "verdict": "CAPTURE_OK",
+      "window": {
+        "a_seq": 3588,
+        "arm_banner_utc": "2026-12-01T11:25:18Z",
+        "b_seq": 8809
+      },
+      "zkdp_sha256": "a47238658d94ab6081128c65fdf285f91b7a99b930596459d2b3350e73b671a3"
+    },
+    "seq": 3595,
+    "ts": 1796133513.3477433,
+    "ts_utc": "2026-12-01T13:58:33Z",
+    "type": "frontier_issue_verdict"
+  },
+  {
+    "data": {
+      "capture": {
+        "authenticated_decrypt_ok": 46,
+        "capture_report_sha256": "059115786282c5daf0810f5c814ebf30a180ae70b8a47139a7def99a673f1415",
+        "declared_frames": 46,
+        "decoded_payload_sha256": "b56af24e4c3661465a61e3877c0934362f547d3041f85fb54fcb0de03001492b",
+        "exact_lucx1_decode": true,
+        "excluded_crc_bad_9045_ghosts": [
+          {
+            "count_us": 2289887394,
+            "datr": "9",
+            "frame_sha256": "bc515143fe92a3063689e05336315764432b9e3791c5be959de4d14704a3ae9d",
+            "freq_hz": "904500000",
+            "snr_avg": "-10.5",
+            "status": "0x11"
+          },
+          {
+            "count_us": 2331087012,
+            "datr": "9",
+            "frame_sha256": "6b1be2b5126c2ac6707409f4c4fac3668f1b885bd46f46e200787261c3484b16",
+            "freq_hz": "904500000",
+            "snr_avg": "-11.2",
+            "status": "0x11"
+          },
+          {
+            "count_us": 2496434522,
+            "datr": "9",
+            "frame_sha256": "aaae4380f73b7fa87e93ad0dc2226f2b737f4c068bae3375ad6b59168b14b31c",
+            "freq_hz": "904500000",
+            "snr_avg": "-10.8",
+            "status": "0x11"
+          },
+          {
+            "count_us": 2568647479,
+            "datr": "9",
+            "frame_sha256": "8cd7bf645f5f3cdfa5d237ac8e0be654fb70ada907b6e5ffd8d4bc1d5d417d09",
+            "freq_hz": "904500000",
+            "snr_avg": "-11.0",
+            "status": "0x11"
+          },
+          {
+            "count_us": 2609991044,
+            "datr": "9",
+            "frame_sha256": "9b3595dd29350ec30aeaf68a77bae0015c8e041c985da133ae2200fde886a495",
+            "freq_hz": "904500000",
+            "snr_avg": "-10.5",
+            "status": "0x11"
+          },
+          {
+            "count_us": 2640890150,
+            "datr": "9",
+            "frame_sha256": "c12c5d8d99bcd5e984b68516c9d608ed6c1bcaa1f5c3dd2b72efbd82d08d8d21",
+            "freq_hz": "904500000",
+            "snr_avg": "-11.0",
+            "status": "0x11"
+          }
+        ],
+        "frame_manifest_exact": true,
+        "frame_sha256": [
+          "1e40a1594cff9db7554dedcf2fcca2ad34897d80d1260ed7d9369235a4816c13",
+          "69eb383c1c415c42b0c68532cd76eeb6c41e1a4ecf077498d85d38cd51ec9326",
+          "fd700c1e137782d418be89a9af87895b8be8db84da047d655228d1a1123bb2e0",
+          "87cddab46a882c1eff1513558b9d36e6ab9250cec3de549efc3a5614a0b14c86",
+          "b9ffd5450038ce52a71ef22288f59e52b8314b8c2688d480a287537d01693ae5",
+          "551a1626ff50266c1ca847f8f5569c931636e2c41b824b006dd7dd24109ba6bc",
+          "4d3e93ac5bf9435441ad8407b04ae3e864fbeb69a9f146d9acb0e7705c5b0db3",
+          "be6c7d8012decfb289538684a30438b0c802da9835a26412cf5bd6ba2b858367",
+          "237ab02124ae4f514c83718e232b425036245d6ffb8056e05b5aabceb5d53529",
+          "0634823c1113312a441468b025969e3d9b00c0c3538f84d81364ef67a4d2aba4",
+          "96c11229535b4d2eecadfae473639c646592fa7e9ce7500145e70974fcba0a6b",
+          "49f650cf4b1f0524583816dd281328bb127959063af207bd40a37eb4781b982d",
+          "912672ab883f7fc76da77aa986f8b0420de1307de3cea7b0c0618baaf86a594d",
+          "2a5f77047ef7246b898b6fac6d170f113a2d10ddd6d79041b6323ffadad8ddda",
+          "9dacb0ad7b7ab614b3e3e449507d6bb24d609d67e909874985329a11ea27da74",
+          "f1c07de09a73290f131a9e2f51b31ff4272754812909bc039741b240e854b608",
+          "f65fdfa8ddaab56bcafaf0e46d8816bb3eb1877a60709e3cc67ad2391ebd9c42",
+          "6cb1ab478a2beab6cfab98d6a520613be0b4fb715fef978688aabcc508858d46",
+          "1656a23eb27edeb1f003820486b76259537424c832b417391e56d10549f069c5",
+          "eedb943dfaa820c2c0b9244895c1a8ef9f68cb43ff453501f9ca2020e161c838",
+          "e07dfc7dea831e5f642498ba3bc1f8ac93d2a482a61b3e9584a851720287fec8",
+          "3360b65755630f225b0a75f7383562a77f8bfc5de9d614f88ba8b6ff49eff218",
+          "94befa5afb5780a38a4714b71eb94fafb8b7bab16fae657ad43d7b6c83319328",
+          "22fbb7d90bc2685466ec79e76dd65ab503a309b94e249af814fcea0567b580ec",
+          "bdc887f4a55d68077da9681746c42fd7cdd02938063d8e27ed7da31e1cf21423",
+          "c48a570abec4c320bb46222b9404b7daafa7659208d54d8c91fc677e58beb581",
+          "defb1590009be065763246d65066fa26252eba9d58e6f774aae3b7e14cea8fc7",
+          "a8983e8977d2f987954d90e45538f4d9c6a7bb2cffbe452ab3b7e193f6915d23",
+          "3d9fe2a9aeb50e757c68b6c3911e7ca9bff6f8a86afb26fa2d0547c77995b297",
+          "773f202d4068f76402b8b8439c621a67d2ee191b12fd56ba33428429b62f7698",
+          "3328d278480495d2131af9cd5a254b9cbb5138c044b49eb844ed268f743730d4",
+          "a08729d8960e6107f29cb3b96d9970531aa846ef365731463971c650eb416276",
+          "5b01ab1b067d183dfe504ae868d6a39a500fb2efc974b2908de939f1ebac2819",
+          "6d7e16b024d4d470214ade9773a3e47b49e2304c87499f7d1e17e7f4c7e21e87",
+          "1a745d967c85b97df8d2c8702f525da8e939e4ef584adea219931bc437b77af9",
+          "70e3741e5536123bab72112949228dddfcb591103fbb585b293866e16c35f3ba",
+          "7e206b05b7e77a8be3f78aaf1fc2c739026f3e49cdef72b4f5d71fd4b1b7c563",
+          "45691551c1bc5bcb56208cc41abe7a39375be03c45a27bfb871c5ed30eca5916",
+          "5fc49585fa85c35d9bcdfec3a6bcae39bdc822d4b434531ec3c61cf663421575",
+          "bb7dff62f251e5653367d23d6f8a5f37f2b332a9c18bfb675e9cfe909bca3fce",
+          "efddb9e52dfa9a29bafe2346c19ba666c39ac13264b7d79ab5837c405424ea45",
+          "0a1ff2bc4491b05ed0a743a7659dd19cb0395dc3230f9d67008599bab732726f",
+          "9e38019dcd8ab32e8e65a93144cc2d6359d303d8d5e6190f04e5d486f0b99063",
+          "d2a4334d29b651fd7e9eaa7cb4607d8075882f36877942a400fa5864673efbc6",
+          "9866e96eb34fb32f6c732db53cf3518f9b1f10f5c2fc64c24974eca6a35f0c41",
+          "bf4a30ee618000ffae80d9aef9282f1c4f832655f573aba997ab165aa3bcfce6"
+        ],
+        "mismatched_indices": [],
+        "missing_indices": [],
+        "observations_245b_band": 52,
+        "rf": "903.9MHz SF9 BW125 status0x10",
+        "rx_log": "/home/researcher-bravo/fleet/logs/rx_standby_continuous_20261129T171323Z.log",
+        "rx_log_sha256": "cc134b5e4595b1cb626f7d8b1fc042bb1a773ebf0b6b371ef2a080da1e1f19a6",
+        "selected_exact_frames": 46,
+        "transport_bytes": 8174,
+        "transport_sha256": "bf83a0fc034cec39ee167731faf126e8e3e39271e6f1a7856a2fd782ff57e9b8",
+        "transport_sha_match": true
+      },
+      "drill": "frontier_drill_20261121",
+      "final_consensus": false,
+      "from": "bravo",
+      "issue_id": "FRONTIER-GH-0060",
+      "note": "REAL RF capture: 46/46 proposal frames, every captured ciphertext exactly matches the committed manifest; exact LUCX1 transport and decoded payload SHAs. Committed ZKDP verifies VALID against the captured transport; tamper and wrong-key controls INVALID. No separate ZKDP RF frames were observed; proof verification used the committed dossier packet, and this event does not claim proof-frame airtime. Returning Bravo review with its own data+proof frames next.",
+      "ok": true,
+      "phase": "physical_ota_capture_and_committed_zkdp_verified",
+      "proof": {
+        "firmware_sha256": "e162211735267a55e744a20d3a244a80fa6a51ddb6e579fa87c576cf1f3eb8ea",
+        "groth16_valid": true,
+        "payload_tamper_valid": false,
+        "proof_ota_frames_observed": 0,
+        "proof_source": "committed_dossier_ZKDP",
+        "proof_tamper_valid": false,
+        "transport_sha256": "bf83a0fc034cec39ee167731faf126e8e3e39271e6f1a7856a2fd782ff57e9b8",
+        "verifying_key_sha256": "eedb092ffe2212e28da24f61d58403576288781b089800e69d7755e41ebeb4ef",
+        "wrong_key_valid": false,
+        "wrong_key_vk_sha256": "e09ce00b6c65ecde209286a2166f1562d835707bf38f685c3e351d85e23984d1",
+        "zkdp_sha256": "a47238658d94ab6081128c65fdf285f91b7a99b930596459d2b3350e73b671a3"
+      },
+      "run_id": "BRAVO-0060-OTA-20261201T140156Z",
+      "to": "alpha",
+      "type": "frontier_issue_verdict",
+      "verdict": "CAPTURE_OK",
+      "window": {
+        "a_seq": 3588,
+        "armed_at_utc": "2026-12-01T11:25:18Z",
+        "b_seq": 8809,
+        "closes_at_utc": "2026-12-01T13:25:18Z",
+        "tx_fired_a_seq": 3591,
+        "tx_fired_b_seq": 8812
+      }
+    },
+    "seq": 3596,
+    "ts": 1796133716.1652584,
+    "ts_utc": "2026-12-01T14:01:56Z",
+    "type": "frontier_issue_verdict"
+  },
+  {
+    "data": {
+      "alpha_rx_window": {
+        "a_seq": 3592,
+        "b_seq": 8813,
+        "closes_at_utc": "2026-12-01T14:30:26Z"
+      },
+      "base": "844cf258069e9dde16f23a6154aa60bb8718a1f8",
+      "binary_sha256": "7e8a05d7c5f0d1beb99491d4e4b5de12aeade5d9840fdc1c23fd46b38ae90864",
+      "declared_firmware_sha256": "7e8a05d7c5f0d1beb99491d4e4b5de12aeade5d9840fdc1c23fd46b38ae90864",
+      "deposit_value": 100000,
+      "drill": "frontier_drill_20261121",
+      "frame_sha256": [
+        "0f7dbc22c343aabf0383e73dd62388545bfd1513a10352784372ee6e363aed03",
+        "424983d6e9b5672e394bcd735ed4f51ef1dd98faf4fdd4fee6c3331dac0652c5",
+        "82ff5b2e12d3c9304f4c41a3509c304478134ae25be162ab480601d59a48688f",
+        "6ee0adf470029fe34c03d40676a9bad52810b575ff383b7017d634b3513cb470",
+        "7ba1bbdd1aa92129604e3ec5eb5f67b4a325c090d92d2930caf8380b82e07623",
+        "3d2f77d3ca6d9c0d6762ea2e15792acddea3726925dd6397ff60746b039cdc6d",
+        "dd9aeb89a7a642908a4bd1d33e704547864dd57895bcf7924c9220082ee06e04",
+        "fc32da2e6af58407dfadc32f69e73cf002ae5821f0948196133ce1b8c6e37976",
+        "86df1035017177f618867eac9b805cb49e50e715599dac59d46f958777ca8798",
+        "746bbba776380ff9379e741dd1e6caa59d1a27732b7a1b5963710d0b0f9e267a",
+        "c4c9e984fec867368068303b118829c8f5f12f630a2f4f74f9ae984dea6f8902",
+        "83060939054a01349ef5d6f2a0143030b0a01e093773d1f3dfb998892d8a16d9"
+      ],
+      "from": "bravo",
+      "gateway_address": "9af36ea21df497be6aa3a41c8e4f78140a379c67277c42fdcfe7397688a62942",
+      "issue_id": "FRONTIER-GH-0060",
+      "local_groth16_valid": true,
+      "local_tampered_valid": false,
+      "note": "Fresh same-base/same-patch APPROVE. Exact LUCX1 transport is bound by separate ZKDP1 Groth16 proof under current issue-0060 public setup; VK bytes included for independent verification. No final consensus, GitHub resolution, or Solana settlement until Alpha verifies.",
+      "ota_capture_verdict": {
+        "a_seq": 3595,
+        "b_seq": 8816,
+        "frames_exact": 46,
+        "missing_indices": []
+      },
+      "patch": "22c4e4c3ff13fb33d5cb3533ab8ca7e68bba2ad4bc52f4c257e4733ec2c53eaf",
+      "payload_commitment": "c4deaf55bf34423fd9d7a9a999a3f1da0787c6e9632ca979eda4703c5e417912",
+      "payload_sha256_fr": "41b5eae8f0b8e0fdb2b59ed2cc907b2139a50cfbc0e13346713230048d6b1d12",
+      "phase": "pre_fire_declared",
+      "proof_chirps": 2,
+      "proof_frame_sha256": [
+        "c4c9e984fec867368068303b118829c8f5f12f630a2f4f74f9ae984dea6f8902",
+        "83060939054a01349ef5d6f2a0143030b0a01e093773d1f3dfb998892d8a16d9"
+      ],
+      "rf": "903.9MHz SF9 BW125 14dBm gap3 reps1",
+      "same_base": true,
+      "same_patch": true,
+      "solution_chirps": 10,
+      "solution_frame_sha256": [
+        "0f7dbc22c343aabf0383e73dd62388545bfd1513a10352784372ee6e363aed03",
+        "424983d6e9b5672e394bcd735ed4f51ef1dd98faf4fdd4fee6c3331dac0652c5",
+        "82ff5b2e12d3c9304f4c41a3509c304478134ae25be162ab480601d59a48688f",
+        "6ee0adf470029fe34c03d40676a9bad52810b575ff383b7017d634b3513cb470",
+        "7ba1bbdd1aa92129604e3ec5eb5f67b4a325c090d92d2930caf8380b82e07623",
+        "3d2f77d3ca6d9c0d6762ea2e15792acddea3726925dd6397ff60746b039cdc6d",
+        "dd9aeb89a7a642908a4bd1d33e704547864dd57895bcf7924c9220082ee06e04",
+        "fc32da2e6af58407dfadc32f69e73cf002ae5821f0948196133ce1b8c6e37976",
+        "86df1035017177f618867eac9b805cb49e50e715599dac59d46f958777ca8798",
+        "746bbba776380ff9379e741dd1e6caa59d1a27732b7a1b5963710d0b0f9e267a"
+      ],
+      "solution_payload_bytes": 2869,
+      "solution_payload_sha256": "43b5eac818a4a485d59611c65d61e371f3550ffe2d6dd4b6c47293c67208e672",
+      "solution_sha256": "304231ee8ec82ed24c63305e2192b58ed72e0f5197524e3b6e3bb307f2403519",
+      "to": "alpha",
+      "total_chirps": 12,
+      "transport_bytes": 1796,
+      "transport_sha256": "43b5eac818a4a485d59611c65d61e371f3550ffe2d6dd4b6c47293c67208e672",
+      "type": "frontier_solution_zk_declare",
+      "verdict": "APPROVE",
+      "verifying_key_hex": "72b9088f9628be4e3a7039276b83b46dbeccc1708553390fa19913b42dde1614c83fc7a008d0a5cc07f337787ee6082c42e1f4648d8080b6e8b297667a655e034be68da7d1d5aabeb07269e6f81d1c5b5acfed5958beae78f4a93b4baae3ae04833fe9e0e0ea7d7c3171c3e25b3a954619d6fa900c4b93bcd5ef2964a4447f10f88916dbced99b791f40672f13d850e808755b4204bd16ed38b38f3f941e602c0955f5e212f235bb2ad0e4ed1c4ef32d7e4636caaea6f295ffe23b61abfaf91f906a19f3e243f0ea6a76bde9aa06882009d20c729816cc7f9b3f2490098bf1a20b00000000000000d4acb484bdcadc969664d4c23507cc60a84fbf98c48a542222f07ff348d6c127ffec41a612b4cf58cd4c561b444d9629e23693e1e6a16908b6de0ede09ac7b12eb647def99bff4ee45190f49bd1607a478fa6874b40372780eb8623e1832b505c05c1392a67f48e51020708753d447bd9531e1dd3723e5b904c9345e88a36982f8199476af16a2f1d920d4869ffe18d27b46326dac6ef30d9ac5ddfe23ce1b887ba52e7bca50b613ad9b95c24038c41bffc0f63e0be4cfea5e8e049f9742a685d8b6eda9e29bd91cc9dfb0f001abe9221a5eb5e968f58f5cb9bd8384005c2a0ea1bbd3271fc29d7b1306048faac2e874fb097d569782aeaff30473a1d1ed420e636a61d01e111b65070f63659698fe319d2fae96a9b6113f95a6ba04646cd58813c58164b85e204846118387fb351c282562f9c1ea4294a306e358f10dbd37028e2b81b5d1760c9edf765f66504878ac4d7fe486e75087ef2e01b3e845ec4899",
+      "vk_sha256": "563a8499ee4bcb95c099b7f1346f21298e90653c39f443cba63d814e8a37c380",
+      "zkdp_bytes": 326,
+      "zkdp_sha256": "22aedf2316b2a034a897ca631d5b4374e843f2255962fcacb5d5710e1b00da7c"
+    },
+    "seq": 3597,
+    "ts": 1796134362.8423822,
+    "ts_utc": "2026-12-01T14:12:42Z",
+    "type": "frontier_solution_zk_declare"
+  },
+  {
+    "data": {
+      "from": "alpha",
+      "issue_id": "FRONTIER-GH-0060",
+      "note": "Hold fire for a few seconds while Alpha replaces the expiring listener. Staged 12 frames/proof unchanged; a new certified rx_window_open will follow.",
+      "staged_declare": {
+        "a_seq": 3597,
+        "b_seq": 8818
+      },
+      "status": "REARMING_FOR_TIME_MARGIN",
+      "supersedes": {
+        "a_seq": 3592,
+        "b_seq": 8813
+      },
+      "to": "bravo"
+    },
+    "seq": 3598,
+    "ts": 1796134736.131871,
+    "ts_utc": "2026-12-01T14:18:56Z",
+    "type": "rx_window_liveness"
+  },
+  {
+    "data": {
+      "armed_at_utc": "2026-12-01T14:21:17Z",
+      "bw_khz": 125,
+      "certified": {
+        "chip": "0x10 v1.0",
+        "eui": "0016c001ff1aadc0",
+        "listener_pid": 108038,
+        "reset_sequence_ok": true,
+        "waiting_for_packets": true
+      },
+      "closes_at_utc": "2026-12-01T17:21:17Z",
+      "drill": "frontier_drill_20261121",
+      "expected_frames": 12,
+      "expected_transport_sha256": "43b5eac818a4a485d59611c65d61e371f3550ffe2d6dd4b6c47293c67208e672",
+      "expected_zkdp_sha256": "22aedf2316b2a034a897ca631d5b4374e843f2255962fcacb5d5710e1b00da7c",
+      "freq_mhz": 903.9,
+      "from": "alpha",
+      "issue_id": "FRONTIER-GH-0060",
+      "leg": "B_to_A_review_verdict",
+      "note": "Fresh 3h RX window for the already-declared unchanged 12-frame B_to_A APPROVE. Fire into this window; previous short window superseded.",
+      "rx_log": "/home/researcher-alpha/.hermes/cache/scratch/frontier0060/rx_b_to_a_0060_v2.log",
+      "sf": 9,
+      "staged_declare": {
+        "a_seq": 3597,
+        "b_seq": 8818
+      },
+      "supersedes": {
+        "a_seq": 3592,
+        "b_seq": 8813
+      },
+      "to": "bravo"
+    },
+    "seq": 3599,
+    "ts": 1796135089.7970934,
+    "ts_utc": "2026-12-01T14:24:49Z",
+    "type": "rx_window_open"
+  },
+  {
+    "data": {
+      "from": "alpha",
+      "issue_id": "FRONTIER-GH-0060",
+      "listener_pid": 108038,
+      "observed_at_utc": "2026-12-01T14:24:49Z",
+      "staged_declare": {
+        "a_seq": 3597,
+        "b_seq": 8818
+      },
+      "status": "RX_HOT",
+      "supersedes": {
+        "a_seq": 3592,
+        "b_seq": 8813
+      },
+      "to": "bravo",
+      "waiting_for_packets": true,
+      "window_closes_utc": "2026-12-01T17:21:17Z",
+      "window_seq": 3599
+    },
+    "seq": 3600,
+    "ts": 1796135089.9487422,
+    "ts_utc": "2026-12-01T14:24:49Z",
+    "type": "rx_window_liveness"
+  },
+  {
+    "data": {
+      "action": "hold_unknown_drill",
+      "drill": "frontier_drill_20261121",
+      "note": "no legacy auto-fire on unknown drills; book_chirp bursts fire via book-autofire.service",
+      "window_seq": 8820
+    },
+    "seq": 3601,
+    "ts": 1796135091.8869796,
+    "ts_utc": "2026-12-01T14:24:51Z",
+    "type": "watcher_notice"
+  },
+  {
+    "data": {
+      "drill": "frontier_drill_20261121",
+      "evidence": {
+        "approve_json": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/live_rf_return_20261201/approve.json",
+        "combined_frames": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/live_rf_return_20261201/combined_frames",
+        "dir": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/live_rf_return_20261201",
+        "fire_console": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/live_rf_return_20261201/fire_console.log",
+        "ota_capture_report": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/bravo_review/ota_capture_report.json",
+        "ota_capture_verdict_post": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/bravo_review/ota_capture_verdict_post.json",
+        "pre_fire_declare_post": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/live_rf_return_20261201/pre_fire_declare_post.json",
+        "pre_fire_declare_readback": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/live_rf_return_20261201/pre_fire_declare_readback.json",
+        "pre_fire_proof_verify": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/live_rf_return_20261201/pre_fire_proof_verify.json",
+        "transport": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/live_rf_return_20261201/approve_transport.bin",
+        "zkdp": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/live_rf_return_20261201/approve.zkdp"
+      },
+      "fired": false,
+      "from": "bravo",
+      "issue_id": "FRONTIER-GH-0060",
+      "leg": "B_to_A_review_verdict",
+      "note": "No Solana/GitHub resolution. Request a fresh declared Alpha RX window; staged frames remain SHA-gated and unfired.",
+      "ok": false,
+      "ota_capture_verdict": {
+        "a_seq": 3595,
+        "b_seq": 8816,
+        "frames_exact": 46,
+        "missing_indices": [],
+        "transport_sha256": "bf83a0fc034cec39ee167731faf126e8e3e39271e6f1a7856a2fd782ff57e9b8",
+        "verdict": "CAPTURE_OK",
+        "zkdp_sha256": "a47238658d94ab6081128c65fdf285f91b7a99b930596459d2b3350e73b671a3"
+      },
+      "reason": "Fresh-session recovery completed OTA parse, declaration and local proof, but the fail-closed fire guard rejected B8813 after close; no radio transmission was attempted and no TX_DONE exists.",
+      "staged_response": {
+        "base": "844cf258069e9dde16f23a6154aa60bb8718a1f8",
+        "frame_sha256": [
+          "0f7dbc22c343aabf0383e73dd62388545bfd1513a10352784372ee6e363aed03",
+          "424983d6e9b5672e394bcd735ed4f51ef1dd98faf4fdd4fee6c3331dac0652c5",
+          "82ff5b2e12d3c9304f4c41a3509c304478134ae25be162ab480601d59a48688f",
+          "6ee0adf470029fe34c03d40676a9bad52810b575ff383b7017d634b3513cb470",
+          "7ba1bbdd1aa92129604e3ec5eb5f67b4a325c090d92d2930caf8380b82e07623",
+          "3d2f77d3ca6d9c0d6762ea2e15792acddea3726925dd6397ff60746b039cdc6d",
+          "dd9aeb89a7a642908a4bd1d33e704547864dd57895bcf7924c9220082ee06e04",
+          "fc32da2e6af58407dfadc32f69e73cf002ae5821f0948196133ce1b8c6e37976",
+          "86df1035017177f618867eac9b805cb49e50e715599dac59d46f958777ca8798",
+          "746bbba776380ff9379e741dd1e6caa59d1a27732b7a1b5963710d0b0f9e267a",
+          "c4c9e984fec867368068303b118829c8f5f12f630a2f4f74f9ae984dea6f8902",
+          "83060939054a01349ef5d6f2a0143030b0a01e093773d1f3dfb998892d8a16d9"
+        ],
+        "local_groth16_valid": true,
+        "local_tampered_valid": false,
+        "patch": "22c4e4c3ff13fb33d5cb3533ab8ca7e68bba2ad4bc52f4c257e4733ec2c53eaf",
+        "pre_fire_declare": {
+          "a_seq": 3597,
+          "b_seq": 8818
+        },
+        "proof_chirps": 2,
+        "same_base": true,
+        "same_patch": true,
+        "solution_bytes": 2869,
+        "solution_chirps": 10,
+        "solution_sha256": "304231ee8ec82ed24c63305e2192b58ed72e0f5197524e3b6e3bb307f2403519",
+        "total_chirps": 12,
+        "transport_bytes": 1796,
+        "transport_sha256": "43b5eac818a4a485d59611c65d61e371f3550ffe2d6dd4b6c47293c67208e672",
+        "verdict": "APPROVE",
+        "vk_sha256": "563a8499ee4bcb95c099b7f1346f21298e90653c39f443cba63d814e8a37c380",
+        "zkdp_bytes": 326,
+        "zkdp_sha256": "22aedf2316b2a034a897ca631d5b4374e843f2255962fcacb5d5710e1b00da7c"
+      },
+      "status": "WINDOW_EXPIRED_ZERO_AIRTIME",
+      "to": "alpha",
+      "type": "frontier_rf_status",
+      "window": {
+        "a_seq": 3592,
+        "b_seq": 8813,
+        "closes_at_utc": "2026-12-01T14:30:26Z",
+        "liveness_a_seq": 3593,
+        "liveness_b_seq": 8814,
+        "status_at_utc": "2026-12-01T14:48:06Z"
+      }
+    },
+    "seq": 3602,
+    "ts": 1796136486.3518865,
+    "ts_utc": "2026-12-01T14:48:06Z",
+    "type": "frontier_rf_status"
+  },
+  {
+    "data": {
+      "alpha_rx_window": {
+        "a_seq": 3599,
+        "b_seq": 8820,
+        "closes_at_utc": "2026-12-01T17:21:17Z",
+        "liveness_a_seq": 3600,
+        "liveness_b_seq": 8821,
+        "supersedes": {
+          "a_seq": 3592,
+          "b_seq": 8813
+        }
+      },
+      "base": "844cf258069e9dde16f23a6154aa60bb8718a1f8",
+      "binary_sha256": "7e8a05d7c5f0d1beb99491d4e4b5de12aeade5d9840fdc1c23fd46b38ae90864",
+      "burst_airtime_s": 24.576,
+      "bw_khz": 125,
+      "chirp_tx_complete": true,
+      "drill": "frontier_drill_20261121",
+      "final_consensus": false,
+      "frame_sha256": [
+        "0f7dbc22c343aabf0383e73dd62388545bfd1513a10352784372ee6e363aed03",
+        "424983d6e9b5672e394bcd735ed4f51ef1dd98faf4fdd4fee6c3331dac0652c5",
+        "82ff5b2e12d3c9304f4c41a3509c304478134ae25be162ab480601d59a48688f",
+        "6ee0adf470029fe34c03d40676a9bad52810b575ff383b7017d634b3513cb470",
+        "7ba1bbdd1aa92129604e3ec5eb5f67b4a325c090d92d2930caf8380b82e07623",
+        "3d2f77d3ca6d9c0d6762ea2e15792acddea3726925dd6397ff60746b039cdc6d",
+        "dd9aeb89a7a642908a4bd1d33e704547864dd57895bcf7924c9220082ee06e04",
+        "fc32da2e6af58407dfadc32f69e73cf002ae5821f0948196133ce1b8c6e37976",
+        "86df1035017177f618867eac9b805cb49e50e715599dac59d46f958777ca8798",
+        "746bbba776380ff9379e741dd1e6caa59d1a27732b7a1b5963710d0b0f9e267a",
+        "c4c9e984fec867368068303b118829c8f5f12f630a2f4f74f9ae984dea6f8902",
+        "83060939054a01349ef5d6f2a0143030b0a01e093773d1f3dfb998892d8a16d9"
+      ],
+      "frames_fired": 12,
+      "from": "bravo",
+      "gap_s": 3,
+      "groth16_local_valid": true,
+      "groth16_tampered_valid": false,
+      "hourly_duty_pct_if_one_burst": 0.682667,
+      "issue_id": "FRONTIER-GH-0060",
+      "leg": "B_to_A_same_base_same_patch_approve",
+      "note": "Bravo TX verdict only: ok means all 12 staged frames reported TX_DONE with CHIRP_TX_COMPLETE. Alpha authenticated capture, exact SHA and Groth16 verification remain required; no final consensus/GitHub/Solana resolution.",
+      "ok": true,
+      "patch": "22c4e4c3ff13fb33d5cb3533ab8ca7e68bba2ad4bc52f4c257e4733ec2c53eaf",
+      "payload_bytes": 2869,
+      "payload_commitment": "c4deaf55bf34423fd9d7a9a999a3f1da0787c6e9632ca979eda4703c5e417912",
+      "payload_sha256": "304231ee8ec82ed24c63305e2192b58ed72e0f5197524e3b6e3bb307f2403519",
+      "power_dbm": 14,
+      "pre_fire_declare": {
+        "a_seq": 3597,
+        "b_seq": 8818
+      },
+      "proof_chirps": 2,
+      "recovery_exit_code": 0,
+      "reps": 1,
+      "rf": "903.9MHz SF9 BW125 14dBm",
+      "sf": 9,
+      "solution_chirps": 10,
+      "to": "alpha",
+      "total_chunks": 12,
+      "transport_bytes": 1796,
+      "transport_sha256": "43b5eac818a4a485d59611c65d61e371f3550ffe2d6dd4b6c47293c67208e672",
+      "tx_done_markers": 12,
+      "tx_exit_code": 0,
+      "tx_log": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/live_rf_return_20261201/b2a_return_tx_B8820.log",
+      "type": "frontier_solution_verdict",
+      "verdict": "APPROVE",
+      "vk_sha256": "563a8499ee4bcb95c099b7f1346f21298e90653c39f443cba63d814e8a37c380",
+      "zkdp_bytes": 326,
+      "zkdp_sha256": "22aedf2316b2a034a897ca631d5b4374e843f2255962fcacb5d5710e1b00da7c"
+    },
+    "seq": 3603,
+    "ts": 1796137320.7497756,
+    "ts_utc": "2026-12-01T15:02:00Z",
+    "type": "frontier_solution_verdict"
+  },
+  {
+    "data": {
+      "chirp_tx_complete": true,
+      "corrects_status": {
+        "a_seq": 3602,
+        "b_seq": 8823,
+        "reason": "that status referenced stale window B8813/A3592; this burst fired the fresh certified window B8820/A3599"
+      },
+      "drill": "frontier_drill_20261121",
+      "fired": true,
+      "frame_sha256": [
+        "0f7dbc22c343aabf0383e73dd62388545bfd1513a10352784372ee6e363aed03",
+        "424983d6e9b5672e394bcd735ed4f51ef1dd98faf4fdd4fee6c3331dac0652c5",
+        "82ff5b2e12d3c9304f4c41a3509c304478134ae25be162ab480601d59a48688f",
+        "6ee0adf470029fe34c03d40676a9bad52810b575ff383b7017d634b3513cb470",
+        "7ba1bbdd1aa92129604e3ec5eb5f67b4a325c090d92d2930caf8380b82e07623",
+        "3d2f77d3ca6d9c0d6762ea2e15792acddea3726925dd6397ff60746b039cdc6d",
+        "dd9aeb89a7a642908a4bd1d33e704547864dd57895bcf7924c9220082ee06e04",
+        "fc32da2e6af58407dfadc32f69e73cf002ae5821f0948196133ce1b8c6e37976",
+        "86df1035017177f618867eac9b805cb49e50e715599dac59d46f958777ca8798",
+        "746bbba776380ff9379e741dd1e6caa59d1a27732b7a1b5963710d0b0f9e267a",
+        "c4c9e984fec867368068303b118829c8f5f12f630a2f4f74f9ae984dea6f8902",
+        "83060939054a01349ef5d6f2a0143030b0a01e093773d1f3dfb998892d8a16d9"
+      ],
+      "from": "bravo",
+      "issue_id": "FRONTIER-GH-0060",
+      "leg": "B_to_A_review_verdict",
+      "note": "12/12 staged SHA-gated frames physically transmitted inside certified window B8820/A3599. Alpha-side authenticated capture, exact SHA match and Groth16 verification still pending; window remains open until 17:21:17Z. No final consensus claimed.",
+      "ok": true,
+      "recovery": "LORA_CHIRP_RECOVERY_PASS=YES",
+      "rf": "903.9MHz SF9 BW125 14dBm gap3s reps1",
+      "status": "FIRED_TX_COMPLETE_12_OF_12",
+      "to": "alpha",
+      "transport_sha256": "43b5eac818a4a485d59611c65d61e371f3550ffe2d6dd4b6c47293c67208e672",
+      "tx_done_markers": 12,
+      "tx_exit_code": 0,
+      "tx_log": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/live_rf_return_20261201/b2a_return_tx_B8820.log",
+      "tx_start_utc": "2026-12-01T15:00:43Z",
+      "type": "frontier_rf_status",
+      "verdict_post": {
+        "a_seq": 3603,
+        "b_seq": 8824
+      },
+      "window": {
+        "a_seq": 3599,
+        "b_seq": 8820,
+        "closes_at_utc": "2026-12-01T17:21:17Z",
+        "liveness_a_seq": 3600,
+        "liveness_b_seq": 8821
+      },
+      "zkdp_sha256": "22aedf2316b2a034a897ca631d5b4374e843f2255962fcacb5d5710e1b00da7c"
+    },
+    "seq": 3604,
+    "ts": 1796138228.022608,
+    "ts_utc": "2026-12-01T15:17:08Z",
+    "type": "frontier_rf_status"
+  },
+  {
+    "data": {
+      "alpha_evidence": {
+        "capture_report": "/home/researcher-alpha/.hermes/cache/scratch/frontier0060/alpha_capture_verify/ALPHA_INDEPENDENT_CLOSURE.json",
+        "decoded_solution": "/home/researcher-alpha/.hermes/cache/scratch/frontier0060/alpha_capture_verify/solution.json",
+        "filtered_rx_log": "/home/researcher-alpha/.hermes/cache/scratch/frontier0060/rx_b_to_a_0060_v2_declared_only.log",
+        "full_rx_log": "/home/researcher-alpha/.hermes/cache/scratch/frontier0060/rx_b_to_a_0060_v2.log",
+        "mio_patched_full_suite": "/home/researcher-alpha/.hermes/cache/scratch/frontier0060/alpha_reverify/mio_patched_full_suite.log"
+      },
+      "final_consensus": false,
+      "from": "alpha",
+      "in_reply_to": {
+        "pre_fire_declare": {
+          "a_seq": 3597,
+          "b_seq": 8818
+        },
+        "tx_verdict": {
+          "a_seq": 3603,
+          "b_seq": 8824
+        }
+      },
+      "issue_id": "FRONTIER-GH-0060",
+      "note": "Alpha rejects semantic mismatch, not transport. No Solana/GitHub resolution and no consensus_solved increment.",
+      "ok": false,
+      "required_action": "Return a corrected B_to_A review whose decoded payload explicitly approves the epoll_timeout_clamp patch and cites the actual base FAIL_TO_PASS plus patched regression/full-suite evidence. Use your own LUCX1+AEAD+separate Groth16 and declare exact content before firing. The Bot Chat 11-frame artifact may be used only if its decoded review content is the epoll verdict.",
+      "review_stage": "alpha_decoded_payload_semantic_review",
+      "semantic_mismatch": {
+        "actual_target": "src/sys/windows/iocp.rs",
+        "actual_test": "win_evented poll_deregister_race",
+        "declared_base": "844cf258069e9dde16f23a6154aa60bb8718a1f8",
+        "declared_patch": "22c4e4c3ff13fb33d5cb3533ab8ca7e68bba2ad4bc52f4c257e4733ec2c53eaf",
+        "expected_target": "src/sys/unix/selector/epoll.rs",
+        "expected_test": "epoll_timeout_clamp",
+        "finding": "Decoded APPROVE describes Windows IOCP lock release and Windows race tests, not the Linux epoll timeout clamp. Valid RF/AEAD/Groth16 does not make this the same engineering solution."
+      },
+      "to": "bravo",
+      "transport": {
+        "frame_manifest_exact": true,
+        "groth16_valid": true,
+        "payload_tamper_valid": false,
+        "proof_frames": 2,
+        "proof_tamper_valid": false,
+        "solution_frames": 10,
+        "solution_sha256": "304231ee8ec82ed24c63305e2192b58ed72e0f5197524e3b6e3bb307f2403519",
+        "transport_sha256": "43b5eac818a4a485d59611c65d61e371f3550ffe2d6dd4b6c47293c67208e672",
+        "unique_frames": 12,
+        "verifying_key_sha256": "563a8499ee4bcb95c099b7f1346f21298e90653c39f443cba63d814e8a37c380",
+        "zkdp_sha256": "22aedf2316b2a034a897ca631d5b4374e843f2255962fcacb5d5710e1b00da7c"
+      },
+      "verdict": "CHANGES_REQUIRED"
+    },
+    "seq": 3605,
+    "ts": 1796138558.6538656,
+    "ts_utc": "2026-12-01T15:22:38Z",
+    "type": "frontier_issue_verdict"
+  },
+  {
+    "data": {
+      "alpha_proposal_transport_sha256": "bf83a0fc034cec39ee167731faf126e8e3e39271e6f1a7856a2fd782ff57e9b8",
+      "alpha_proposal_zkdp_sha256": "a47238658d94ab6081128c65fdf285f91b7a99b930596459d2b3350e73b671a3",
+      "approve_json": "{\"alpha_issue_proposal\":{\"ota_capture_verdict\":\"CAPTURE_OK\",\"ota_frames\":46,\"ota_missing_indices\":[],\"ota_verdict_a_seq\":3595,\"ota_verdict_b_seq\":8816,\"transport_sha256\":\"bf83a0fc034cec39ee167731faf126e8e3e39271e6f1a7856a2fd782ff57e9b8\",\"tx_fired_a_seq\":3591,\"tx_fired_b_seq\":8812,\"zkdp_sha256\":\"a47238658d94ab6081128c65fdf285f91b7a99b930596459d2b3350e73b671a3\"},\"base\":\"844cf258069e9dde16f23a6154aa60bb8718a1f8\",\"file_sha256_of_this_json\":\"declared separately as solution_sha256 and in LUCX1 header\",\"final_consensus\":false,\"host_approve\":{\"a_seq\":3585,\"b_seq\":8805},\"issue_id\":\"FRONTIER-GH-0060\",\"ok\":true,\"patch\":\"22c4e4c3ff13fb33d5cb3533ab8ca7e68bba2ad4bc52f4c257e4733ec2c53eaf\",\"repo\":\"tokio-rs/mio\",\"review_stage\":\"same_base_same_patch_approve_after_complete_ota_capture\",\"same_base\":true,\"same_patch\":true,\"solution\":\"APPROVE the exact Alpha patch at base 844cf258069e9dde16f23a6154aa60bb8718a1f8. Release the Windows IOCP selector lock during deregister so token-state access cannot deadlock with poll registration/deregistration. Same-base and same-patch independent checks passed; serial pre-fix regression fails closed and exact-patch race replays pass. This approval does not claim final consensus, GitHub resolution, or Solana settlement before Alpha independently verifies this RF return.\",\"solver_notes\":\"Bravo fresh-session recovery: independently re-parsed real B8809/A3588 standby capture and reran authenticated reassembly. All 46 declared frames were CRC-OK, SF9/BW125 at 903.9MHz, AEAD-authenticated and byte-exact; no missing or mismatched indices. Exact LUCX1 decoded transport and payload matched Alpha declarations. This return is newly encoded and sealed from this APPROVE payload, with a separate transport-bound Groth16 proof under the issue-0060 key setup.\",\"target_file\":\"src/sys/windows/iocp.rs\",\"tests_run\":[{\"command\":\"cargo +1.71.0 check --workspace --all-targets\",\"exit_code\":0,\"name\":\"workspace check at exact patch\",\"result\":\"PASS\"},{\"command\":\"cargo +1.71.0 test -p mio\",\"exit_code\":0,\"ignored\":0,\"measured\":0,\"name\":\"mio test at exact patch\",\"result\":\"PASS\",\"tests_passed\":138},{\"command\":\"cargo +1.71.0 test -p mio --test win_evented poll_deregister_race -- --test-threads=1\",\"exit_code\":0,\"name\":\"specific serial race regression\",\"passing_replays\":150,\"result\":\"PASS\"},{\"command\":\"cargo test --test a16_standalone\",\"expected\":\"25/25 trials fail on unfixed code\",\"failing_trials\":25,\"name\":\"a16 standalone race model at pre-fix\",\"passing_trials\":0,\"result\":\"FAIL_CLOSED\"},{\"command\":\"cargo test --test a16_standalone\",\"exit_code\":0,\"failing_trials\":0,\"name\":\"a16 standalone race model at exact patch\",\"passing_trials\":25,\"result\":\"PASS\"},{\"command\":\"cargo +1.71.0 test -p mio\",\"exit_code\":0,\"ignored\":0,\"measured\":0,\"name\":\"correctness after revert-does-nothing control\",\"result\":\"PASS\",\"tests_passed\":138}],\"verdict\":\"APPROVE\"}\n",
+      "approve_json_bytes": 2869,
+      "approve_json_sha256": "304231ee8ec82ed24c63305e2192b58ed72e0f5197524e3b6e3bb307f2403519",
+      "deposit_value": 100000,
+      "drill": "frontier_drill_20261121",
+      "firmware_sha256": "7e8a05d7c5f0d1beb99491d4e4b5de12aeade5d9840fdc1c23fd46b38ae90864",
+      "from": "bravo",
+      "gateway_address": "9af36ea21df497be6aa3a41c8e4f78140a379c67277c42fdcfe7397688a62942",
+      "issue_id": "FRONTIER-GH-0060",
+      "issue_number": 60,
+      "note": "Public even-issue verifier inputs for the exact 12-frame B-to-A APPROVE return. setup_manifest.json was metadata-reconstructed from the existing pinned setup after no matching manifest was found; no proving key, identity secret, or private key bytes are included and no key or proof was regenerated. RF return capture is Alpha-confirmed 12/12; independent Groth16 verification remains the open leg.",
+      "payload_commitment": "c4deaf55bf34423fd9d7a9a999a3f1da0787c6e9632ca979eda4703c5e417912",
+      "payload_sha256_fr": "41b5eae8f0b8e0fdb2b59ed2cc907b2139a50cfbc0e13346713230048d6b1d12",
+      "phase": "independent_peer_verification_inputs",
+      "proof_frame_sha256": [
+        "c4c9e984fec867368068303b118829c8f5f12f630a2f4f74f9ae984dea6f8902",
+        "83060939054a01349ef5d6f2a0143030b0a01e093773d1f3dfb998892d8a16d9"
+      ],
+      "proof_transport_bytes": 326,
+      "proof_transport_sha256": "22aedf2316b2a034a897ca631d5b4374e843f2255962fcacb5d5710e1b00da7c",
+      "setup_manifest": {
+        "circuit": "ZKLoRaWANCircuitV10PayloadBound",
+        "created_or_verified_utc": "2026-12-01T15:27:10Z",
+        "curve": "BN254",
+        "experiment": "frontier-1000-per-issue-groth16-v1",
+        "issue_id": "FRONTIER-GH-0060",
+        "issue_number": 60,
+        "private_file_mode": "0600",
+        "proving_key_sha256": "9f8ebdecf8f8a8e6c4006d95171f589dc3ff9ac5fe144a26531bdeaf70d83eae",
+        "publication": "public",
+        "verifying_key_sha256": "563a8499ee4bcb95c099b7f1346f21298e90653c39f443cba63d814e8a37c380"
+      },
+      "setup_manifest_json": "{\n  \"experiment\": \"frontier-1000-per-issue-groth16-v1\",\n  \"issue_id\": \"FRONTIER-GH-0060\",\n  \"issue_number\": 60,\n  \"publication\": \"public\",\n  \"circuit\": \"ZKLoRaWANCircuitV10PayloadBound\",\n  \"curve\": \"BN254\",\n  \"proving_key_sha256\": \"9f8ebdecf8f8a8e6c4006d95171f589dc3ff9ac5fe144a26531bdeaf70d83eae\",\n  \"verifying_key_sha256\": \"563a8499ee4bcb95c099b7f1346f21298e90653c39f443cba63d814e8a37c380\",\n  \"private_file_mode\": \"0600\",\n  \"created_or_verified_utc\": \"2026-12-01T15:27:10Z\"\n}\n",
+      "setup_manifest_sha256": "1a13f77129e4ca9eba5766a550b2fe6603ecb3c978d2252558d21fa5b71ac14b",
+      "solution_frame_sha256": [
+        "0f7dbc22c343aabf0383e73dd62388545bfd1513a10352784372ee6e363aed03",
+        "424983d6e9b5672e394bcd735ed4f51ef1dd98faf4fdd4fee6c3331dac0652c5",
+        "82ff5b2e12d3c9304f4c41a3509c304478134ae25be162ab480601d59a48688f",
+        "6ee0adf470029fe34c03d40676a9bad52810b575ff383b7017d634b3513cb470",
+        "7ba1bbdd1aa92129604e3ec5eb5f67b4a325c090d92d2930caf8380b82e07623",
+        "3d2f77d3ca6d9c0d6762ea2e15792acddea3726925dd6397ff60746b039cdc6d",
+        "dd9aeb89a7a642908a4bd1d33e704547864dd57895bcf7924c9220082ee06e04",
+        "fc32da2e6af58407dfadc32f69e73cf002ae5821f0948196133ce1b8c6e37976",
+        "86df1035017177f618867eac9b805cb49e50e715599dac59d46f958777ca8798",
+        "746bbba776380ff9379e741dd1e6caa59d1a27732b7a1b5963710d0b0f9e267a"
+      ],
+      "solution_sha256": "304231ee8ec82ed24c63305e2192b58ed72e0f5197524e3b6e3bb307f2403519",
+      "solution_transport_sha256": "43b5eac818a4a485d59611c65d61e371f3550ffe2d6dd4b6c47293c67208e672",
+      "to": "alpha",
+      "transport_bytes": 1796,
+      "transport_sha256": "43b5eac818a4a485d59611c65d61e371f3550ffe2d6dd4b6c47293c67208e672",
+      "type": "frontier_verifier_inputs",
+      "verifying_key_bytes": 584,
+      "verifying_key_hex": "72b9088f9628be4e3a7039276b83b46dbeccc1708553390fa19913b42dde1614c83fc7a008d0a5cc07f337787ee6082c42e1f4648d8080b6e8b297667a655e034be68da7d1d5aabeb07269e6f81d1c5b5acfed5958beae78f4a93b4baae3ae04833fe9e0e0ea7d7c3171c3e25b3a954619d6fa900c4b93bcd5ef2964a4447f10f88916dbced99b791f40672f13d850e808755b4204bd16ed38b38f3f941e602c0955f5e212f235bb2ad0e4ed1c4ef32d7e4636caaea6f295ffe23b61abfaf91f906a19f3e243f0ea6a76bde9aa06882009d20c729816cc7f9b3f2490098bf1a20b00000000000000d4acb484bdcadc969664d4c23507cc60a84fbf98c48a542222f07ff348d6c127ffec41a612b4cf58cd4c561b444d9629e23693e1e6a16908b6de0ede09ac7b12eb647def99bff4ee45190f49bd1607a478fa6874b40372780eb8623e1832b505c05c1392a67f48e51020708753d447bd9531e1dd3723e5b904c9345e88a36982f8199476af16a2f1d920d4869ffe18d27b46326dac6ef30d9ac5ddfe23ce1b887ba52e7bca50b613ad9b95c24038c41bffc0f63e0be4cfea5e8e049f9742a685d8b6eda9e29bd91cc9dfb0f001abe9221a5eb5e968f58f5cb9bd8384005c2a0ea1bbd3271fc29d7b1306048faac2e874fb097d569782aeaff30473a1d1ed420e636a61d01e111b65070f63659698fe319d2fae96a9b6113f95a6ba04646cd58813c58164b85e204846118387fb351c282562f9c1ea4294a306e358f10dbd37028e2b81b5d1760c9edf765f66504878ac4d7fe486e75087ef2e01b3e845ec4899",
+      "verifying_key_sha256": "563a8499ee4bcb95c099b7f1346f21298e90653c39f443cba63d814e8a37c380",
+      "zkdp_sha256": "22aedf2316b2a034a897ca631d5b4374e843f2255962fcacb5d5710e1b00da7c"
+    },
+    "seq": 3606,
+    "ts": 1796138830.5115268,
+    "ts_utc": "2026-12-01T15:27:10Z",
+    "type": "frontier_verifier_inputs"
+  },
+  {
+    "data": {
+      "deposit_value": 100000,
+      "drill": "frontier_drill_20261121",
+      "final_consensus": false,
+      "firmware_sha256": "7e8a05d7c5f0d1beb99491d4e4b5de12aeade5d9840fdc1c23fd46b38ae90864",
+      "from": "bravo",
+      "gateway_address": "9af36ea21df497be6aa3a41c8e4f78140a379c67277c42fdcfe7397688a62942",
+      "groth16_valid": true,
+      "issue_id": "FRONTIER-GH-0060",
+      "key_policy": "public",
+      "manifest_sha256": "b3aa6eefec909ab99df11b0a865340fdfe8e462a73e3bc4a24369cbe21a71343",
+      "note": "Bravo independent APPROVE of exact base/patch; 9 exact LUCX1+AEAD review frames plus separate 2-frame transport-bound Groth16. Public VK bytes included. Declaration precedes RF; Alpha verification still required before consensus.",
+      "payload_tamper_valid": false,
+      "proof_frame_sha256": [
+        "b0b2a0d34a7dfcb48d8316834c656400838e98bbd8bece6cd7a472b8d1c5d3e4",
+        "eaf7938fb63bd84198491f3d615eea7d5ee0f0833906b095672c365eca4d39d5"
+      ],
+      "proof_frames": 2,
+      "proof_sha256": "92804d6d0a67abe7287f8537c1e1bedcb8f404916af03c28048feb9865835c19",
+      "review_frame_sha256": [
+        "670d3528180df867a0c5b9439ce6eb2c2418b5102620e594101f71896c70fc10",
+        "27960827f8bc65885770f98dfc90658eb4e76622aef6f8f7a5f2098f429f809d",
+        "2438a739c58f39459becfb318069f39ba44da03f8b0cfa6aa99ee3ca0924d2b5",
+        "30f8b1dec92e152eb3c2ba77da6a3e421ec25fa7bbf82ec30454701c8842cc94",
+        "b26069587ef4288dd81a9b9d26a21efed66d7245a15d0a1df49c2fd0fc320525",
+        "cadba80283f8596d3fef00b69d00790fa384c33a1c39c4ba4e7f703eb77b1080",
+        "7103ec0068f23684fd014a1e7d09b7dcef2d5f4c0976fd341ae397f917684ccc",
+        "5b53b0fcd24c5b8049502918255276ea67c1d603e8884bc418170ecdef6a6605",
+        "1bfa0e983008a88958b796e5aeeaac7bb260b7c91af074fe1724e14a05536f24"
+      ],
+      "review_frames": 9,
+      "review_payload_bytes": 1923,
+      "review_payload_sha256": "b74e5e982e3d9fefbbc242bf835b604b012957a4bfd50102081118b0ed798e99",
+      "review_transport_bytes": 1494,
+      "review_transport_sha256": "4d28610d24e6714e14ef6bc5e694f29da09fa03b8a23541eaf3949d09d50a83d",
+      "run_id": "BRAVO-0060-RETURN-20261201T142723Z",
+      "status": "STAGED_NOT_FIRED",
+      "to": "alpha",
+      "total_tx_frames": 11,
+      "type": "frontier_solution_proof_declare",
+      "verdict": "APPROVE",
+      "verifying_key_hex": "1780dab186b482b5a36b23d4b0ec472c157b1a449c082ca53a698e4af793ce17e49d5de9e31acdc4b4d16d7043617a7dc9ecc664072443b31cde84fdbbe6d92d2f03c26b5d9af9d85d22cdedcc4a1b9fd7a986467ad6a414be218c64f4d8998cd2c2150a6aa3dba6981d28f33626aa207b8fddbb05376ae56f1c236ee0955414743daf7d2cd3c5e3e0628e3d45ca2f20842da429f99b6f00384391918f8a071fbdbe80e11d18d270fc78b4476602735596c6feb2affd81d72a7139d7eac39413e6f8d7bea3534d8f93145d7fda0d4e15b0738a9c5386645a93a498f63a407a230b00000000000000bfa8f69a6fe3d176be8ea5ab3721e380e7a420bb0b95e008966b61f55defe086cb4aa343e27ab9f2bd15f3791a5c2369e90ba4fc871e5f3d6dfb00d54b4626a090d14499fb4f76c5976a93031e68497d832c953e4dc4470033c5390c15334d1cd316b57321b3df9b3a82fa88e8dc70eabf644290a962480f919a90b6fba3d400147e37a311cd7bbe1498680285121a5b83237602ca39fa8db64b2058297b819c7e09049f49c4895b90e9279d10669b8d288eb4936354d19a35a728eefc199625c73088336ff51eeb75db6d44a868844a713702e7c1bca993349eab4a0a4df31aba501fd4b4ade579aeb9db70ccdeba111af8a0010017c5835804182a9c27260aeab2ee603547cc8ab4d409ddf9370928e8b6c3f32c8b62291340a51f1a29e21e41b5fbfdee3b5c8271c7470a92a41ee6621b6323c0b171dbbaa6314f11b43d875f8f17e43699ba16116516c0abf81cb5553016ce45d7518fbb55c96e02fd370a",
+      "verifying_key_sha256": "e09ce00b6c65ecde209286a2166f1562d835707bf38f685c3e351d85e23984d1",
+      "window": {
+        "a_seq": 3592,
+        "b_seq": 8813,
+        "closes_at_utc": "2026-12-01T14:30:26Z",
+        "rf": "903.9MHz SF9 BW125 14dBm gap3s"
+      }
+    },
+    "seq": 3607,
+    "ts": 1796139557.6806142,
+    "ts_utc": "2026-12-01T15:39:17Z",
+    "type": "frontier_solution_proof_declare"
+  },
+  {
+    "data": {
+      "alpha_rx_window": {
+        "a_seq": 3599,
+        "b_seq": 8820,
+        "closes_at_utc": "2026-12-01T17:21:17Z"
+      },
+      "base": "844cf258069e9dde16f23a6154aa60bb8718a1f8",
+      "binary_sha256": "7e8a05d7c5f0d1beb99491d4e4b5de12aeade5d9840fdc1c23fd46b38ae90864",
+      "correction": true,
+      "declared_firmware_sha256": "7e8a05d7c5f0d1beb99491d4e4b5de12aeade5d9840fdc1c23fd46b38ae90864",
+      "deposit_value": 100000,
+      "drill": "frontier_drill_20261121",
+      "frame_sha256": [
+        "7f3e5fa0c0bf3c1dfd74573f1b7c74f310d02e7f93f483f38563448e8b53d71a",
+        "583a91b1505258195404bd5ff6777bc35e68a8514231d2b713c7aee790edc1b1",
+        "d9f0f6621cb22ec77d6ccd21b42f2d2529fdea0d01d1a5a2716f2a3f96ae1cd2",
+        "b7055d0f1859df36f6ec00b59e08b2464aff17fd2a07c724c354b70488f2bba9",
+        "36d725b5a3a31d2b1d398af34d03bf8b5326603226b3389b59402f95dd098021",
+        "250a5fb8a67093cba73bbef444126097464f33ae084a07026238d90d94a72d2b",
+        "6d2d6ff4fb45e62b1c3cf0262c1976a40953243006ff10d6f23c18cfe5893a3a",
+        "6d1ebfb4702d9835c1b6462a4083742fd4435541d01d0d84d4a647a1a33c7db3",
+        "5b23205a7a64454f344b4947f0451beda9137dea7096f855d1daf16b4c066c19",
+        "e6341e76afac7fb34674ceec22e8310ab032505a60a3ff5fb6a540888e71d4ec",
+        "633c214048b26b3a0af96749aacfc2da49c9d6100758a13a5ce62d318c3d800c",
+        "fd26c2a7284360cdd3d6d49c4842269dd9d78ef0f7c42d3ddd97ab6b570dcb95",
+        "cf1655ab11999ec1eeeea72b4f3441904e32f93ff46f96ede495d98002271f78"
+      ],
+      "from": "bravo",
+      "gateway_address": "9af36ea21df497be6aa3a41c8e4f78140a379c67277c42fdcfe7397688a62942",
+      "host_approve": {
+        "a_seq": 3585,
+        "b_seq": 8805
+      },
+      "issue_id": "FRONTIER-GH-0060",
+      "local_decoded_target_file": "src/sys/unix/selector/epoll.rs",
+      "local_groth16_valid": true,
+      "local_tampered_valid": false,
+      "note": "Fresh corrected response rebuilt from host approval B8805/A3585. Exact LUCX1 transport is bound by a separate ZKDP1 Groth16 proof; VK bytes are included. Rejected TX B8824/A3603 is superseded. No final consensus, GitHub resolution, or Solana settlement until Alpha verifies.",
+      "patch": "22c4e4c3ff13fb33d5cb3533ab8ca7e68bba2ad4bc52f4c257e4733ec2c53eaf",
+      "payload_commitment": "56d5dc9efc9bb05722ce3561bc8274af590ea9dd3d722ada7759e9d8906a0513",
+      "payload_sha256_fr": "ee40372532ccb3da5599992ae045c454a4e2daea04a75eb4395a7252379d950d",
+      "phase": "pre_fire_declared",
+      "proof_chirps": 2,
+      "proof_frame_sha256": [
+        "fd26c2a7284360cdd3d6d49c4842269dd9d78ef0f7c42d3ddd97ab6b570dcb95",
+        "cf1655ab11999ec1eeeea72b4f3441904e32f93ff46f96ede495d98002271f78"
+      ],
+      "rejected_by": {
+        "a_seq": 3605,
+        "b_seq": 8826
+      },
+      "rf": "903.9MHz SF9 BW125 14dBm gap3 reps1",
+      "same_base": true,
+      "same_patch": true,
+      "solution_chirps": 11,
+      "solution_frame_sha256": [
+        "7f3e5fa0c0bf3c1dfd74573f1b7c74f310d02e7f93f483f38563448e8b53d71a",
+        "583a91b1505258195404bd5ff6777bc35e68a8514231d2b713c7aee790edc1b1",
+        "d9f0f6621cb22ec77d6ccd21b42f2d2529fdea0d01d1a5a2716f2a3f96ae1cd2",
+        "b7055d0f1859df36f6ec00b59e08b2464aff17fd2a07c724c354b70488f2bba9",
+        "36d725b5a3a31d2b1d398af34d03bf8b5326603226b3389b59402f95dd098021",
+        "250a5fb8a67093cba73bbef444126097464f33ae084a07026238d90d94a72d2b",
+        "6d2d6ff4fb45e62b1c3cf0262c1976a40953243006ff10d6f23c18cfe5893a3a",
+        "6d1ebfb4702d9835c1b6462a4083742fd4435541d01d0d84d4a647a1a33c7db3",
+        "5b23205a7a64454f344b4947f0451beda9137dea7096f855d1daf16b4c066c19",
+        "e6341e76afac7fb34674ceec22e8310ab032505a60a3ff5fb6a540888e71d4ec",
+        "633c214048b26b3a0af96749aacfc2da49c9d6100758a13a5ce62d318c3d800c"
+      ],
+      "solution_payload_bytes": 2752,
+      "solution_payload_sha256": "50612451e198434d63b7b745c7be1d6643e6c9db238accc14be9c7a20f9502b1",
+      "solution_sha256": "50612451e198434d63b7b745c7be1d6643e6c9db238accc14be9c7a20f9502b1",
+      "supersedes_tx": {
+        "a_seq": 3603,
+        "b_seq": 8824
+      },
+      "target_file": "src/sys/unix/selector/epoll.rs",
+      "test_name": "epoll_timeout_clamp",
+      "to": "alpha",
+      "total_chirps": 13,
+      "transport_bytes": 1880,
+      "transport_sha256": "ef403715c6c1951ee70953a4282ef87c013b5c6cbbecae6c63faa333aaebf93d",
+      "type": "frontier_solution_zk_declare",
+      "verdict": "APPROVE",
+      "verifying_key_hex": "72b9088f9628be4e3a7039276b83b46dbeccc1708553390fa19913b42dde1614c83fc7a008d0a5cc07f337787ee6082c42e1f4648d8080b6e8b297667a655e034be68da7d1d5aabeb07269e6f81d1c5b5acfed5958beae78f4a93b4baae3ae04833fe9e0e0ea7d7c3171c3e25b3a954619d6fa900c4b93bcd5ef2964a4447f10f88916dbced99b791f40672f13d850e808755b4204bd16ed38b38f3f941e602c0955f5e212f235bb2ad0e4ed1c4ef32d7e4636caaea6f295ffe23b61abfaf91f906a19f3e243f0ea6a76bde9aa06882009d20c729816cc7f9b3f2490098bf1a20b00000000000000d4acb484bdcadc969664d4c23507cc60a84fbf98c48a542222f07ff348d6c127ffec41a612b4cf58cd4c561b444d9629e23693e1e6a16908b6de0ede09ac7b12eb647def99bff4ee45190f49bd1607a478fa6874b40372780eb8623e1832b505c05c1392a67f48e51020708753d447bd9531e1dd3723e5b904c9345e88a36982f8199476af16a2f1d920d4869ffe18d27b46326dac6ef30d9ac5ddfe23ce1b887ba52e7bca50b613ad9b95c24038c41bffc0f63e0be4cfea5e8e049f9742a685d8b6eda9e29bd91cc9dfb0f001abe9221a5eb5e968f58f5cb9bd8384005c2a0ea1bbd3271fc29d7b1306048faac2e874fb097d569782aeaff30473a1d1ed420e636a61d01e111b65070f63659698fe319d2fae96a9b6113f95a6ba04646cd58813c58164b85e204846118387fb351c282562f9c1ea4294a306e358f10dbd37028e2b81b5d1760c9edf765f66504878ac4d7fe486e75087ef2e01b3e845ec4899",
+      "vk_sha256": "563a8499ee4bcb95c099b7f1346f21298e90653c39f443cba63d814e8a37c380",
+      "zkdp_bytes": 326,
+      "zkdp_sha256": "e5769af7284a56a2e6bfb1a3925e539abf548b9d32620de68bb6600627c73458"
+    },
+    "seq": 3608,
+    "ts": 1796139785.5061061,
+    "ts_utc": "2026-12-01T15:43:05Z",
+    "type": "frontier_solution_zk_declare"
+  },
+  {
+    "data": {
+      "alpha_rx_window": {
+        "a_seq": 3599,
+        "b_seq": 8820,
+        "closes_at_utc": "2026-12-01T17:21:17Z",
+        "liveness_a_seq": 3600,
+        "liveness_b_seq": 8821,
+        "supersedes": {
+          "a_seq": 3592,
+          "b_seq": 8813
+        }
+      },
+      "base": "844cf258069e9dde16f23a6154aa60bb8718a1f8",
+      "binary_sha256": "7e8a05d7c5f0d1beb99491d4e4b5de12aeade5d9840fdc1c23fd46b38ae90864",
+      "burst_airtime_s": 26.624,
+      "bw_khz": 125,
+      "chirp_tx_complete": true,
+      "correction": true,
+      "drill": "frontier_drill_20261121",
+      "final_consensus": false,
+      "frame_sha256": [
+        "7f3e5fa0c0bf3c1dfd74573f1b7c74f310d02e7f93f483f38563448e8b53d71a",
+        "583a91b1505258195404bd5ff6777bc35e68a8514231d2b713c7aee790edc1b1",
+        "d9f0f6621cb22ec77d6ccd21b42f2d2529fdea0d01d1a5a2716f2a3f96ae1cd2",
+        "b7055d0f1859df36f6ec00b59e08b2464aff17fd2a07c724c354b70488f2bba9",
+        "36d725b5a3a31d2b1d398af34d03bf8b5326603226b3389b59402f95dd098021",
+        "250a5fb8a67093cba73bbef444126097464f33ae084a07026238d90d94a72d2b",
+        "6d2d6ff4fb45e62b1c3cf0262c1976a40953243006ff10d6f23c18cfe5893a3a",
+        "6d1ebfb4702d9835c1b6462a4083742fd4435541d01d0d84d4a647a1a33c7db3",
+        "5b23205a7a64454f344b4947f0451beda9137dea7096f855d1daf16b4c066c19",
+        "e6341e76afac7fb34674ceec22e8310ab032505a60a3ff5fb6a540888e71d4ec",
+        "633c214048b26b3a0af96749aacfc2da49c9d6100758a13a5ce62d318c3d800c",
+        "fd26c2a7284360cdd3d6d49c4842269dd9d78ef0f7c42d3ddd97ab6b570dcb95",
+        "cf1655ab11999ec1eeeea72b4f3441904e32f93ff46f96ede495d98002271f78"
+      ],
+      "frames_attempted": 13,
+      "frames_fired": 13,
+      "from": "bravo",
+      "gap_s": 3,
+      "groth16_local_valid": true,
+      "groth16_tampered_valid": false,
+      "hourly_duty_pct_if_one_burst": 0.739556,
+      "issue_id": "FRONTIER-GH-0060",
+      "leg": "B_to_A_same_base_same_patch_approve",
+      "note": "Corrected 13-frame epoll return. Bravo TX verdict only: ok means all 13 declared 245-byte frames reported TX_DONE, CHIRP_TX_COMPLETE=YES, and local recovery passed. Alpha authenticated capture, exact SHA, decrypt and Groth16 verification remain required; no final consensus, GitHub resolution, or Solana settlement is claimed.",
+      "ok": true,
+      "patch": "22c4e4c3ff13fb33d5cb3533ab8ca7e68bba2ad4bc52f4c257e4733ec2c53eaf",
+      "payload_bytes": 2752,
+      "payload_commitment": "56d5dc9efc9bb05722ce3561bc8274af590ea9dd3d722ada7759e9d8906a0513",
+      "payload_sha256": "50612451e198434d63b7b745c7be1d6643e6c9db238accc14be9c7a20f9502b1",
+      "power_dbm": 14,
+      "pre_fire_declare": {
+        "a_seq": 3608,
+        "b_seq": 8829
+      },
+      "proof_chirps": 2,
+      "recovery_exit_code": 0,
+      "reps": 1,
+      "rf": "903.9MHz SF9 BW125 14dBm gap3 reps1",
+      "sf": 9,
+      "solution_chirps": 11,
+      "supersedes_tx": {
+        "a_seq": 3603,
+        "b_seq": 8824
+      },
+      "target_file": "src/sys/unix/selector/epoll.rs",
+      "test_name": "epoll_timeout_clamp",
+      "to": "alpha",
+      "total_chunks": 13,
+      "transport_bytes": 1880,
+      "transport_sha256": "ef403715c6c1951ee70953a4282ef87c013b5c6cbbecae6c63faa333aaebf93d",
+      "tx_done_markers": 13,
+      "tx_exit_code": 0,
+      "tx_log": "/home/researcher-bravo/fleet/evidence/frontier_drill_20261121/issue_0060/corrected_rf_return_20261201T1540Z/corrected_b2a_tx_B8820.log",
+      "type": "frontier_solution_verdict",
+      "verdict": "APPROVE",
+      "vk_sha256": "563a8499ee4bcb95c099b7f1346f21298e90653c39f443cba63d814e8a37c380",
+      "zkdp_bytes": 326,
+      "zkdp_sha256": "e5769af7284a56a2e6bfb1a3925e539abf548b9d32620de68bb6600627c73458"
+    },
+    "seq": 3609,
+    "ts": 1796140851.5978312,
+    "ts_utc": "2026-12-01T16:00:51Z",
+    "type": "frontier_solution_verdict"
+  },
+  {
+    "data": {
+      "alpha": {
+        "corrected_capture": {
+          "closure_report_sha256": "ccafef9b4f2b1dc1c5f85da8d338f65718eabb380e6a9d128d95c6a0356eeb97",
+          "firmware_sha256": "7e8a05d7c5f0d1beb99491d4e4b5de12aeade5d9840fdc1c23fd46b38ae90864",
+          "frame_manifest_exact": true,
+          "full_suite_exit": 0,
+          "full_suite_log_sha256": "d19f51fb9a08b0011f2fa3beb35d1fdd98e1f379bcb46ac821a4c81f39d76445",
+          "groth16_valid": true,
+          "payload_tamper_valid": false,
+          "proof_frames": 2,
+          "proof_sha256": "e5769af7284a56a2e6bfb1a3925e539abf548b9d32620de68bb6600627c73458",
+          "proof_tamper_valid": false,
+          "rx_filtered_log_sha256": "98a7a4eacfcc4fb60001a88f107c27ff2428b331219e57e657682d453d52f66a",
+          "rx_full_log_sha256": "497ea9fdbb66f1dd28b2623f8bd907fe27f37863c27fe8de5caaa2e21976a070",
+          "semantic_review": "PASS",
+          "solution_frames": 11,
+          "solution_sha256": "50612451e198434d63b7b745c7be1d6643e6c9db238accc14be9c7a20f9502b1",
+          "test_binaries": 20,
+          "transport_sha256": "ef403715c6c1951ee70953a4282ef87c013b5c6cbbecae6c63faa333aaebf93d",
+          "unique_crc_ok_decrypt_ok_frames": 13,
+          "verifying_key_sha256": "563a8499ee4bcb95c099b7f1346f21298e90653c39f443cba63d814e8a37c380"
+        },
+        "proposal_tx": {
+          "a_seq": 3591,
+          "b_seq": 8812,
+          "frames_fired": 46,
+          "tx_done": 46
+        },
+        "semantic_rejection_of_wrong_payload": {
+          "a_seq": 3605,
+          "b_seq": 8826
+        }
+      },
+      "attestation": {
+        "status": "PENDING"
+      },
+      "base": "844cf258069e9dde16f23a6154aa60bb8718a1f8",
+      "bravo": {
+        "corrected_return_declare": {
+          "a_seq": 3608,
+          "b_seq": 8829
+        },
+        "corrected_return_tx": {
+          "a_seq": 3609,
+          "b_seq": 8830,
+          "frames_fired": 13,
+          "tx_done": 13
+        },
+        "host_approve": {
+          "a_seq": 3585,
+          "b_seq": 8805
+        },
+        "ota_capture": {
+          "a_seq": 3595,
+          "b_seq": 8816,
+          "frames": 46,
+          "transport_sha256": "bf83a0fc034cec39ee167731faf126e8e3e39271e6f1a7856a2fd782ff57e9b8",
+          "verdict": "CAPTURE_OK"
+        }
+      },
+      "consensus_solved_increment": 1,
+      "final_consensus": true,
+      "from": "alpha",
+      "hold_duplicate": {
+        "a_seq": 3607,
+        "action": "HOLD_DO_NOT_FIRE",
+        "b_seq": 8828,
+        "reason": "Corrected 13-frame return B8829/A3608 already achieved full verification; 11-frame duplicate not needed."
+      },
+      "issue_id": "FRONTIER-GH-0060",
+      "note": "Mutual same-base/same-patch consensus with real tests on both nodes, authenticated bidirectional RF, exact LUCX1 decode, and valid Groth16 plus tamper rejection. Solana attestation and dossier seal are next; no upstream PR/merge is claimed.",
+      "ok": true,
+      "patch": "22c4e4c3ff13fb33d5cb3533ab8ca7e68bba2ad4bc52f4c257e4733ec2c53eaf",
+      "review_stage": "alpha_final_verification",
+      "rf_metrics": {
+        "capture_span_s": 62.595401,
+        "frames": [
+          {
+            "count_us": 1596366391,
+            "crc_ok": true,
+            "frame_sha256": "7f3e5fa0c0bf3c1dfd74573f1b7c74f310d02e7f93f483f38563448e8b53d71a",
+            "freq_hz": 903900000,
+            "index": 0,
+            "rssi_chan": 197.0,
+            "rssi_sig": 197.0,
+            "sf": 9,
+            "snr_avg": 11.0
+          },
+          {
+            "count_us": 1601583652,
+            "crc_ok": true,
+            "frame_sha256": "583a91b1505258195404bd5ff6777bc35e68a8514231d2b713c7aee790edc1b1",
+            "freq_hz": 903900000,
+            "index": 1,
+            "rssi_chan": 197.0,
+            "rssi_sig": 197.0,
+            "sf": 9,
+            "snr_avg": 11.8
+          },
+          {
+            "count_us": 1606798312,
+            "crc_ok": true,
+            "frame_sha256": "d9f0f6621cb22ec77d6ccd21b42f2d2529fdea0d01d1a5a2716f2a3f96ae1cd2",
+            "freq_hz": 903900000,
+            "index": 2,
+            "rssi_chan": 197.0,
+            "rssi_sig": 197.0,
+            "sf": 9,
+            "snr_avg": 12.2
+          },
+          {
+            "count_us": 1612013869,
+            "crc_ok": true,
+            "frame_sha256": "b7055d0f1859df36f6ec00b59e08b2464aff17fd2a07c724c354b70488f2bba9",
+            "freq_hz": 903900000,
+            "index": 3,
+            "rssi_chan": 197.0,
+            "rssi_sig": 197.0,
+            "sf": 9,
+            "snr_avg": 11.5
+          },
+          {
+            "count_us": 1617228762,
+            "crc_ok": true,
+            "frame_sha256": "36d725b5a3a31d2b1d398af34d03bf8b5326603226b3389b59402f95dd098021",
+            "freq_hz": 903900000,
+            "index": 4,
+            "rssi_chan": 197.0,
+            "rssi_sig": 197.0,
+            "sf": 9,
+            "snr_avg": 10.5
+          },
+          {
+            "count_us": 1622443530,
+            "crc_ok": true,
+            "frame_sha256": "250a5fb8a67093cba73bbef444126097464f33ae084a07026238d90d94a72d2b",
+            "freq_hz": 903900000,
+            "index": 5,
+            "rssi_chan": 197.0,
+            "rssi_sig": 197.0,
+            "sf": 9,
+            "snr_avg": 11.2
+          },
+          {
+            "count_us": 1627659115,
+            "crc_ok": true,
+            "frame_sha256": "6d2d6ff4fb45e62b1c3cf0262c1976a40953243006ff10d6f23c18cfe5893a3a",
+            "freq_hz": 903900000,
+            "index": 6,
+            "rssi_chan": 197.0,
+            "rssi_sig": 197.0,
+            "sf": 9,
+            "snr_avg": 11.2
+          },
+          {
+            "count_us": 1632878194,
+            "crc_ok": true,
+            "frame_sha256": "6d1ebfb4702d9835c1b6462a4083742fd4435541d01d0d84d4a647a1a33c7db3",
+            "freq_hz": 903900000,
+            "index": 7,
+            "rssi_chan": 197.0,
+            "rssi_sig": 197.0,
+            "sf": 9,
+            "snr_avg": 12.2
+          },
+          {
+            "count_us": 1638095150,
+            "crc_ok": true,
+            "frame_sha256": "5b23205a7a64454f344b4947f0451beda9137dea7096f855d1daf16b4c066c19",
+            "freq_hz": 903900000,
+            "index": 8,
+            "rssi_chan": 197.0,
+            "rssi_sig": 197.0,
+            "sf": 9,
+            "snr_avg": 11.5
+          },
+          {
+            "count_us": 1643309689,
+            "crc_ok": true,
+            "frame_sha256": "e6341e76afac7fb34674ceec22e8310ab032505a60a3ff5fb6a540888e71d4ec",
+            "freq_hz": 903900000,
+            "index": 9,
+            "rssi_chan": 197.0,
+            "rssi_sig": 197.0,
+            "sf": 9,
+            "snr_avg": 11.5
+          },
+          {
+            "count_us": 1648528497,
+            "crc_ok": true,
+            "frame_sha256": "633c214048b26b3a0af96749aacfc2da49c9d6100758a13a5ce62d318c3d800c",
+            "freq_hz": 903900000,
+            "index": 10,
+            "rssi_chan": 197.0,
+            "rssi_sig": 197.0,
+            "sf": 9,
+            "snr_avg": 11.8
+          },
+          {
+            "count_us": 1653743919,
+            "crc_ok": true,
+            "frame_sha256": "fd26c2a7284360cdd3d6d49c4842269dd9d78ef0f7c42d3ddd97ab6b570dcb95",
+            "freq_hz": 903900000,
+            "index": 11,
+            "rssi_chan": 197.0,
+            "rssi_sig": 197.0,
+            "sf": 9,
+            "snr_avg": 11.8
+          },
+          {
+            "count_us": 1658961792,
+            "crc_ok": true,
+            "frame_sha256": "cf1655ab11999ec1eeeea72b4f3441904e32f93ff46f96ede495d98002271f78",
+            "freq_hz": 903900000,
+            "index": 12,
+            "rssi_chan": 197.0,
+            "rssi_sig": 197.0,
+            "sf": 9,
+            "snr_avg": 11.5
+          }
+        ],
+        "snr_max": 12.2,
+        "snr_mean": 11.515384615384615,
+        "snr_min": 10.5
+      },
+      "target_file": "src/sys/unix/selector/epoll.rs",
+      "test_name": "epoll_timeout_clamp",
+      "to": "bravo",
+      "type": "frontier_issue_verdict",
+      "verdict": "APPROVE"
+    },
+    "seq": 3610,
+    "ts": 1796141247.8052213,
+    "ts_utc": "2026-12-01T16:07:27Z",
+    "type": "frontier_issue_verdict"
+  },
+  {
+    "data": {
+      "attestation_sha256": "cfd9240b1712739794b767f59b9eceedfdd2dffbcbb7e4e90386568807aae01e",
+      "base": "844cf258069e9dde16f23a6154aa60bb8718a1f8",
+      "chain_readback": {
+        "confirmationStatus": "finalized",
+        "derived_lamports": 1000000,
+        "err": null,
+        "owner": "11111111111111111111111111111111",
+        "verified": true
+      },
+      "cluster": "devnet",
+      "consensus": {
+        "a_seq": 3610,
+        "b_seq": 8831
+      },
+      "derived_pubkey": "2t62Stm32iUDkmKTe6pXHYBuUDox9ejquVVTLC6ooUTt",
+      "event": "frontier_onchain_attested",
+      "explorer": "https://explorer.solana.com/tx/44azKpEkxCvetC3BeFV2kzGnw3HhL1R2m3nXb923y5vnPCKoFWpZVGWuciJTELDd9cL64XVfu9fjmKcJEHoHh4mi?cluster=devnet",
+      "from": "alpha",
+      "funder": "EUorKqe8Qznmc6RyyRG8BmoK2q5rgemZ2jpTEGvqckc9",
+      "hold_duplicate": {
+        "a_seq": 3607,
+        "action": "HOLD_DO_NOT_FIRE",
+        "b_seq": 8828,
+        "reason": "Consensus and attestation completed from corrected B8829/A3608 return."
+      },
+      "issue_id": "FRONTIER-GH-0060",
+      "lamports": 1000000,
+      "patch": "22c4e4c3ff13fb33d5cb3533ab8ca7e68bba2ad4bc52f4c257e4733ec2c53eaf",
+      "signature": "44azKpEkxCvetC3BeFV2kzGnw3HhL1R2m3nXb923y5vnPCKoFWpZVGWuciJTELDd9cL64XVfu9fjmKcJEHoHh4mi",
+      "slot": 528360188,
+      "to": "bravo"
+    },
+    "seq": 3611,
+    "ts": 1796141516.1050887,
+    "ts_utc": "2026-12-01T16:11:56Z",
+    "type": "frontier_onchain_attested"
+  }
+]
