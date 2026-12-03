@@ -642,7 +642,7 @@ describe("zk_lorawan", () => {
       .signers([gateway])
       .rpc();
 
-    // === Step 2c: Write Chunk 2 — merkle_proof (10*32=320) + leaf_index (4) = 516 bytes ===
+    // === Step 2c: Write Chunk 2 — merkle_proof (10*32=320) + leaf_index (4) = 324 bytes ===
     const merkleProofBuf = Buffer.concat(merkleProof.map(p => Buffer.from(p)));
     const leafIndexBuf = Buffer.alloc(4);
     leafIndexBuf.writeUInt32LE(leafIndex, 0);

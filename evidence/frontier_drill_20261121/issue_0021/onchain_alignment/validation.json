@@ -11,7 +11,9 @@
     "Set ZK_LORAWAN_REPRODUCIBLE_SETUP=1 in tests/verify_onchain_vk.py expected_vk",
     "Documented all 10 public inputs in native circuit/FFI and corrected ProofContext chunk length comment",
     "Expanded circuit soundness mutation coverage to payload_commitment and payload_sha256_public",
-    "Added issue-#21 regression tests for harness setup, 10-input circuit shape, and 11-point on-chain VK"
+    "Added issue-#21 regression tests for harness setup, 10-input circuit shape, and 11-point on-chain VK",
+    "Made FFI reproducible mode select seed-42 ahead of any persisted VK without overwriting the production key",
+    "Added real seed-42/OsRng VK selection regression and corrected the TypeScript chunk-2 length comment to 324 bytes"
   ],
   "verification": {
     "onchain_vk": {
@@ -24,8 +26,20 @@
       "result": "3 passed in 0.07s"
     },
     "rust_circuit_soundness": {
-      "command": "target/debug/deps/circuit_soundness-b6515bc76226d373 --nocapture --test-threads=1",
-      "result": "6 passed; 0 failed; finished in 30.84s"
+      "command": "cargo test -p zk-lorawan-groth16 --test circuit_soundness -- --nocapture --test-threads=1",
+      "result": "6 passed; 0 failed; finished in 31.09s"
+    },
+    "vk_selection_unit_test": {
+      "command": "cargo test -p zk-lorawan-groth16 --lib -- --nocapture --test-threads=1",
+      "result": "1 passed; 0 failed; finished in 16.15s"
+    },
+    "frontier_and_issue21_pytest": {
+      "command": "python3 -m pytest tests/test_frontier_issue_keys.py tests/test_issue21_onchain_alignment.py -q",
+      "result": "10 passed in 37.79s"
+    },
+    "rust_clippy": {
+      "command": "cargo clippy -p zk-lorawan-groth16 --all-targets --no-deps -- -D warnings",
+      "result": "PASS"
     },
     "initial_strict_check": "FAILED before fix: 15 VK points mismatched because print-vk used OsRng; after fix all 15 match",
     "native_prover": {
@@ -37,7 +51,7 @@
   },
   "limitations": [
     "No new RF transmission fired",
-    "No Solana transaction sent; this patch changes verifier harness/tests/comments only",
+    "No Solana transaction sent; this patch changes native FFI VK selection, tests, evidence, and comments only",
     "Production VK ceremony remains required as documented in the program"
   ],
   "files": [
@@ -46,6 +60,7 @@
     "groth16/tests/circuit_soundness.rs",
     "programs/zk_lorawan/src/lib.rs",
     "tests/verify_onchain_vk.py",
-    "tests/test_issue21_onchain_alignment.py"
+    "tests/test_issue21_onchain_alignment.py",
+    "tests/zk_lorawan.ts"
   ]
 }
