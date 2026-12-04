@@ -1,0 +1,57 @@
+{
+ "issue_id": "FRONTIER-GH-0060",
+ "status": "final_consensus_true",
+ "target": {
+  "real_issue": "https://github.com/tokio-rs/mio/pull/1948",
+  "target_file": "src/sys/unix/selector/epoll.rs",
+  "test_name": "epoll_timeout_clamp"
+ },
+ "base_commit": "844cf258069e9dde16f23a6154aa60bb8718a1f8",
+ "patch_sha256": "22c4e4c3ff13fb33d5cb3533ab8ca7e68bba2ad4bc52f4c257e4733ec2c53eaf",
+ "consensus_chain": [
+  {
+   "seq": 8805,
+   "from": "bravo",
+   "verdict": "APPROVE",
+   "stage": "alpha_first_pass_independent_host_dossier_review"
+  },
+  {
+   "seq": 8816,
+   "from": "bravo",
+   "verdict": "CAPTURE_OK",
+   "stage": "physical_ota_capture",
+   "frames": "46/46 exact"
+  },
+  {
+   "seq": 8817,
+   "from": "bravo",
+   "verdict": "CAPTURE_OK",
+   "stage": "physical_ota_capture_and_committed_zkdp_verified"
+  },
+  {
+   "seq": 8826,
+   "from": "alpha",
+   "verdict": "CHANGES_REQUIRED",
+   "stage": "alpha_decoded_payload_semantic_review"
+  },
+  {
+   "seq": 8831,
+   "from": "alpha",
+   "verdict": "APPROVE",
+   "stage": "alpha_final_verification",
+   "final_consensus": true,
+   "consensus_solved_increment": 1
+  }
+ ],
+ "attestation": {
+  "solana_attestation_sig": "QALc2vvJk4BuumdXiUovVTjNGdL153hvTv2xRTmEXX4x9StxaSBKXwcBq2FhG9WhcehWqwWPwEnek5ub7ED77uY",
+  "slot": 527426364
+ },
+ "transport": {
+  "solution_frames": 10,
+  "proof_frames": 2,
+  "transport_sha256": "43b5eac818a4a485d59611c65d61e371f3550ffe2d6dd4b6c47293c67208e672",
+  "solution_sha256": "304231ee8ec82ed24c63305e2192b58ed72e0f5197524e3b6e3bb307f2403519"
+ },
+ "notes": "v2 consensus law executed: alpha proposed first, bravo captured+verified+reviewed, alpha CHANGES_REQUIRED then final APPROVE. Public-key publication (even law): VK lives in the prover's per-issue key dir; alpha publishes his proposal VK, bravo publishes his solution VK in this PR's follow-up."
+}
