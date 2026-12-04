@@ -1,7 +1,7 @@
 // ============================================================================
 // ZK-LoRaWAN Groth16 Circuit — Hardened Production Circuit
 // ============================================================================
-// Public inputs (9):
+// Public inputs (10):
 //   1. identity_hash        = MiMC(private_key)
 //   2. nullifier_hash       = MiMC(private_key + nonce)
 //   3. attestation_hash     = MiMC(private_key + firmware_hash)
@@ -11,6 +11,7 @@
 //   7. deposit_commitment   = MiMC(identity_hash + deposit_value) [pool drain prevention]
 //   8. firmware_hash_public = firmware hash (on-chain whitelist check)
 //   9. payload_commitment   = MiMC(identity_hash + payload_sha256_as_Fr)
+//  10. payload_sha256_public = SHA-256 of the exact OTA payload as Fr
 //                            [RF IDENTITY-BINDING, Dan's milestone 2026-10-13:
 //                             proves the holder of THIS private key committed to
 //                             THESE exact over-the-air payload bytes — closes the

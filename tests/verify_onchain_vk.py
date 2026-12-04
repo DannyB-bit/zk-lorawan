@@ -39,6 +39,9 @@ def release_prover(root: str) -> str:
 
 def expected_vk(root: str) -> dict[str, str]:
     env = os.environ.copy()
+    # The committed on-chain constants are the reproducible development VK.
+    # print-vk must therefore use the same deterministic setup, not OsRng.
+    env["ZK_LORAWAN_REPRODUCIBLE_SETUP"] = "1"
     result = subprocess.run(
         [release_prover(root), "print-vk"],
         cwd=root,

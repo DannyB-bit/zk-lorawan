@@ -639,7 +639,7 @@ pub mod zk_lorawan {
 
     /// Step 2: Write one chunk of proof data into the PDA
     /// chunk_index 0 = proof_a (64) + proof_b (128) = 192 bytes
-    /// chunk_index 1 = proof_c (64) + public_inputs (256) = 320 bytes
+    /// chunk_index 1 = proof_c (64) + public_inputs (10 * 32 = 320) = 384 bytes
     /// chunk_index 2 = merkle_proof (MERKLE_DEPTH*32) + leaf_index (4)
     pub fn write_proof_chunk(
         ctx: Context<WriteProofChunk>,

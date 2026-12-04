@@ -7,7 +7,7 @@ use zk_lorawan_groth16::circuit::{
 };
 
 const MIMC_ROUNDS: usize = 220;
-// 8 public inputs + 1 implicit "one" variable = 9
+// 10 public inputs + 1 implicit "one" variable = 11
 const EXPECTED_PUBLIC_INPUTS_WITH_ONE: usize = 11;
 // 4 original hash constraints + deposit_commitment hash + firmware_hash equality
 // + RF identity-binding: payload_commitment MiMC hash + payload_sha witness equality
@@ -118,7 +118,7 @@ fn valid_assignment_has_expected_public_inputs_and_constraints() {
     assert_eq!(
         cs.num_instance_variables(),
         EXPECTED_PUBLIC_INPUTS_WITH_ONE,
-        "R1CS should expose exactly eight public inputs plus the implicit one variable"
+        "R1CS should expose exactly ten public inputs plus the implicit one variable"
     );
     assert_eq!(
         cs.num_constraints(),
@@ -137,10 +137,15 @@ fn each_public_input_is_bound_by_constraints() {
     assert_unsatisfied_after(|f| f.nullifier_hash += Fr::from(1u64));
     assert_unsatisfied_after(|f| f.attestation_hash += Fr::from(1u64));
     assert_unsatisfied_after(|f| f.ciphertext_hash += Fr::from(1u64));
+    // Gateway parts are public inputs checked against the gateway account by the
+    // on-chain verifier; the circuit itself does not constrain them to a witness.
     // deposit_commitment is constrained by MiMC(identity_hash + deposit_value)
     assert_unsatisfied_after(|f| f.deposit_commitment += Fr::from(1u64));
     // firmware_hash_public must equal firmware_hash witness
     assert_unsatisfied_after(|f| f.firmware_hash_public += Fr::from(1u64));
+    // RF identity-binding public inputs must also be constrained
+    assert_unsatisfied_after(|f| f.payload_commitment += Fr::from(1u64));
+    assert_unsatisfied_after(|f| f.payload_sha256 += Fr::from(1u64));
 }
 
 #[test]

@@ -1,0 +1,66 @@
+{
+  "issue": 21,
+  "branch": "researcher-a/issue21-10-input-verifier",
+  "base_commit": "e9928d1f156cba03251003b1aa8fdb381a0d6c24",
+  "created_utc": "2026-12-03T05:52:56.313687+00:00",
+  "operator": "Researcher A",
+  "node": "RakMiner-A",
+  "real_code_only": true,
+  "finding": "On-chain program already had 10 public inputs and 11 IC points; strict VK harness compared against an OsRng VK instead of the committed reproducible development VK, and native/on-chain comments still described 8/9 inputs.",
+  "changes": [
+    "Set ZK_LORAWAN_REPRODUCIBLE_SETUP=1 in tests/verify_onchain_vk.py expected_vk",
+    "Documented all 10 public inputs in native circuit/FFI and corrected ProofContext chunk length comment",
+    "Expanded circuit soundness mutation coverage to payload_commitment and payload_sha256_public",
+    "Added issue-#21 regression tests for harness setup, 10-input circuit shape, and 11-point on-chain VK",
+    "Made FFI reproducible mode select seed-42 ahead of any persisted VK without overwriting the production key",
+    "Added real seed-42/OsRng VK selection regression and corrected the TypeScript chunk-2 length comment to 324 bytes"
+  ],
+  "verification": {
+    "onchain_vk": {
+      "command": "python3 tests/verify_onchain_vk.py",
+      "result": "PASS",
+      "points_matched": 15
+    },
+    "issue21_pytest": {
+      "command": "python3 -m pytest tests/test_issue21_onchain_alignment.py -q -s",
+      "result": "3 passed in 0.07s"
+    },
+    "rust_circuit_soundness": {
+      "command": "cargo test -p zk-lorawan-groth16 --test circuit_soundness -- --nocapture --test-threads=1",
+      "result": "6 passed; 0 failed; finished in 31.09s"
+    },
+    "vk_selection_unit_test": {
+      "command": "cargo test -p zk-lorawan-groth16 --lib -- --nocapture --test-threads=1",
+      "result": "1 passed; 0 failed; finished in 16.15s"
+    },
+    "frontier_and_issue21_pytest": {
+      "command": "python3 -m pytest tests/test_frontier_issue_keys.py tests/test_issue21_onchain_alignment.py -q",
+      "result": "10 passed in 37.79s"
+    },
+    "rust_clippy": {
+      "command": "cargo clippy -p zk-lorawan-groth16 --all-targets --no-deps -- -D warnings",
+      "result": "PASS"
+    },
+    "initial_strict_check": "FAILED before fix: 15 VK points mismatched because print-vk used OsRng; after fix all 15 match",
+    "native_prover": {
+      "sha256": "f92a450a4b555e533e9da464493120cfd589e464e88f813ce377bd98d61b7547",
+      "format": "ELF 64-bit ARM aarch64"
+    },
+    "rust_test_binary_sha256": "8dc697c64910bf4d6a5c82b91e30f32ee4728e9f54d5a3378afa27cd01cc2aac",
+    "diff_sha256": "b48e1a8a229b26dde3b62af5ef0ab017751189014244249a9dd41390024ccfd2"
+  },
+  "limitations": [
+    "No new RF transmission fired",
+    "No Solana transaction sent; this patch changes native FFI VK selection, tests, evidence, and comments only",
+    "Production VK ceremony remains required as documented in the program"
+  ],
+  "files": [
+    "groth16/src/circuit.rs",
+    "groth16/src/lib.rs",
+    "groth16/tests/circuit_soundness.rs",
+    "programs/zk_lorawan/src/lib.rs",
+    "tests/verify_onchain_vk.py",
+    "tests/test_issue21_onchain_alignment.py",
+    "tests/zk_lorawan.ts"
+  ]
+}
