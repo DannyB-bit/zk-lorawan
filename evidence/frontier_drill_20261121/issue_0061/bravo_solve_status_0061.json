@@ -1,0 +1,32 @@
+{
+ "issue_id": "FRONTIER-GH-0061",
+ "status": "bravo_solved_pending_alpha_independent_verification",
+ "benchmark": {
+  "repo": "python/cpython",
+  "title": "ABA memory hazard in lockless lock-free queue head pointer recycling",
+  "target_file": "lockless_queue.c (synthetic fixture, upstream 404)"
+ },
+ "fixture": {
+  "branch": "bravo/fixture-frontier-gh-0061",
+  "base_commit": "9418c307ee822a8a11a7f520dbc8bb3dfff20fb3",
+  "red": "3/3 ABA_HAZARD_DETECTED; pytest 1 failed (repro) + 1 passed (baseline)"
+ },
+ "solution": {
+  "branch": "bravo/fixture-frontier-gh-0061-solution",
+  "commit": "7239de1a3e002bb5c654fa0f545e3838eeb70e2f",
+  "fix": "64-bit epoch tag on queue head CAS (tagged pointer), ARMv8 LDAXP/STXP 128-bit RMW, no libatomic locks",
+  "green": "5/5+3/3 clean runs; pytest 2/2 passed on Pi 4"
+ },
+ "bus_refs": {
+  "fixture_repaired": [
+   8848,
+   3627
+  ],
+  "bravo_solve_package": [
+   8849,
+   3628
+  ]
+ },
+ "key_policy": "0061 = ODD = PRIVATE per-issue keys; vk_sha256 bfb85a8f9399647b...; no public key publication",
+ "next": "alpha independent apply/review/test on his silicon + proposal+proof over RF; bravo verifies and returns verdict; iterate to same final patch SHA; attestation + joint dossier"
+}
