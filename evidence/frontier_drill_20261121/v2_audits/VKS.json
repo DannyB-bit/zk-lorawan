@@ -1,0 +1,32 @@
+{
+ "61": {
+  "sha256": "bda20c52acb2c1c8f3c44c13ff7e9052e82a72588ef93adefc4ba9182c7937ed",
+  "bytes": 584,
+  "class": "PRIVATE lane (odd)",
+  "public_path": null
+ },
+ "62": {
+  "sha256": "2c8ddadba726a2a8825e021b08480e42cfa581583b7bac6957f72186c9c636ca",
+  "bytes": 584,
+  "class": "PUBLIC (even)",
+  "public_path": "evidence/frontier_drill_20261121/v2_audits/issue_0062/verifying_key.bin"
+ },
+ "63": {
+  "sha256": "a6a50337da06fdaf2c2737ce5ecd2ffa615a289685814387a9410b20143514aa",
+  "bytes": 584,
+  "class": "PRIVATE lane (odd)",
+  "public_path": null
+ },
+ "64": {
+  "sha256": "826ca120ef20321acb3321f7e380d6eedbe0b251945f781639da74679b7c4225",
+  "bytes": 584,
+  "class": "PUBLIC (even)",
+  "public_path": "evidence/frontier_drill_20261121/v2_audits/issue_0064/verifying_key.bin"
+ },
+ "65": {
+  "sha256": "352452d0bcc047c6d749d86e4c678c4cd18a322a1e202cd30f61f8d0b4b64747",
+  "bytes": 584,
+  "class": "PRIVATE lane (odd)",
+  "public_path": null
+ }
+}
