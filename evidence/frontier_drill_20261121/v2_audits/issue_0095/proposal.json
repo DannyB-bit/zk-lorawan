@@ -1,0 +1,44 @@
+{
+  "type": "frontier_v2_proposal",
+  "drill": "frontier_drill_20261121",
+  "issue_id": "FRONTIER-GH-0095",
+  "issue_number": 95,
+  "repo": "DannyB-bit/frontier-1000-complex-github-issues-benchmark",
+  "pr_number": 37,
+  "pr_url": "https://github.com/DannyB-bit/frontier-1000-complex-github-issues-benchmark/pull/37",
+  "pr_base_sha": "a78f4c056030ee8c922c02f450f3b3c47c1571aa",
+  "base_commit": "589ecfff18cbfe85e63e86e2f00612c37a9e2e6f",
+  "head_commit": "5b087d31b179daf721011fbd5a25267efc7e950e",
+  "patch_sha256": "a12d0f6611f0c2705f010b865c118030d8e565ef8e2512f21bde43d3c794bb7d",
+  "patch_bytes": 1751,
+  "fixture": "labeled standalone synthetic fixture; upstream torvalds/linux Python/pylifecycle.c is NOT_EVALUABLE (404)",
+  "bravo_review": {
+    "review_id": 6274157389,
+    "state": "APPROVE",
+    "head_sha": "5b087d31b179daf721011fbd5a25267efc7e950e"
+  },
+  "alpha_recheck": {
+    "base": "1 failed / 1 passed",
+    "head": "2 passed exact / 2 passed full",
+    "head_pytest_exit_code": 0
+  },
+  "transport": {
+    "codec": "LUCX1",
+    "transport_bytes": 1291,
+    "transport_sha256": "cd97ac928783c49cffbff4c8cf61792c1cd334ab4d9b23a55b7ce57f27c0e70f",
+    "chunks": 8,
+    "frame_bytes": 245,
+    "recipient_pub": "c51a77e603e376223a3796a7817ead68333754cd677a6a06a5fb54be75bfb118",
+    "encryption": "X25519 + HKDF-SHA256 + AES-256-GCM"
+  },
+  "groth16": {
+    "curve": "BN254",
+    "key_class": "withheld",
+    "verifying_key_sha256": "2242665291beb31baaf138cdd4ae33c4dc9318b6ea1ddae74604cd8d0642a037",
+    "proof_sha256": "6ff34ea025d76a6d1fbdf5d03434b48b4750ec50cd50aeae75b74ae7d324e867",
+    "firmware_sha256": "e162211735267a55e744a20d3a244a80fa6a51ddb6e579fa87c576cf1f3eb8ea"
+  },
+  "rf": "US915 903.9 MHz SF9 BW125 14 dBm",
+  "fired": false,
+  "status": "STAGED_NOT_FIRED"
+}

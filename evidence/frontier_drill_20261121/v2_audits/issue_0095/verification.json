@@ -1,0 +1,23 @@
+{
+  "issue_id": "FRONTIER-GH-0095",
+  "arm64_host": "RakMiner-A Cortex-A72",
+  "codec_roundtrip": {
+    "control_sealed_to_alpha_pub": true,
+    "control_decrypt_reassemble": "DECRYPT_OK",
+    "control_sha_match": true,
+    "raw_patch_sha256": "a12d0f6611f0c2705f010b865c118030d8e565ef8e2512f21bde43d3c794bb7d",
+    "transport_sha256": "cd97ac928783c49cffbff4c8cf61792c1cd334ab4d9b23a55b7ce57f27c0e70f"
+  },
+  "groth16_local": {
+    "verify_bound": true,
+    "payload_tamper_valid": false,
+    "proof_tamper_valid": false
+  },
+  "head_pytest": {
+    "command": "python3 -m pytest -q tests/test_frontier-gh-0095.py",
+    "exit_code": 0,
+    "result": "1 passed in 0.40s"
+  },
+  "rf_status": "NOT_FIRED_NO_LIVE_BRAVO_WINDOW",
+  "note": "Real RF capture, cross-node verdict and final consensus remain pending."
+}
